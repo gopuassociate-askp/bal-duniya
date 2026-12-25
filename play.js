@@ -1,0 +1,15 @@
+// Garden, dress-up, birthday cake, drum beats.
+(function(){
+const {el,open,say,pick,R,tile}=window.BD;
+tile('🌻','मेरा बगीचा',()=>{const w=open('🌻 मेरा बगीचा'),msg=el('p','q','मिट्टी छुओ: बीज, पानी, फूल!',w),g=el('div','row','',w);g.style.maxWidth='340px';let n=0;
+ for(let i=0;i<9;i++){const b=el('button','opt','🟫',g);let s=0;const fl=pick(['🌻','🌹','🌷','🌼','🌸','🍅','🥕']);b.onclick=()=>{s++;if(s===1){b.textContent='🌰';msg.textContent='बीज बोया'}else if(s===2){b.textContent='🌱';msg.textContent='पानी दिया 💧'}else if(s===3){b.textContent=fl;msg.textContent='खिल गया!';if(++n===9){msg.textContent='पूरा बगीचा खिल गया! 🦋';win()}}beep([400+s*150])}}
+ el('button','pill','🔁 नया बगीचा',w).onclick=()=>[...document.querySelectorAll('#home .tile')].find(t=>t.textContent.includes('मेरा बगीचा')).click()});
+tile('👗','तैयार करो',()=>{const w=open('👗 तैयार करो'),me=el('div','','',w);me.style.cssText='font-size:80px;line-height:1.05;min-height:260px;background:#ffffff22;border-radius:24px;width:230px;padding:10px';
+ const parts={hat:'',face:'🙂',dress:'👕',feet:''};const paint=()=>me.innerHTML=Object.values(parts).map(v=>`<div style="min-height:60px">${v}</div>`).join('');paint();
+ [['hat',['👑','🎩','🧢','👒','⛑️']],['face',['🙂','😎','🤓','🥳','😺']],['dress',['👕','👗','🧥','🥻','🦺']],['feet',['👟👟','👞👞','🥾🥾','👢👢','🛼🛼']]].forEach(([k,list])=>{const row=el('div','row','',w);row.style.gap='6px';list.forEach(v=>{const b=el('button','opt',[...v][0],row);b.style.cssText='min-width:56px;min-height:52px;font-size:28px';b.onclick=()=>{parts[k]=v;paint();beep([600])}})})});
+tile('🎂','जन्मदिन केक',()=>{const w=open('🎂 जन्मदिन केक'),top=el('div','','',w),cake=el('div','pic','🎂',w),msg=el('p','q','मोमबत्ती लगाओ',w);top.style.cssText='font-size:40px;min-height:56px;letter-spacing:4px';cake.style.fontSize='170px';let n=0;const row=el('div','row','',w);
+ el('button','pill','🕯️ लगाओ',row).onclick=()=>{if(n<10){n++;top.textContent='🕯️'.repeat(n);msg.textContent=n+' मोमबत्ती';say(String(n))}};el('button','pill','🌬️ फूँको',row).onclick=()=>{if(!n)return;top.textContent='';n=0;msg.textContent='जन्मदिन मुबारक! 🥳';say('जन्मदिन मुबारक हो');win()}});
+tile('🥁','ताल बनाओ',()=>{const w=open('🥁 ताल बनाओ'),msg=el('p','q','डिब्बे चुनो, फिर चलाओ',w),g=el('div','','',w);g.style.cssText='display:grid;grid-template-columns:52px repeat(6,44px);gap:4px';const F=[90,300,900],on=F.map(()=>Array(6).fill(false)),cells=F.map(()=>[]);
+ ['🥁','🪘','🔔'].forEach((e,r)=>{el('span','',e,g).style.fontSize='30px';for(let i=0;i<6;i++){const b=el('button','','',g);b.style.cssText='height:52px;border-radius:10px;background:#ffffff30';cells[r][i]=b;b.onclick=()=>{on[r][i]=!on[r][i];b.style.background=on[r][i]?'#ffd60a':'#ffffff30';beep([F[r]])}}});
+ let t=null,i=0;const btn=el('button','pill','▶ चलाओ',w);btn.onclick=()=>{if(t){clearInterval(t);t=null;btn.textContent='▶ चलाओ';return}btn.textContent='⏸ रोको';t=setInterval(()=>{if(!g.isConnected)return clearInterval(t);cells.forEach((row,r)=>row.forEach((c,k)=>c.style.outline=k===i?'3px solid #fff':'none'));F.forEach((f,r)=>on[r][i]&&beep([f]));i=(i+1)%6},320)}});
+})();

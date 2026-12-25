@@ -33,7 +33,7 @@ h2{margin:0;font-size:28px}
 <script src="videos.js"></script>
 <script>
 const $=s=>document.querySelector(s),feed=$('#feed'),top_=$('#top');
-const CATS=[['all','🌈 सब'],['song','🎵 गाने'],['toon','😄 कार्टून'],['story','📖 कहानी'],['fun','🎉 मस्ती'],['gyan','🔬 ज्ञान']];
+const CATS=[['all','🌈 सब'],['song','🎵 गाने'],['toon','😄 कार्टून'],['story','📖 कहानी'],['fun','🎉 मस्ती'],['gyan','🔬 ज्ञान'],['dance','💃 नाचो']];
 const COLORS=['#ff2e63','#7b2ff7','#00a878','#ff6a00','#1e88ff'];
 const today=new Date().toLocaleDateString('en-CA');
 let data={day:today,ids:[],stars:0};
@@ -93,6 +93,7 @@ build();
 <script src="extra.js"></script>
 <script src="packs.js"></script>
 <script src="world.js"></script>
+<script src="play.js"></script>
 <script src="sort.js"></script>
 <script>
 const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api);
