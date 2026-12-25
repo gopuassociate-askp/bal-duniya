@@ -15,7 +15,7 @@ canvas{background:#fff;border-radius:20px;touch-action:none;width:100%}
 .dot{width:40px;height:40px;border-radius:50%;border:3px solid #fff}`;document.head.append(css);
 const el=(tag,cls,html,parent)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(html!=null)x.innerHTML=html;if(parent)parent.append(x);return x};
 const R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u)}catch(e){}}
+function say(t,lang){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang||'hi-IN';u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u)}catch(e){}}
 function hush(){try{speechSynthesis.cancel()}catch(e){}}
 function open(title){hush();stop();home.hidden=true;room.hidden=false;room.innerHTML='';const bar=el('div','bar','',room);el('button','pill','🏠 घर',bar).onclick=showHome;el('b','',title,bar).style.fontSize='22px';el('span','','',bar).style.width='70px';return el('div','wrap','',room)}
 function showHome(){hush();stop();room.hidden=true;room.innerHTML='';home.hidden=false}
@@ -76,5 +76,6 @@ const TILES=[['🎬','रील्स',()=>{hush();home.hidden=true;started=true
  ['🃏','याद रखो',memory],['🐹','पकड़ो!',mole],['🎁','डिब्बा खोलो',()=>game('🎁 डिब्बा खोलो',0)],['🎈','गुब्बारे',()=>game('🎈 गुब्बारे',1)],
  ...Object.keys(BANK).map(k=>[k.split(' ')[0],k.slice(k.indexOf(' ')+1),()=>quiz(k)])];
 TILES.forEach(([e,n,f],i)=>{const b=el('button','tile',`<span>${e}</span>${n}`,t);b.style.background=COLORS[i%5];b.onclick=()=>{beep([660]);f()}});
+window.BD={el,open,say,pick,R,quiz,Q,BANK,STORIES,tile:(e,n,f)=>{const b=el('button','tile',`<span>${e}</span>${n}`,t);b.style.background=COLORS[t.children.length%5];b.onclick=()=>{beep([660]);f()}}};
 const nav=el('button','','🏠');nav.onclick=showHome;top_.prepend(nav);
 })();
