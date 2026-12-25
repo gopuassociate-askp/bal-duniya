@@ -17,3 +17,10 @@ const home=document.getElementById('home'),b=document.createElement('button');b.
 b.onclick=()=>{const t=[...home.querySelectorAll('.tile')].filter(x=>!x.textContent.includes('रील्स'));t[Math.floor(Math.random()*t.length)].click()};
 home.querySelector('h1').after(b);
 })();
+// A different fact and riddle each day.
+(function(){
+const F=['ऑक्टोपस के तीन दिल होते हैं।','केला पौधे पर ऊपर की ओर मुड़कर उगता है।','चींटी अपने वज़न से कई गुना भार उठा सकती है।','शुक्र ग्रह पर एक दिन उसके एक साल से लंबा होता है।','घोंघा बहुत लंबे समय तक सो सकता है।','हाथी कूद नहीं सकता।','तितली पैरों से स्वाद पहचानती है।','जिराफ़ की जीभ गहरे रंग की होती है।','चाँद पर हवा नहीं है।','मधुमक्खी नाचकर रास्ता बताती है।','डॉल्फ़िन एक आँख खोलकर सोती है।','पानी तीन रूप में मिलता है: बर्फ़, पानी और भाप।','उल्लू अपना सिर बहुत दूर तक घुमा सकता है।','शार्क डायनासोर से भी पहले से हैं।'];
+const home=document.getElementById('home'),d=Math.floor((Date.now()+19800000)/864e5),p=document.createElement('p');
+p.style.cssText='max-width:520px;margin:12px auto 0;background:#ffffff26;border-radius:18px;padding:12px;font-weight:700';p.textContent='💡 आज की बात: '+F[d%F.length];
+home.querySelector('h1').after(p);
+})();

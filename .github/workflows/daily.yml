@@ -1,0 +1,20 @@
+name: New videos every day
+on:
+  schedule:
+    - cron: "17 0,12 * * *"   # 5:47 AM and 5:47 PM India time
+  workflow_dispatch:
+  push:
+    paths: [channels.json, scripts/fetch.py, .github/workflows/daily.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/fetch.py
+      - run: |
+          git config user.name "gopuassociate-askp"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add new.js
+          git diff --cached --quiet || (git commit -m "New videos for today" && git push)
