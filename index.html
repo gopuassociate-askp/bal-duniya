@@ -24,20 +24,15 @@ h2{margin:0;font-size:28px}
 .big{font-size:74px;background:#ffffff2b;border-radius:24px;padding:14px;min-width:98px;transition:transform .2s}
 .big:active{transform:scale(1.15)}
 @media(max-height:720px){.big{font-size:52px;min-width:80px}}
-#start{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:linear-gradient(160deg,#ff2e63,#7b2ff7,#1e88ff)}
-#start h1{font-size:44px;margin:0}
-#start button{font-size:30px;font-weight:800;background:#ffd60a;color:#222;padding:22px 46px;border-radius:60px;animation:p 1s infinite alternate}
-@keyframes p{to{transform:scale(1.1)}}
 .bit{position:fixed;z-index:30;top:-30px;font-size:26px;pointer-events:none;animation:f 1.8s linear forwards}
 @keyframes f{to{transform:translateY(105vh) rotate(540deg)}}
 </style></head><body>
 <nav id="top"></nav>
 <main id="feed"></main>
-<div id="start"><div style="font-size:100px">🎈🦁🚀</div><h1>बाल दुनिया</h1><button>▶ शुरू करो</button></div>
 <script src="videos.js"></script>
 <script>
 const $=s=>document.querySelector(s),feed=$('#feed'),top_=$('#top');
-const CATS=[['all','🌈 सब'],['song','🎵 गाने'],['toon','😄 कार्टून'],['story','📖 कहानी'],['fun','🎉 मस्ती']];
+const CATS=[['all','🌈 सब'],['song','🎵 गाने'],['toon','😄 कार्टून'],['story','📖 कहानी'],['fun','🎉 मस्ती'],['gyan','🔬 ज्ञान']];
 const COLORS=['#ff2e63','#7b2ff7','#00a878','#ff6a00','#1e88ff'];
 const today=new Date().toLocaleDateString('en-CA');
 let data={day:today,ids:[],stars:0};
@@ -88,7 +83,9 @@ function build(){stop();feed.innerHTML='';feed.scrollTop=0;
  setTimeout(settle,50)}
 CATS.forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;if(k===cat)b.className='on';b.onclick=()=>{cat=k;top_.querySelectorAll('button').forEach(x=>x.className='');b.className='on';build()};top_.append(b)});
 top_.insertAdjacentHTML('beforeend',`<span id="stars">⭐ ${data.stars}</span>`);
-$('#start button').onclick=()=>{started=true;$('#start').remove();beep([523,784]);settle()};
 build();
+</script>
+<script src="worlds.js"></script>
+<script>
 const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api);
 </script></body></html>

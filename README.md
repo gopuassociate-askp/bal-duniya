@@ -4,6 +4,7 @@ A children-only app: full-screen reels from kids' channels (YouTube's own player
 
 - `index.html`: the app
 - `videos.js`: the video list (add one line per video)
+- `worlds.js`: games, puzzles, stories, drawing and music
 
 ## Before a public launch
 - Watch every listed video fully.

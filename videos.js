@@ -1,5 +1,5 @@
 // [YouTube ID, category, shape: v = vertical reel, h = wide]. Watch a video fully before adding it.
-// Categories: song, toon, story, fun
+// Categories: song, toon, story, fun, gyan
 const LIMIT = 30; // videos per day
 const VIDEOS = [
 // reels
@@ -10,7 +10,9 @@ const VIDEOS = [
 ["lDlNrHj_8p0","song","v"],["a_MZgaAJhHY","story","v"],
 ["7E90tqv44IU","toon","v"],["7AZdHin5cLQ","toon","v"],["2RIZ3bZx6RY","toon","v"],
 ["S19HZ6D7O9g","fun","v"],["AGAGt8UcVmc","fun","v"],["m0jeS9V_uGg","fun","v"],
+["7Hj2ED90XKM","song","v"],["rws7WYIz3s8","song","v"],["oHvG5l3UPUQ","song","v"],["rlX2_zv7vN0","song","v"],["UE7wVeHKb9s","gyan","v"],["xefGV_icnPM","gyan","v"],["Q7HcpBAsnow","gyan","v"],
 // wide videos
+["w36yxLgwUOc","gyan","h"],["ZeJ9rcP4g8w","gyan","h"],["5bUCV-xdQTo","gyan","h"],["F4Ky48l3I5w","gyan","h"],
 ["tVw3NHmWcTs","song","h"],["bnTSm6KAYwQ","song","h"],["aFrEBUvBQjk","song","h"],["ENJkasxK-MI","song","h"],
 ["cmcUUwfTSx0","song","h"],["kpO1IEBUuB0","song","h"],["qSsF92qMvQg","song","h"],["2LiI7c483wU","song","h"],
 ["K-F71znaHzw","toon","h"],["Goz8B4SSOBY","toon","h"],["ghqeLgmizGo","toon","h"],["0Rm6QbpNbaA","toon","h"]
