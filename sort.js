@@ -11,3 +11,9 @@ const placed=new Set();grid.remove();
 G.forEach(([title,names],i)=>{const h=document.createElement('h2');h.textContent=title;h.style.cssText='font-size:22px;margin:18px 0 10px';const box=document.createElement('div');box.className='tiles';
  tiles.forEach(t=>{const name=t.textContent.replace(t.querySelector('span').textContent,'');if(!placed.has(t)&&(i===G.length-1||names.includes(name))){box.append(t);placed.add(t)}});const p=[...home.children].find(c=>c.classList.contains('pill'));home.append(h,box);if(p)home.append(p)});
 })();
+// One button that opens something different each time.
+(function(){
+const home=document.getElementById('home'),b=document.createElement('button');b.className='pill';b.textContent='🎲 आज का सरप्राइज़';b.style.cssText='font-size:24px;padding:16px 30px;margin:4px 0 0';
+b.onclick=()=>{const t=[...home.querySelectorAll('.tile')].filter(x=>!x.textContent.includes('रील्स'));t[Math.floor(Math.random()*t.length)].click()};
+home.querySelector('h1').after(b);
+})();
