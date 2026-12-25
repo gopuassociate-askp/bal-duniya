@@ -1,18 +1,17 @@
-// One line per video: [YouTube ID, title, channel]. Watch a video fully before adding it here.
+// [YouTube ID, category, shape: v = vertical reel, h = wide]. Watch a video fully before adding it.
+// Categories: song, toon, story, fun
+const LIMIT = 30; // videos per day
 const VIDEOS = [
-["B6oc2kjP9JM","Baby Shark: colour surprise","Pinkfong"],
-["tVw3NHmWcTs","चल मेरे घोड़े और गीत","Infobells"],
-["K-F71znaHzw","मोटू बना एक दिन का इंस्पेक्टर","Motu Patlu"],
-["cmcUUwfTSx0","फल दोस्त हैं","ChuChu TV"],
-["qSsF92qMvQg","Colorful Baby Shark and Baby Cars","Pinkfong"],
-["bnTSm6KAYwQ","आलू कचालू","Infobells"],
-["Goz8B4SSOBY","मोटू का मैजिकल मास्क","Motu Patlu"],
-["v69tj73COug","Baby Shark Dance","Pinkfong"],
-["aFrEBUvBQjk","नानी माँ की जलेबी","Infobells"],
-["kpO1IEBUuB0","बच्चे के जूते","ChuChu TV"],
-["ghqeLgmizGo","मोटू बना जादूगर","Motu Patlu"],
-["2LiI7c483wU","Where did my color go?","Pinkfong"],
-["ENJkasxK-MI","अक्कड़ बक्कड़","Infobells"],
-["0Rm6QbpNbaA","मोटू पतलू और बनी","Motu Patlu"],
-["aZ95ld6_zwE","आलू कचालू का खज़ाना","Infobells"]
+// reels
+["B6oc2kjP9JM","song","v"],["v69tj73COug","song","v"],["wFKSwUx-9hY","song","v"],["_ck5FaAzO6c","fun","v"],
+["xyyN3HfhBU4","fun","v"],["LQr0FzlkFwQ","toon","v"],["ySr1n5lCzyg","fun","v"],["2_ScNXZLSQc","toon","v"],["GR5AgfNbMPY","song","v"],
+["usMBCYV_e4s","song","v"],["vO1iLrabrug","song","v"],["OklDcndqsic","song","v"],["2AZt-J_ddzk","song","v"],
+["O1GzSVEjGZs","story","v"],["nXTffzbA4AM","story","v"],["3tcnIKneePE","story","v"],["On0tm5utSKI","story","v"],
+["lDlNrHj_8p0","song","v"],["a_MZgaAJhHY","story","v"],
+["7E90tqv44IU","toon","v"],["7AZdHin5cLQ","toon","v"],["2RIZ3bZx6RY","toon","v"],
+["S19HZ6D7O9g","fun","v"],["AGAGt8UcVmc","fun","v"],["m0jeS9V_uGg","fun","v"],
+// wide videos
+["tVw3NHmWcTs","song","h"],["bnTSm6KAYwQ","song","h"],["aFrEBUvBQjk","song","h"],["ENJkasxK-MI","song","h"],
+["cmcUUwfTSx0","song","h"],["kpO1IEBUuB0","song","h"],["qSsF92qMvQg","song","h"],["2LiI7c483wU","song","h"],
+["K-F71znaHzw","toon","h"],["Goz8B4SSOBY","toon","h"],["ghqeLgmizGo","toon","h"],["0Rm6QbpNbaA","toon","h"]
 ];

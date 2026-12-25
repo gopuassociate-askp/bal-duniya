@@ -1,6 +1,6 @@
 # bal-duniya
 
-A children-only app: swipe through kids' videos, played with YouTube's own player, with a daily stop.
+A children-only app: full-screen reels from kids' channels (YouTube's own player), categories, tap games between videos, and a daily stop (`LIMIT` in `videos.js`).
 
 - `index.html`: the app
 - `videos.js`: the video list (add one line per video)
