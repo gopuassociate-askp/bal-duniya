@@ -2,10 +2,10 @@
 (function(){
 const home=document.getElementById('home'),grid=home.querySelector('.tiles'),tiles=[...grid.children];
 const G=[['🎬 देखो और सुनो',['रील्स','कहानियाँ','चुटकुले','कहानी बनाओ','संगीत']],
-['🎮 खेलो',['याद रखो','पकड़ो!','डिब्बा खोलो','गुब्बारे','रंग याद करो','कट्टम ज़ीरो','अंक जमाओ','अलग ढूँढो','फल पकड़ो']],
+['🎮 खेलो',['याद रखो','पकड़ो!','डिब्बा खोलो','गुब्बारे','रंग याद करो','कट्टम ज़ीरो','अंक जमाओ','अलग ढूँढो','फल पकड़ो','भूलभुलैया']],
 ['🪄 बनाओ और घूमो',['चित्रकारी','आतिशबाज़ी','मेरा पिल्ला','रॉकेट','रंग मिलाओ','दुकान','करके दिखाओ','मेरे स्टिकर']],
 ['📚 सीखो',[]]];
 const placed=new Set();grid.remove();
 G.forEach(([title,names],i)=>{const h=document.createElement('h2');h.textContent=title;h.style.cssText='font-size:22px;margin:18px 0 10px';const box=document.createElement('div');box.className='tiles';
- tiles.forEach(t=>{const name=t.textContent.replace(t.querySelector('span').textContent,'');if(!placed.has(t)&&(i===G.length-1||names.includes(name))){box.append(t);placed.add(t)}});home.append(h,box)});
+ tiles.forEach(t=>{const name=t.textContent.replace(t.querySelector('span').textContent,'');if(!placed.has(t)&&(i===G.length-1||names.includes(name))){box.append(t);placed.add(t)}});const p=[...home.children].find(c=>c.classList.contains('pill'));home.append(h,box);if(p)home.append(p)});
 })();
