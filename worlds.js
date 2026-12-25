@@ -9,7 +9,7 @@ const css=document.createElement('style');css.textContent=`
 .bar{display:flex;justify-content:space-between;gap:8px;max-width:520px;margin:auto}.pill{padding:10px 18px;border-radius:30px;background:#ffd60a;color:#222;font-weight:800}
 .wrap{max-width:520px;margin:14px auto;display:flex;flex-direction:column;gap:14px;align-items:center}
 .opt{font-size:30px;font-weight:800;min-width:96px;min-height:80px;padding:8px 14px;border-radius:22px;background:#ffffff2e}
-.q{font-size:26px;font-weight:800;margin:0}.pic{font-size:84px;line-height:1.2}
+.q{font-size:26px;font-weight:800;margin:0}.pic{font-size:84px;line-height:1.2;max-width:100%;word-break:break-all}
 .keys{display:flex;gap:5px;width:100%;height:240px}.keys button{flex:1;border-radius:0 0 16px 16px;font-size:18px;font-weight:800;color:#222}
 canvas{background:#fff;border-radius:20px;touch-action:none;width:100%}
 .dot{width:40px;height:40px;border-radius:50%;border:3px solid #fff}`;document.head.append(css);
