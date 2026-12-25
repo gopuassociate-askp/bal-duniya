@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>बाल दुनिया</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1d1040;color:#fff;font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
+.card{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:16px;text-align:center}
+.screen{width:100%;max-width:560px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;position:relative}
+.screen iframe,.screen img{width:100%;height:100%;border:0;object-fit:cover}
+.play{position:absolute;inset:0;width:100%;border:0;background:transparent;font-size:84px;cursor:pointer;text-shadow:0 4px 14px #000;color:#fff}
+h2{margin:0;font-size:24px}small{font-size:16px;opacity:.85}
+</style></head><body>
+<main id="feed"></main>
+<script src="videos.js"></script>
+<script>
+const LIMIT=15,COLORS=['#ff2e63','#7b2ff7','#00a878','#ff6a00','#1e88ff'];
+const today=new Date().toLocaleDateString('en-CA'),feed=document.getElementById('feed');
+let seen=[];try{const s=JSON.parse(localStorage.getItem('bd'));if(s&&s.day===today)seen=s.ids}catch(e){}
+const list=VIDEOS.filter(v=>!seen.includes(v[0])).slice(0,Math.max(0,LIMIT-seen.length));
+function card(color,html){const s=document.createElement('section');s.className='card';s.style.background=color;s.innerHTML=html;feed.append(s);return s}
+function reset(s){const b=s.querySelector('.screen');if(!b||!b.querySelector('iframe'))return;fill(s)}
+function fill(s){const id=s.dataset.id,b=s.querySelector('.screen');
+b.innerHTML=`<img alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"><button class="play" aria-label="चलाओ">▶️</button>`;
+b.querySelector('.play').onclick=()=>{b.innerHTML=`<iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"></iframe>`;
+if(!seen.includes(id))seen.push(id);try{localStorage.setItem('bd',JSON.stringify({day:today,ids:seen}))}catch(e){}}}
+list.forEach(([id,title,ch],n)=>{const s=card(COLORS[n%5],`<h2>${title}</h2><div class="screen"></div><small>${ch} · ${n+1}/${list.length}<br>⬆️ अगले के लिए ऊपर खिसकाओ</small>`);s.dataset.id=id;fill(s)});
+card('#1d1040','<div style="font-size:90px">🌙</div><h2>आज के लिए बस!<br>कल फिर मिलेंगे।</h2>');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)reset(e.target)}),{root:feed,threshold:.4});
+[...feed.children].forEach(c=>io.observe(c));
+</script></body></html>
