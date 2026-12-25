@@ -92,7 +92,7 @@ function build(){stop();feed.innerHTML='';feed.scrollTop=0;
  setTimeout(settle,50)}
 CATS.forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;if(k===cat)b.className='on';b.onclick=()=>{cat=k;top_.querySelectorAll('button').forEach(x=>x.className='');b.className='on';build()};top_.append(b)});
 const sel=document.createElement('select');sel.style.cssText='font:inherit;font-weight:700;border-radius:20px;padding:6px;border:0';
-[['hi','हिन्दी'],['en','English'],['es','Español'],['fr','Français'],['pt','Português'],['ar','العربية'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['ru','Русский'],['all','🌍 All']].forEach(([v,n])=>sel.add(new Option(n,v,false,v===LANG)));
+[['hi','हिन्दी'],['en','English'],['es','Español'],['fr','Français'],['pt','Português'],['ar','العربية'],['ja','日本語'],['de','Deutsch'],['ru','Русский'],['all','🌍 All']].forEach(([v,n])=>sel.add(new Option(n,v,false,v===LANG)));
 sel.onchange=()=>{LANG=sel.value;try{localStorage.setItem('bdlang',LANG)}catch(e){}build()};top_.prepend(sel);
 top_.insertAdjacentHTML('beforeend',`<span id="stars">⭐ ${data.stars}</span>`);
 build();
