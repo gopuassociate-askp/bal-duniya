@@ -112,3 +112,11 @@ body.calm .lips,body.calm .jaw{animation:none!important}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:300px}
 .row.ask{flex-wrap:wrap;justify-content:center;width:100%}.row.ask .panel{width:100%}
 body.calm .chest{animation:none}
+/* achievement book, puzzles, stories */
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.totals div{background:#fff;border-radius:18px;padding:8px 2px;display:flex;flex-direction:column;box-shadow:0 5px 0 #0002}.totals span{font-size:28px}.totals b{font-size:28px}.totals small{font-size:12px}
+.groups,.done{width:100%;display:flex;flex-direction:column;gap:8px}.group{display:flex;align-items:center;gap:10px;background:#fffe;border-radius:18px;padding:8px 12px;text-align:left}.group span{font-size:30px}.group div{flex:1}.group i{display:block;height:10px;border-radius:8px;background:#0001;overflow:hidden;margin-top:4px}.group u{display:block;height:100%;background:#2fbf71}.group em{font-style:normal;font-size:22px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.shelf div{background:#fff6c2;border-radius:18px;padding:8px;display:flex;flex-direction:column}.shelf span{font-size:46px}.shelf small{font-size:11px}
+.done div{background:#fffd;border-radius:14px;padding:8px 12px;text-align:left;font-size:15px}
+.board{font-size:40px;line-height:1.5;background:#fffd;border-radius:24px;padding:10px 14px;width:100%}.board:empty{display:none}.shadow{font-size:110px;filter:brightness(0)}
+.puz{display:grid;gap:12px;width:100%}.puz button{font-size:44px;min-height:88px;border-radius:22px;background:#fff;box-shadow:0 6px 0 #0002;overflow-wrap:anywhere}.puz button.yes{background:#b8f36b}.puz button.no{opacity:.35}
+.scene{font-size:92px;background:#fffd;border-radius:30px;padding:12px 18px;width:100%;line-height:1.3}
