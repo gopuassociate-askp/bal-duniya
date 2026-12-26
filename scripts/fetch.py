@@ -44,13 +44,16 @@ for handle, cat, lang in json.load(open('channels.json')):
         # GitHub's runners get a sign-in check on watch pages, so fall back to the current video id
         if not m or '"isLiveNow":true' not in page:
             m = re.search(r'"currentVideoEndpoint":.{0,600}?"videoId":"([\w-]{11})"', page, re.S)
-            if not m or '"isLive":true' not in page:
+            if not m or not re.search(r'"videoViewCountRenderer":\{.{0,400}?"isLive":true', page, re.S):
                 continue
         title = re.search(r'<title>(.*?)</title>', page, re.S)
         if title and BAD.search(title.group(1)):
             continue
-        live.append([m.group(1), handle.lstrip('@'), lang])
-        print('LIVE', handle)
+        info = json.loads(get(f'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={m.group(1)}'))
+        if BAD.search(info['title']):
+            continue
+        live.append([m.group(1), info['author_name'], lang])
+        print('LIVE', handle, '|', info['author_name'], '|', info['title'][:90])
     except Exception as err:
         print('NOLIVE', handle, type(err).__name__)
 open('live.js', 'w', encoding='utf-8').write('const LIVE=' + json.dumps(live) + ';\n')
