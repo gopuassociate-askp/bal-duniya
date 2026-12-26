@@ -41,10 +41,11 @@ for handle, cat, lang in json.load(open('channels.json')):
     try:
         page = get(f'https://www.youtube.com/{handle}/live').decode('utf-8', 'ignore')
         m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', page)
-        if handle in ('@CoComelon','@ChuChuTV','@MashaBearEN','@Pinkfong','@LittleBabyBum','@infobellshindirhymes'):
-            print('DEBUG', handle, len(page), bool(m), '"isLiveNow":true' in page, '"isLive":true' in page, 'hlsManifestUrl' in page, 'ytInitialPlayerResponse' in page, re.findall(r'rel="canonical" href="([^"]+)"', page)[:1], re.findall(r'"status":"([A-Z_]+)"', page)[:2])
+        # GitHub's runners get a sign-in check on watch pages, so fall back to the current video id
         if not m or '"isLiveNow":true' not in page:
-            continue
+            m = re.search(r'"currentVideoEndpoint":.{0,600}?"videoId":"([\w-]{11})"', page, re.S)
+            if not m or '"isLive":true' not in page:
+                continue
         title = re.search(r'<title>(.*?)</title>', page, re.S)
         if title and BAD.search(title.group(1)):
             continue
