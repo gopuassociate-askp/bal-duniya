@@ -71,3 +71,5 @@ body.night h1,body.night h2{color:#fff}h1,h2{text-shadow:0 2px 6px #fff8}body.ni
 .panel{background:#ffffffe8}
 #player{background:#14102e8c}#player.full{background:#000}
 @media(prefers-reduced-motion:reduce){#sky *,.art,.robo{animation:none!important}}
+.chip{min-height:56px;min-width:56px}.bar{gap:6px}.bar .chip{padding:10px 12px}.nav{gap:6px}.tube{width:56px}
+body.calm #sky *,body.calm .art,body.calm .art *,body.calm .robo,body.calm .robo *,body.calm .balloon,body.calm .hero b{animation:none!important}

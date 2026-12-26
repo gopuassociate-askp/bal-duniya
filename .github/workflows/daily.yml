@@ -13,6 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/fetch.py
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
       - run: |
           git config user.name "gopuassociate-askp"
           git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
