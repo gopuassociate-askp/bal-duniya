@@ -94,3 +94,9 @@ body.talking .robo .mouth{opacity:0;animation:none}
 body.talking .jaw{animation:jaw .21s ease-in-out infinite alternate}@keyframes jaw{to{transform:translateY(7px)}}
 body.calm .lips,body.calm .jaw{animation:none!important}
 @media(prefers-reduced-motion:reduce){body.talking .lips,body.talking .jaw{animation:none}}
+
+/* printable sheets */
+.sheetview{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 0 #0002;margin:8px 0}
+.certname{width:100%;font-size:20px;padding:12px;border-radius:14px;border:3px solid #5b3fd6}
+#sheet{display:none}
+@media print{@page{margin:8mm}body{background:#fff!important;overflow:visible}body>*:not(#sheet){display:none!important}#sheet{display:block}#sheet img{display:block;max-width:100%;max-height:270mm;margin:auto}}
