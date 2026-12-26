@@ -35,16 +35,28 @@ const PUZZLES=[
  ()=>{const a=1+rnd(5),b=1+rnd(4),e=some(ICONS,1)[0],n=a+b,o=shuffle([n,n+1,n-1]);return {q:['दोनों मिलाकर कितने?','How many altogether?'],show:`${e.repeat(a)} ➕ ${e.repeat(b)}`,opts:o,ans:o.indexOf(n),cols:3}}];
 let lastKind=-1;
 function puzzle(){screen(true);let k;do k=rnd(PUZZLES.length);while(k===lastKind);lastKind=k;const p=PUZZLES[k](),say1=v=>{title.textContent=L2(...v);say(title.textContent)};
- const title=txt('h2','',''),board=el('div','board',p.show),grid=el('div','puz',''),msg=txt('h2','','');grid.style.gridTemplateColumns=`repeat(${p.cols},1fr)`;say1(p.q);
+ btn('go','❓ '+L2('बूझो तो जानें','Riddles'),()=>go(riddleRoom));const title=txt('h2','',''),board=el('div','board',p.show),grid=el('div','puz',''),msg=txt('h2','','');grid.style.gridTemplateColumns=`repeat(${p.cols},1fr)`;say1(p.q);
  const options=()=>p.opts.forEach((v,i)=>{const b=btn('',String(v),()=>{if(grid.dataset.won)return;if(i!==p.ans){b.classList.add('no');msg.textContent=t('again');say(msg.textContent);beep([300,220]);return}grid.dataset.won=1;b.classList.add('yes');puz++;put('bdpuz',puz);msg.textContent=puz%10?t('right'):L2(`वाह! ${puz} पहेलियाँ पूरी!`,`Wow! ${puz} puzzles solved!`);say(msg.textContent);puz%10?beep([660,990]):(party(),fireworks());setTimeout(()=>{if(b.isConnected)swap(puzzle)},puz%10?1400:3200)},grid)});
  if(p.then)setTimeout(()=>{if(!board.isConnected)return;board.innerHTML=p.then.show;say1(p.then.q);options()},4000);else options();
  txt('div','warn',`🧩 ${puz} · ${10-puz%10} ${L2('और, फिर आतिशबाज़ी','more, then fireworks')}`)}
 
 /* short stories read aloud by her friend */
-function tales(){screen(true);const h=L2('कहानी सुनो','Story time');txt('h2','','📚 '+h);say(h);const g=el('div','grid','');TALES.map((s,i)=>[s,i]).sort((a,b)=>(read[a[1]]||0)-(read[b[1]]||0)).forEach(([s,i],n)=>btn('tile c'+n%6,`<span>${s.e}</span><small>${L2(...s.t)}</small>${read[i]?'<em>✔</em>':''}`,()=>go(()=>tell(i,0)),g))}
+function tales(){screen(true);const h=L2('कहानी सुनो','Story time');txt('h2','','📚 '+h);say(h);btn('go','🎲 '+L2('जादुई कहानी बनाओ','Make your own story'),()=>go(storyMix));const g=el('div','grid','');TALES.map((s,i)=>[s,i]).sort((a,b)=>(read[a[1]]||0)-(read[b[1]]||0)).forEach(([s,i],n)=>btn('tile c'+n%6,`<span>${s.e}</span><small>${L2(...s.t)}</small>${read[i]?'<em>✔</em>':''}`,()=>go(()=>tell(i,0)),g))}
 function tell(i,at){screen(true);const s=TALES[i],p=s.p[at],line=L2(p[1],p[2]);txt('h2','',L2(...s.t));el('div','scene',p[0]);el('div','',robo(110));txt('div','panel',line);txt('div','warn',`${at+1} / ${s.p.length}`);
  const mark=txt('i','',''),last=at===s.p.length-1;let moved=false;
  const next=()=>{if(moved||!mark.isConnected)return;moved=true;if(last){read[i]=(read[i]||0)+1;put('bdread',read);swap(()=>taleEnd(i))}else swap(()=>tell(i,at+1))};
  btn('go',last?'🎉':'▶',next);say(line);
  const began=Date.now(),min=Math.max(3500,line.length*95);const t0=setInterval(()=>{if(!mark.isConnected||moved)return clearInterval(t0);const ago=Date.now()-began;if(ago>min&&(!document.body.classList.contains('talking')||ago>min+6000)){clearInterval(t0);next()}},400)}
 function taleEnd(i){screen(true);el('div','',robo(170,'win'));const m=L2('कहानी पूरी हुई!','The story is done!');txt('h2','',m);say(m);party();const g=el('div','grid','');btn('tile c1',`<span>🎭</span>${L2('अब इसे करके दिखाओ','Now act it out')}`,()=>{const x=pickTask('story');go(()=>task('story',x))},g);btn('tile c4',`<span>📚</span>${L2('और कहानी','Another story')}`,()=>go(tales),g)}
+
+/* voice riddles and the story maker (content in funbank.js) */
+for(const k in BD_FUN.extraTasks)TASKS[k].push(...BD_FUN.extraTasks[k]);
+function pickFresh(key,list){let used=get('bdused_'+key,[]),pool=list.map((_,i)=>i).filter(i=>!used.includes(i));if(!pool.length){used=[];pool=list.map((_,i)=>i)}const i=pool[rnd(pool.length)];used.push(i);put('bdused_'+key,used);return list[i]}
+function riddleRoom(){screen(true);const r=pickFresh('riddles',BD_FUN.riddles),q=L2(r[3],r[4]);txt('h2','','❓ '+L2('बूझो तो जानें','Riddle time'));el('div','',robo(118));txt('div','panel',q);btn('soft','🔊 '+L2('फिर से सुनो','Hear again'),()=>say(q));
+ const msg=txt('h2','',''),g=el('div','puz','');g.style.gridTemplateColumns='repeat(3,1fr)';shuffle(r.slice(0,3)).forEach(e=>{const b=btn('',e,()=>{if(g.dataset.won)return;if(e!==r[0]){b.classList.add('no');msg.textContent=t('again');say(msg.textContent);beep([300,220]);return}g.dataset.won=1;b.classList.add('yes');puz++;put('bdpuz',puz);msg.textContent=L2('🎉 सही जवाब!','🎉 Correct!');say(msg.textContent);party();setTimeout(()=>{if(b.isConnected)swap(riddleRoom)},1800)},g)});say(q)}
+/* Hindi verbs must agree with girl, butterfly and duck */
+const SHE=['गुड़िया','एक छोटी तितली','एक गाती बत्तख'];
+function storyLine(w,p,a){return L2(`${w[1]} ${p[1]} ${SHE.includes(w[1])?a[1].replace(/रहा था$/,'रही थी'):a[1]}। अब आगे की कहानी सुनाओ!`,`${w[2][0].toUpperCase()+w[2].slice(1)} was ${a[2]} ${p[2]}. Now tell what happens next!`)}
+function storyMix(){screen(true);const w=pickFresh('swho',BD_FUN.storyWho),p=pickFresh('swhere',BD_FUN.storyWhere),a=pickFresh('swhat',BD_FUN.storyWhat),line=storyLine(w,p,a);
+ txt('h2','','🎲 '+L2('जादुई कहानी बनाओ','Story maker'));const g=el('div','grid three','');[w,p,a].forEach((c,i)=>btn('tile c'+(i+1),`<span>${c[0]}</span><small>${L2(c[1],c[2])}</small>`,()=>say(L2(c[1],c[2])),g));
+ txt('div','panel',line);btn('soft','🔊 '+L2('कहानी सुनो','Hear it'),()=>say(line));btn('go','🎲 '+L2('नई कहानी','New story'),()=>swap(storyMix));say(line)}

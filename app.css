@@ -120,3 +120,4 @@ body.calm .chest{animation:none}
 .board{font-size:40px;line-height:1.5;background:#fffd;border-radius:24px;padding:10px 14px;width:100%}.board:empty{display:none}.shadow{font-size:110px;filter:brightness(0)}
 .puz{display:grid;gap:12px;width:100%}.puz button{font-size:44px;min-height:88px;border-radius:22px;background:#fff;box-shadow:0 6px 0 #0002;overflow-wrap:anywhere}.puz button.yes{background:#b8f36b}.puz button.no{opacity:.35}
 .scene{font-size:92px;background:#fffd;border-radius:30px;padding:12px 18px;width:100%;line-height:1.3}
+.grid.three{grid-template-columns:repeat(3,1fr);gap:8px}.grid.three .tile small{font-size:14px}
