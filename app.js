@@ -31,7 +31,7 @@ const TASKS={make:[['⛵','कागज़ की एक नाव बनाओ'
 const tl=x=>lang==='hi'?x[1]:x[2];
 // newer uploads from channels made for young children (nobody has watched these; parents can switch them off)
 const CH={song:'ScratchGarden ChuChuTVHindi infobellshindirhymes HooplakidzHindi ChuChuTV CoComelon SuperSimpleSongs Pinkfong Bebefinn LittleAngel LooLooKids DaveAndAva HooplaKidz SuperSimplePlay',
- story:'SonyYay disneychannel DisneyIndia MotuPatluTV KooKooTVHindi GreenGoldTV MashaBearHindi BabyBusHindi PeppaPigHindiOfficial PeppaPigOfficial BlueyOfficialChannel MashaBearEN netflixjr DisneyKids OmNomStories Booba StorylineOnline',
+ story:'channel/UC760cHmgkk00FRT1dw2DMdA disneychannel DisneyIndia MotuPatluTV KooKooTVHindi GreenGoldTV MashaBearHindi BabyBusHindi PeppaPigHindiOfficial PeppaPigOfficial BlueyOfficialChannel MashaBearEN netflixjr DisneyKids OmNomStories Booba StorylineOnline',
  know:'MarkRober TEDEd crashcoursekids natgeokids SciShowKids NumberBlocks msrachel SesameStreet Blippi Peekabookidz',draw:'artforkidshub',make:'redtedart',move:'DannyGo CosmicKidsYoga GoNoodle'};
 const PACK={};Object.entries(CH).forEach(([p,l])=>l.split(' ').forEach(h=>PACK[h]=p));
 const BAD=/kill|blood|horror|\bgun|prank|kiss|fight|\bdie\b|\bdead\b|unboxing|world tv premiere|sony ?liv|chudail|चुड़ैल|sasura+l|rom-?com|india vs pak|starts tonight/i;
