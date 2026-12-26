@@ -46,3 +46,28 @@ input,textarea{font:inherit;font-size:18px;width:100%;padding:12px;border-radius
 #player.full #ctl button{flex:1 1 0;max-width:96px;min-width:0;padding:8px 0;background:#5a33d6}
 .tile.wide{grid-column:1/-1;min-height:84px;flex-direction:row;gap:12px}.tile.wide span{font-size:46px}
 #ctl{gap:6px}
+
+/* living scene */
+#sky{background:none}#sky::after{content:none}
+#sky g{transform-box:fill-box}
+.drift{animation:drift 40s linear infinite}@keyframes drift{from{transform:translateX(-130px)}to{transform:translateX(130px) translateX(100%)}}
+#sky .drift{transform-box:view-box}@keyframes drift{from{transform:translateX(-130px)}to{transform:translateX(420px)}}
+#sky .fly{transform-box:view-box;animation:fly 16s linear infinite}@keyframes fly{from{transform:translate(-60px,20px)}50%{transform:translate(200px,-20px)}to{transform:translate(460px,10px)}}
+#sky .flap{animation:flap .5s ease-in-out infinite;transform-origin:center}@keyframes flap{50%{transform:scale(.8,.35)}}
+.kite{animation:kite 5s ease-in-out infinite;transform-origin:50% 0}@keyframes kite{33%{transform:translate(16px,-18px) rotate(9deg)}66%{transform:translate(-12px,8px) rotate(-8deg)}}
+.sway{animation:sway 3.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes sway{50%{transform:rotate(4.5deg)}}
+#sky .flow{transform-box:view-box;animation:flow 4s linear infinite}@keyframes flow{to{transform:translateX(200px)}}
+#sky .leaf{transform-box:view-box;animation:leaf 11s linear infinite}@keyframes leaf{to{transform:translate(70px,760px)}}
+.flit{animation:flit 7s ease-in-out infinite}@keyframes flit{25%{transform:translate(40px,-50px)}50%{transform:translate(80px,-10px)}75%{transform:translate(20px,30px)}}
+.jump{animation:jump 4s ease-in-out infinite}@keyframes jump{0%,60%,100%{transform:translateY(20px);opacity:0}75%{transform:translateY(-30px) rotate(20deg);opacity:1}}
+.spin{animation:spin 30s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.twinkle{animation:twinkle 2.4s infinite}
+body.night h1,body.night h2{color:#fff}h1,h2{text-shadow:0 2px 6px #fff8}body.night h1,body.night h2{text-shadow:0 2px 8px #000a}
+/* picture tiles */
+.tile{min-height:138px;font-size:21px;border:4px solid #fff;text-shadow:0 2px 3px #0006;padding:6px}
+.art{width:100%;max-width:150px;height:92px;animation:bob 3s ease-in-out infinite}.art .note{animation:twinkle 1.6s infinite}.art .beat{animation:twinkle 1s infinite}
+.tile .robo{width:74px;height:82px;margin:2px}
+.tile.pick{background:linear-gradient(#fff,#ffe9b8);color:#2b1d63;text-shadow:none;position:relative}.tile.pick .robo{width:108px;height:120px}.tile.pick b{position:absolute;left:10px;top:6px;font-size:22px;background:#5a33d6;color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}.tile.pick.chosen{border-color:#ff2d6c;border-width:7px}
+.panel{background:#ffffffe8}
+#player{background:#14102e8c}#player.full{background:#000}
+@media(prefers-reduced-motion:reduce){#sky *,.art,.robo{animation:none!important}}
