@@ -33,7 +33,7 @@ h2{margin:0;font-size:28px}
 <script src="videos.js"></script>
 <script src="new.js"></script>
 <script>
-let LANG='hi',MAX=LIMIT;try{LANG=localStorage.getItem('bdlang')||'hi';MAX=+localStorage.getItem('bdmax')||LIMIT}catch(e){}
+let LANG='hi',MINS=30;try{LANG=localStorage.getItem('bdlang')||'hi';MINS=+localStorage.getItem('bdmin')||30}catch(e){}
 const FRESH=typeof NEWVIDEOS==='undefined'?[]:NEWVIDEOS,freshIds=new Set(FRESH.map(v=>v[0]));
 const ALL=[...FRESH,...VIDEOS.filter(v=>!freshIds.has(v[0]))];
 const inLang=v=>LANG==='all'||(v[3]?v[3]===LANG:LANG==='hi'||LANG==='en');
@@ -52,7 +52,8 @@ function win(){data.stars++;save();$('#stars').textContent='⭐ '+data.stars;par
 function next(c){const n=c.nextElementSibling;if(n)n.scrollIntoView({behavior:'smooth'})}
 function card(cls,color){const s=document.createElement('section');s.className='card '+cls;s.style.background=color;feed.append(s);return s}
 function nextButton(c){const b=document.createElement('button');b.className='next';b.textContent='अगला ⬆️';b.onclick=()=>next(c);c.append(b)}
-const thumb=id=>`<img alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg">`;
+const timeUp=()=>(data.sec||0)>=MINS*60;
+const thumb=id=>`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg">`;
 
 /* games between videos */
 const GAMES=[
@@ -65,6 +66,9 @@ const GAMES=[
   c.innerHTML=`<h2>कितने हैं?</h2><div style="font-size:52px;max-width:330px">${f.repeat(n)}</div><div class="row"></div><h2 class="msg"></h2>`;
   shuffle([n,n+1,n-1]).forEach(v=>{const b=document.createElement('button');b.className='big';b.textContent=v;b.onclick=()=>{if(v===n){c.querySelector('.msg').textContent='सही!';win()}else{beep([300,220]);c.querySelector('.msg').textContent='फिर गिनो'}};c.querySelector('.row').append(b)})}
 ];
+
+/* parent's daily video time */
+setInterval(()=>{if(document.hidden||!current)return;data.sec=(data.sec||0)+1;save();if(timeUp())build()},1000);
 
 /* one video player at a time */
 function stop(){if(!current)return;try{player&&player.destroy&&player.destroy()}catch(e){}player=null;current.querySelector('.screen').innerHTML=thumb(current.dataset.id);current=null}
@@ -80,15 +84,15 @@ feed.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(settle,
 window.onYouTubeIframeAPIReady=()=>{if(started)settle()};
 
 function build(){stop();feed.innerHTML='';feed.scrollTop=0;
- const left=Math.max(0,MAX-data.ids.length);
+ const left=!timeUp();
  const pool0=ALL.filter(v=>!data.ids.includes(v[0])&&inLang(v)&&(cat==='all'||v[1]===cat));
  const days=new Date(Date.now()-7*864e5).toISOString().slice(0,10),isNew=v=>v[4]&&v[4]>=days;
  const mix=a=>[...shuffle(a.filter(v=>v[2]==='v')),...shuffle(a.filter(v=>v[2]==='h'))];
- let pool=[...mix(pool0.filter(isNew)),...mix(pool0.filter(v=>!isNew(v)))].slice(0,left);
+ let pool=[...mix(pool0.filter(isNew)),...mix(pool0.filter(v=>!isNew(v)))].slice(0,left?undefined:0);
  pool.forEach(([id,,shape],i)=>{const c=card(shape,COLORS[i%5]);c.dataset.id=id;c.innerHTML=`<div class="screen">${thumb(id)}</div>`;nextButton(c);
   if(isNew(pool[i]))c.insertAdjacentHTML('afterbegin','<b>🆕 नया</b>');
   if(i%3===2){const g=card('game',COLORS[(i+2)%5]);GAMES[(i-2)/3%3](g);nextButton(g)}});
- card('end','#1d1040').innerHTML=left?'<div style="font-size:90px">🌟</div><h2>यह हिस्सा पूरा हुआ!<br>ऊपर से और चुनो।</h2>':'<div style="font-size:90px">🌙</div><h2>आज के लिए बस!<br>कल फिर मिलेंगे।</h2>';
+ card('end','#1d1040').innerHTML=left?'<div style="font-size:90px">🌟</div><h2>सब देख लिया!<br>भाषा या श्रेणी बदलो।</h2>':'<div style="font-size:90px">🌙</div><h2>आज के लिए बस!<br>कल फिर मिलेंगे।</h2>';
  setTimeout(settle,50)}
 CATS.forEach(([k,label])=>{const b=document.createElement('button');b.textContent=label;if(k===cat)b.className='on';b.onclick=()=>{cat=k;top_.querySelectorAll('button').forEach(x=>x.className='');b.className='on';build()};top_.append(b)});
 const sel=document.createElement('select');sel.style.cssText='font:inherit;font-weight:700;border-radius:20px;padding:6px;border:0';

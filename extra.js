@@ -20,9 +20,9 @@ tile('🗺️','भूलभुलैया',()=>{const w=open('🗺️ भू�
 const p=document.createElement('button');p.className='pill';p.textContent='👨‍👩‍👧 माता-पिता';p.style.margin='26px 0';
 p.onclick=()=>{const a=6+R(4),b=6+R(4),w=open('👨‍👩‍👧 माता-पिता');el('p','q',`Grown-ups only: ${a} × ${b} = ?`,w);const row=el('div','row','',w);
  shuffle([a*b,a*b+a,a*b-b]).forEach(v=>el('button','opt',v,row).onclick=()=>{if(v!==a*b)return showHome();w.innerHTML='';
-  el('p','q','For parents',w);el('p','',`Videos watched today: ${data.ids.length} of ${MAX}. Stars: ${data.stars}.`,w);
+  el('p','q','For parents',w);el('p','',`Video time today: ${Math.round((data.sec||0)/60)} of ${MINS} minutes. Videos: ${data.ids.length}. Stars: ${data.stars}.`,w);
   el('p','q','Brain gym levels',w);const br=window.BD.brain;br.GAMES.forEach(n=>el('p','',`${n}: level ${br.L[n]||1}`,w));
-  el('p','q','Videos per day',w);const lim=el('div','row','',w);[15,30,45,60].forEach(n=>el('button','pill',n===MAX?'✓ '+n:n,lim).onclick=()=>{MAX=n;try{localStorage.setItem('bdmax',n)}catch(e){}build();showHome()});
+  el('p','q','Video time per day',w);const lim=el('div','row','',w);[15,30,45,60].forEach(n=>{const t=el('button','tile',`<span>⏱️</span>${n===MINS?'✓ ':''}${n} min`,lim);t.style.background=n===MINS?'#00a878':'#7b2ff7';t.onclick=()=>{MINS=n;try{localStorage.setItem('bdmin',n)}catch(e){}build();showHome()}});
   el('p','','Videos play through YouTube and may show ads. Please watch with your child and check what is shown.',w);
   el('p','','This app has no sign-up, comments or search. It stores today\'s stars and watched videos on this phone only. YouTube has its own data practices when a video plays.',w);
   el('p','','Take breaks: rest the eyes, drink water, play outside.',w)})};
