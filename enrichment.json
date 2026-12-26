@@ -1,0 +1,473 @@
+{
+  "version": "1.0.0",
+  "app": "Bal Duniya",
+  "privacySafe": true,
+  "storageKey": "bd_enrichment_v1",
+  "hiddenSkyStar": {
+    "enabled": true,
+    "resetHourLocal": 0,
+    "clueHi": "आसमान में एक छुपा हुआ सितारा ढूँढो!",
+    "clueEn": "Find the hidden star in the sky!",
+    "foundHi": "वाह! तुमने छुपा सितारा ढूँढ लिया!",
+    "foundEn": "Yay! You found the hidden star!",
+    "rewardCrowns": 1,
+    "items": [
+      {
+        "id": "star",
+        "icon": "⭐",
+        "hi": "चमकता तारा",
+        "en": "Shiny Star"
+      },
+      {
+        "id": "kite",
+        "icon": "🪁",
+        "hi": "सुनहरी पतंग",
+        "en": "Golden Kite"
+      },
+      {
+        "id": "bird",
+        "icon": "🐦",
+        "hi": "प्यारी चिड़िया",
+        "en": "Little Bird"
+      },
+      {
+        "id": "balloon",
+        "icon": "🎈",
+        "hi": "छुपा गुब्बारा",
+        "en": "Hidden Balloon"
+      }
+    ],
+    "safeZones": [
+      {
+        "xPct": 12,
+        "yPct": 18
+      },
+      {
+        "xPct": 82,
+        "yPct": 16
+      },
+      {
+        "xPct": 24,
+        "yPct": 34
+      },
+      {
+        "xPct": 74,
+        "yPct": 30
+      },
+      {
+        "xPct": 50,
+        "yPct": 12
+      },
+      {
+        "xPct": 86,
+        "yPct": 44
+      }
+    ]
+  },
+  "soundSafari": {
+    "enabled": true,
+    "modes": {
+      "patternMatch": [
+        {
+          "id": "bird_up",
+          "hi": "ऊपर उड़ती चिड़िया",
+          "en": "Bird flying up",
+          "icon": "🐦",
+          "freqs": [
+            392,
+            494,
+            587,
+            784
+          ],
+          "durationsMs": [
+            180,
+            180,
+            180,
+            260
+          ],
+          "wrongIds": [
+            "frog_down",
+            "rain_drops"
+          ]
+        },
+        {
+          "id": "frog_down",
+          "hi": "नीचे कूदता मेंढक",
+          "en": "Frog jumping down",
+          "icon": "🐸",
+          "freqs": [
+            523,
+            392,
+            330,
+            262
+          ],
+          "durationsMs": [
+            160,
+            160,
+            160,
+            260
+          ],
+          "wrongIds": [
+            "bird_up",
+            "train_chug"
+          ]
+        },
+        {
+          "id": "rain_drops",
+          "hi": "टप-टप बारिश",
+          "en": "Gentle raindrops",
+          "icon": "🌧️",
+          "freqs": [
+            659,
+            523,
+            659,
+            494,
+            587
+          ],
+          "durationsMs": [
+            120,
+            120,
+            120,
+            120,
+            220
+          ],
+          "wrongIds": [
+            "bird_up",
+            "frog_down"
+          ]
+        },
+        {
+          "id": "train_chug",
+          "hi": "छुक-छुक ट्रेन",
+          "en": "Chug-chug train",
+          "icon": "🚂",
+          "freqs": [
+            220,
+            220,
+            294,
+            220,
+            220,
+            294
+          ],
+          "durationsMs": [
+            130,
+            130,
+            220,
+            130,
+            130,
+            220
+          ],
+          "wrongIds": [
+            "rain_drops",
+            "bell_ring"
+          ]
+        },
+        {
+          "id": "bell_ring",
+          "hi": "मीठी घंटी",
+          "en": "Sweet bell",
+          "icon": "🔔",
+          "freqs": [
+            784,
+            784,
+            784
+          ],
+          "durationsMs": [
+            220,
+            220,
+            420
+          ],
+          "wrongIds": [
+            "train_chug",
+            "frog_down"
+          ]
+        }
+      ],
+      "memoryEcho": {
+        "hi": "सुनो और वही रंग दबाओ!",
+        "en": "Listen and tap the same colors!",
+        "pads": [
+          {
+            "id": "red",
+            "color": "#FF6B6B",
+            "freq": 329.63,
+            "icon": "🔴"
+          },
+          {
+            "id": "yellow",
+            "color": "#FFD60A",
+            "freq": 440.0,
+            "icon": "🟡"
+          },
+          {
+            "id": "blue",
+            "color": "#38BDF8",
+            "freq": 523.25,
+            "icon": "🔵"
+          }
+        ],
+        "startLength": 2,
+        "maxLength": 5
+      }
+    }
+  },
+  "emotionCheckIn": {
+    "enabled": true,
+    "promptHi": "आज कैसा लग रहा है?",
+    "promptEn": "How are you feeling today?",
+    "feelings": [
+      {
+        "id": "happy",
+        "icon": "😊",
+        "hi": "खुश",
+        "en": "Happy",
+        "replyHi": "वाह! चलो कुछ मज़ेदार बनाएं!",
+        "replyEn": "Yay! Let's make something fun!",
+        "route": "watch"
+      },
+      {
+        "id": "sleepy",
+        "icon": "😴",
+        "hi": "नींद आ रही है",
+        "en": "Sleepy",
+        "replyHi": "आराम करो। एक शांत कहानी सुनें?",
+        "replyEn": "Time to rest. Shall we hear a calm story?",
+        "route": "asleep"
+      },
+      {
+        "id": "grumpy",
+        "icon": "😠",
+        "hi": "गुस्सा / चिड़चिड़ा",
+        "en": "Grumpy",
+        "replyHi": "कोई बात नहीं। चलो गुब्बारे की तरह साँस लें।",
+        "replyEn": "That's okay. Let's do balloon breathing together.",
+        "route": "balloonBreathing"
+      },
+      {
+        "id": "bored",
+        "icon": "🤔",
+        "hi": "बोर हो रहा हूँ",
+        "en": "Bored",
+        "replyHi": "चलो एक मज़ेदार पहेली या कहानी खेलें!",
+        "replyEn": "Let's play a fun riddle or silly story!",
+        "route": "riddleRoom"
+      }
+    ],
+    "balloonBreathing": {
+      "cycles": 3,
+      "inhaleSec": 3,
+      "holdSec": 1,
+      "exhaleSec": 3,
+      "inhaleHi": "लंबी साँस अंदर लो...",
+      "inhaleEn": "Breathe in slowly...",
+      "holdHi": "रोको...",
+      "holdEn": "Hold...",
+      "exhaleHi": "धीरे से बाहर छोड़ो...",
+      "exhaleEn": "Breathe out slowly...",
+      "doneHi": "शाबाश! अब अच्छा लग रहा है न?",
+      "doneEn": "Great job! Feeling calmer now?"
+    }
+  },
+  "littleScientist": {
+    "enabled": true,
+    "sectionHi": "छोटा वैज्ञानिक",
+    "sectionEn": "Little Scientist",
+    "parentCheckDefault": true,
+    "experiments": [
+      {
+        "id": "sci_float_sink",
+        "icon": "🥣",
+        "hi": "डूबेगा या तैरेगा?",
+        "en": "Float or Sink?",
+        "taskHi": "एक कटोरी पानी में चम्मच, पत्ता और प्लास्टिक का ढक्कन डालकर पहले अंदाज़ा लगाओ कि क्या तैरेगा।",
+        "taskEn": "Guess first, then drop a spoon, a leaf, and a plastic cap in a bowl of water to see which floats.",
+        "materialsHi": "कटोरी, पानी, चम्मच, पत्ता, ढक्कन",
+        "materialsEn": "Bowl, water, spoon, leaf, plastic cap",
+        "needsGrownUp": true
+      },
+      {
+        "id": "sci_shadow_clock",
+        "icon": "☀️",
+        "hi": "परछाई की घड़ी",
+        "en": "Shadow Clock",
+        "taskHi": "धूप में एक पेंसिल सीधी रखो और उसकी परछाई देखो। एक घंटे बाद फिर देखो कि वह कहाँ पहुँची।",
+        "taskEn": "Stand a pencil in sunlight and mark its shadow. Check again 1 hour later to see how it moved.",
+        "materialsHi": "पेंसिल, कागज़, धूप",
+        "materialsEn": "Pencil, paper, sunlight",
+        "needsGrownUp": false
+      },
+      {
+        "id": "sci_static_comb",
+        "icon": "🪮",
+        "hi": "जादुई कंघी",
+        "en": "Magic Comb",
+        "taskHi": "सूखे बालों पर प्लास्टिक की कंघी रगड़ो और कागज़ के छोटे टुकड़ों के पास ले जाओ। देखो वे कैसे चिपकते हैं!",
+        "taskEn": "Rub a plastic comb on dry hair and hold it near tiny bits of paper. Watch them jump up!",
+        "materialsHi": "प्लास्टिक कंघी, कागज़ के छोटे टुकड़े",
+        "materialsEn": "Plastic comb, tiny paper bits",
+        "needsGrownUp": false
+      },
+      {
+        "id": "sci_ice_rescue",
+        "icon": "🧊",
+        "hi": "बर्फ़ से बचाव",
+        "en": "Ice Rescue",
+        "taskHi": "मम्मी-पापा से बर्फ़ में एक छोटा फूल या खिलौना जमवाओ, फिर गुनगुने पानी से उसे आज़ाद करो।",
+        "taskEn": "Ask a grown-up to freeze a tiny flower or toy in ice, then rescue it with warm water and a spoon.",
+        "materialsHi": "बर्फ़ का टुकड़ा, गुनगुना पानी, चम्मच",
+        "materialsEn": "Ice cube, warm water, spoon",
+        "needsGrownUp": true
+      },
+      {
+        "id": "sci_sound_cup",
+        "icon": "🥤",
+        "hi": "पानी के सुर",
+        "en": "Water Music Cups",
+        "taskHi": "तीन गिलासों में अलग-अलग मात्रा में पानी भरो और चम्मच से हल्के से बजाकर आवाज़ सुनो।",
+        "taskEn": "Fill three cups with different amounts of water and gently tap each with a spoon to hear the pitch change.",
+        "materialsHi": "3 गिलास, पानी, चम्मच",
+        "materialsEn": "3 cups, water, spoon",
+        "needsGrownUp": true
+      },
+      {
+        "id": "sci_color_mix",
+        "icon": "🎨",
+        "hi": "नया रंग बनाओ",
+        "en": "Color Mixing Magic",
+        "taskHi": "नीले और पीले रंग को मिलाकर देखो कौन सा नया रंग बनता है! (हरा!)",
+        "taskEn": "Mix blue and yellow paint or crayon gently to discover what new color appears!",
+        "materialsHi": "नीला और पीला रंग, कागज़",
+        "materialsEn": "Blue and yellow colors, paper",
+        "needsGrownUp": false
+      },
+      {
+        "id": "sci_paper_bridge",
+        "icon": "🌉",
+        "hi": "मज़बूत कागज़ का पुल",
+        "en": "Strong Paper Bridge",
+        "taskHi": "दो किताबों के बीच एक सादा कागज़ रखो, फिर उसी कागज़ को पंखे की तरह मोड़कर देखो वह ज़्यादा वज़न कैसे उठाता है।",
+        "taskEn": "Lay flat paper between two books, then fold it like a fan (accordion) and see how much stronger it becomes.",
+        "materialsHi": "2 किताबें, 1 कागज़, कुछ सिक्के",
+        "materialsEn": "2 books, 1 paper, a few coins",
+        "needsGrownUp": false
+      },
+      {
+        "id": "sci_pulse_jump",
+        "icon": "💓",
+        "hi": "धड़कन सुनो",
+        "en": "Heartbeat Jump",
+        "taskHi": "पहले शांत बैठकर सीने पर हाथ रखो। फिर 10 बार कूदो और दोबारा धड़कन महसूस करो!",
+        "taskEn": "Place your hand on your chest while sitting still. Then do 10 jumps and feel how fast your heart beats!",
+        "materialsHi": "कुछ नहीं चाहिए",
+        "materialsEn": "Nothing needed",
+        "needsGrownUp": false
+      },
+      {
+        "id": "sci_smell_test",
+        "icon": "👃",
+        "hi": "खुशबू पहचानो",
+        "en": "Mystery Smell Game",
+        "taskHi": "आँखें बंद करके मम्मी-पापा से नींबू, पुदीना या संतरे का छिलका सूँघने को कहो और पहचानो।",
+        "taskEn": "Close your eyes and ask a grown-up to let you guess lemon, mint, or orange peel just by smell.",
+        "materialsHi": "नींबू, पुदीना या संतरा",
+        "materialsEn": "Lemon, mint, or orange peel",
+        "needsGrownUp": true
+      },
+      {
+        "id": "sci_shadow_puppets",
+        "icon": "🖐️",
+        "hi": "दीवार पर परछाई",
+        "en": "Wall Shadow Puppets",
+        "taskHi": "कमरे की लाइट कम करके टॉर्च से दीवार पर अपने हाथों से खरगोश या पक्षी की परछाई बनाओ।",
+        "taskEn": "Dim the lights and use a torch to make rabbit or bird shadow puppets on the wall with your hands.",
+        "materialsHi": "टॉर्च, दीवार",
+        "materialsEn": "Torch, wall",
+        "needsGrownUp": true
+      }
+    ]
+  },
+  "familyAudioPostcard": {
+    "enabled": true,
+    "storageKey": "bd_family_note",
+    "maxLength": 140,
+    "titleHi": "माता-पिता का संदेश (जीत पर बोलता है)",
+    "titleEn": "Parent Note (spoken on a win)",
+    "placeholderHi": "जैसे: शाबाश आरव, पापा घर आकर तुम्हारा चित्र देखेंगे!",
+    "placeholderEn": "Example: Great job Aarav, Dad cannot wait to see your drawing tonight!",
+    "defaultHi": "शाबाश! मम्मी-पापा को तुम पर गर्व है!",
+    "defaultEn": "Awesome job! Mummy and Papa are proud of you!",
+    "speakViaTTS": true
+  },
+  "printablePacks": {
+    "enabled": true,
+    "packs": [
+      {
+        "id": "ten_star_club",
+        "titleHi": "10 सितारों का क्लब चार्ट",
+        "titleEn": "10-Star Club Chart",
+        "descHi": "हर जीत पर एक सितारा रंगो। दस सितारे = घर का इनाम!",
+        "descEn": "Color one star per win. 10 stars = family reward!",
+        "boxes": 10,
+        "symbol": "☆"
+      },
+      {
+        "id": "hindi_swar_trace",
+        "titleHi": "हिंदी स्वर अभ्यास (अ आ इ ई उ ऊ)",
+        "titleEn": "Hindi Vowels Tracing Sheet",
+        "descHi": "बिंदुओं के ऊपर पेंसिल घुमाओ और ज़ोर से बोलो।",
+        "descEn": "Trace each vowel with a pencil and say it aloud.",
+        "items": [
+          "अ",
+          "आ",
+          "इ",
+          "ई",
+          "उ",
+          "ऊ",
+          "ए",
+          "ऐ",
+          "ओ",
+          "औ"
+        ]
+      },
+      {
+        "id": "park_scavenger_hunt",
+        "titleHi": "बाहर घूमने की खोज सूची",
+        "titleEn": "Park & Walk Scavenger Hunt",
+        "descHi": "बाहर घूमते समय इन चीज़ों को ढूँढो और ✓ लगाओ।",
+        "descEn": "Spot these items outside and tick the box.",
+        "items": [
+          {
+            "icon": "🍃",
+            "hi": "हरा पत्ता",
+            "en": "Green leaf"
+          },
+          {
+            "icon": "🐦",
+            "hi": "एक चिड़िया",
+            "en": "A bird"
+          },
+          {
+            "icon": "🌸",
+            "hi": "रंगीन फूल",
+            "en": "A flower"
+          },
+          {
+            "icon": "🪨",
+            "hi": "गोल पत्थर",
+            "en": "Round stone"
+          },
+          {
+            "icon": "☁️",
+            "hi": "सफ़ेद बादल",
+            "en": "White cloud"
+          },
+          {
+            "icon": "🐜",
+            "hi": "छोटी चींटी",
+            "en": "Tiny ant"
+          }
+        ]
+      }
+    ]
+  }
+}

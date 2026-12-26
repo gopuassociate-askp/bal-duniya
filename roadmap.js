@@ -3,7 +3,7 @@ const GARDEN=[[1,'🌸','पहला फूल','First Flower',12,80],[2,'🌿'
 const DAYS=[['सोम','Mon','⭐'],['मंगल','Tue','🌟'],['बुध','Wed','✨'],['गुरु','Thu','💫'],['शुक्र','Fri','🌈'],['शनि','Sat','🎈'],['रवि','Sun','👑']];
 const day0=d=>d.toLocaleDateString('en-CA');
 // Monday to Sunday of this week; a day gets its sticker if a task was confirmed that day. Missed days take nothing away.
-function weekDays(){const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);return DAYS.map((v,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const key=day0(d);return {v,key,got:wins.some(w=>w.c&&w.d===key),today:key===day0(now)}})}
+function weekDays(){const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);return DAYS.map((v,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const key=day0(d);return {v,key,got:wins.some(w=>w.c&&w.k!=='sky'&&w.d===key),today:key===day0(now)}})}
 function garden(){screen(true);const h=L2('मेरा बगीचा','My garden');txt('h2','','🌻 '+h);say(h);const n=stars(),sc=el('div','garden','');
  GARDEN.forEach(([need,e,hi,en,x,y],i)=>{const got=n>=need,b=btn('plant'+(got?' on':''),got?e:'·',()=>say(got?L2(hi,en):L2(`${need-n} सितारे और`,`${need-n} more stars`)),sc);b.style.left=x+'%';b.style.top=y+'%';b.style.zIndex=Math.round(y);b.setAttribute('aria-label',L2(hi,en))});
  const next=GARDEN.find(g=>n<g[0]);txt('div','warn',next?`⭐ ${n} · ${next[0]-n} ${L2('और, फिर','more, then')} ${next[1]} ${L2(next[2],next[3])}`:`⭐ ${n} · 🏰`);
