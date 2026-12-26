@@ -10,7 +10,7 @@ function drawPad(){screen(true);const h=L2('जादुई ड्रॉ पै�
  const hold=()=>draft={img:x.getImageData(0,0,600,660),n:drawn};
  const at=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  const line=(a,b)=>{x.globalCompositeOperation=erase?'destination-out':'source-over';x.strokeStyle=ink;x.lineWidth=erase?size*3:size;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(...a);x.lineTo(b[0]+.1,b[1]);x.stroke()};
- c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);undo.push(x.getImageData(0,0,600,660));if(undo.length>10)undo.shift();last=at(e);if(bucket){if(flood(x,o2,...last,ink)){beep([660,880]);drawn+=20;hold()}else undo.pop();return}if(stamp){x.globalCompositeOperation='source-over';x.font='72px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(stamp,...last);beep([880]);drawn+=20;hold();return}down=true;line(last,last)};
+ c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);undo.push(x.getImageData(0,0,600,660));if(undo.length>10)undo.shift();last=at(e);if(bucket){if(flood(x,o2,...last,ink)){if(page>=0)tick('c:'+PAGES[page][2]);beep([660,880]);drawn+=20;hold()}else undo.pop();return}if(stamp){x.globalCompositeOperation='source-over';x.font='72px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(stamp,...last);beep([880]);drawn+=20;hold();return}down=true;line(last,last)};
  c.onpointermove=e=>{if(!down)return;const p=at(e);line(last,p);last=p;drawn++};c.onpointerup=c.onpointercancel=()=>{if(down){down=false;hold()}};
  const mark=(row,b)=>{[...row.children].forEach(k=>k.classList.remove('on'));b.classList.add('on')};
  const colors=el('div','swatches','');INK.forEach((col,i)=>{const b=btn(i===1?'on':'','',()=>{ink=col;if(erase){erase=false;bucket=true;mark(tools,fill)}stamp=null;mark(colors,b);stamps.querySelectorAll('.on').forEach(k=>k.classList.remove('on'))},colors);b.style.background=col;b.setAttribute('aria-label','colour '+(i+1))});
@@ -19,11 +19,11 @@ function drawPad(){screen(true);const h=L2('जादुई ड्रॉ पै�
  const er=btn('','🧽',()=>{erase=true;bucket=false;stamp=null;mark(tools,er)},tools);
  btn('','↩️',()=>{const d=undo.pop();if(d){x.putImageData(d,0,0);hold()}},tools);
  const bin=btn('','🗑️',()=>{if(!bin.classList.contains('on')){bin.classList.add('on');say(L2('सब मिटाने के लिए दोबारा दबाओ','Tap again to clear'));setTimeout(()=>bin.classList.remove('on'),2500);return}undo.push(x.getImageData(0,0,600,660));x.clearRect(0,0,600,660);drawn=0;draft=null;bin.classList.remove('on')},tools);
- txt('h2','','🖍️ '+L2('रंग भरो','Colour a picture'));const pages=el('div','pages','');[['⬜','खाली पन्ना','Blank page'],...PAGES].forEach(([e,hi,en],k)=>{const b=btn(k-1===page?'on':'',e,()=>{if(k-1===page)return;page=k-1;draft=null;say(L2(hi,en));swap(drawPad)},pages);b.setAttribute('aria-label',L2(hi,en))});
+ txt('h2','','🖍️ '+L2('रंग भरो','Colour a picture'));const pages=el('div','pages','');[['⬜','खाली पन्ना','Blank page'],...PAGES].forEach(([e,hi,en],k)=>{const b=btn((k-1===page?'on':'')+(used('c:'+en)?' ticked':''),e,()=>{if(k-1===page)return;page=k-1;draft=null;say(L2(hi,en));swap(drawPad)},pages);b.setAttribute('aria-label',L2(hi,en))});
  const stamps=el('div','stamps','');STAMPS.forEach(s=>{const b=btn('',s,()=>{stamp=s;erase=false;bucket=false;mark(stamps,b)},stamps)});
  const picture=()=>{const o=document.createElement('canvas');o.width=400;o.height=440;const y=o.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,400,440);y.fillStyle='#0002';y.textAlign='center';y.textBaseline='middle';y.font='800 280px system-ui';y.fillText(page<0?GUIDES[guide]:'',200,220);y.drawImage(c,0,0,400,440);y.drawImage(top,0,0,400,440);return o.toDataURL('image/jpeg',.8)};
  const r=el('div','row','');
- btn('soft','💡 '+L2('क्या बनाऊँ?','What to draw?'),()=>{const i=TASKS.draw[rnd(TASKS.draw.length)];idea.textContent=`${i[0]} ${tl(i)}`;say(tl(i))},r);
+ btn('soft','💡 '+L2('क्या बनाऊँ?','What to draw?'),()=>{const i=pickFresh('idea',TASKS.draw);idea.textContent=`${i[0]} ${tl(i)}`;say(tl(i))},r);
  btn('soft','🔤 '+L2('ऊपर से लिखो','Trace'),()=>{if(page>=0){page=-1;draft=null;guide=1;return swap(drawPad)}guide=(guide+1)%GUIDES.length;back.textContent=GUIDES[guide];if(GUIDES[guide])say(GUIDES[guide])},r);
  const idea=txt('h2','','');
  const r2=el('div','row','');

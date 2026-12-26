@@ -41,18 +41,18 @@ function puzzle(){screen(true);let k;do k=rnd(PUZZLES.length);while(k===lastKind
  txt('div','warn',`🧩 ${puz} · ${10-puz%10} ${L2('और, फिर आतिशबाज़ी','more, then fireworks')}`)}
 
 /* short stories read aloud by her friend */
-function tales(){screen(true);const h=L2('कहानी सुनो','Story time');txt('h2','','📚 '+h);say(h);btn('go','🎲 '+L2('जादुई कहानी बनाओ','Make your own story'),()=>go(storyMix));const g=el('div','grid','');TALES.map((s,i)=>[s,i]).sort((a,b)=>(read[a[1]]||0)-(read[b[1]]||0)).forEach(([s,i],n)=>btn('tile c'+n%6,`<span>${s.e}</span><small>${L2(...s.t)}</small>${read[i]?'<em>✔</em>':''}`,()=>go(()=>tell(i,0)),g))}
+function tales(){screen(true);const h=L2('कहानी सुनो','Story time');txt('h2','','📚 '+h);say(h);btn('go','🎲 '+L2('जादुई कहानी बनाओ','Make your own story'),()=>go(storyMix));const g=el('div','grid','');TALES.map((s,i)=>[s,i]).sort((a,b)=>(used('s:'+a[0].t[1])-used('s:'+b[0].t[1]))||(read[a[1]]||0)-(read[b[1]]||0)).forEach(([s,i],n)=>btn('tile c'+n%6,`<span>${s.e}</span><small>${L2(...s.t)}</small>${used('s:'+s.t[1])?'<em>✔</em>':''}`,()=>go(()=>tell(i,0)),g))}
 function tell(i,at){screen(true);const s=TALES[i],p=s.p[at],line=L2(p[1],p[2]);txt('h2','',L2(...s.t));el('div','scene',p[0]);el('div','',robo(110));txt('div','panel',line);txt('div','warn',`${at+1} / ${s.p.length}`);
  const mark=txt('i','',''),last=at===s.p.length-1;let moved=false;
- const next=()=>{if(moved||!mark.isConnected)return;moved=true;if(last){read[i]=(read[i]||0)+1;put('bdread',read);swap(()=>taleEnd(i))}else swap(()=>tell(i,at+1))};
+ const next=()=>{if(moved||!mark.isConnected)return;moved=true;if(last){tick('s:'+TALES[i].t[1]);read[i]=(read[i]||0)+1;put('bdread',read);swap(()=>taleEnd(i))}else swap(()=>tell(i,at+1))};
  btn('go',last?'🎉':'▶',next);say(line);
  const began=Date.now(),min=Math.max(3500,line.length*95);const t0=setInterval(()=>{if(!mark.isConnected||moved)return clearInterval(t0);const ago=Date.now()-began;if(ago>min&&(!document.body.classList.contains('talking')||ago>min+6000)){clearInterval(t0);next()}},400)}
 function taleEnd(i){screen(true);el('div','',robo(170,'win'));const m=L2('कहानी पूरी हुई!','The story is done!');txt('h2','',m);say(m);party();const g=el('div','grid','');btn('tile c1',`<span>🎭</span>${L2('अब इसे करके दिखाओ','Now act it out')}`,()=>{const x=pickTask('story');go(()=>task('story',x))},g);btn('tile c4',`<span>📚</span>${L2('और कहानी','Another story')}`,()=>go(tales),g)}
 
 /* voice riddles and the story maker (content in funbank.js) */
 for(const k in BD_FUN.extraTasks)TASKS[k].push(...BD_FUN.extraTasks[k]);
-function pickFresh(key,list){let used=get('bdused_'+key,[]),pool=list.map((_,i)=>i).filter(i=>!used.includes(i));if(!pool.length){used=[];pool=list.map((_,i)=>i)}const i=pool[rnd(pool.length)];used.push(i);put('bdused_'+key,used);return list[i]}
-function riddleRoom(){screen(true);const r=pickFresh('riddles',BD_FUN.riddles),q=L2(r[3],r[4]);txt('h2','','❓ '+L2('बूझो तो जानें','Riddle time'));el('div','',robo(118));txt('div','panel',q);btn('soft','🔊 '+L2('फिर से सुनो','Hear again'),()=>say(q));
+const pickFresh=(key,list)=>pickMonth(key,list,x=>Array.isArray(x)?x.join('|'):x);let turn=0;
+function riddleRoom(){screen(true);const r=++turn%2?pickFresh('riddles',BD_FUN.riddles):pickFresh('numr',NUMR),q=L2(r[3],r[4]);txt('h2','','❓ '+L2('बूझो तो जानें','Riddle time'));el('div','',robo(118));txt('div','panel',q);btn('soft','🔊 '+L2('फिर से सुनो','Hear again'),()=>say(q));
  const msg=txt('h2','',''),g=el('div','puz','');g.style.gridTemplateColumns='repeat(3,1fr)';shuffle(r.slice(0,3)).forEach(e=>{const b=btn('',e,()=>{if(g.dataset.won)return;if(e!==r[0]){b.classList.add('no');msg.textContent=t('again');say(msg.textContent);beep([300,220]);return}g.dataset.won=1;b.classList.add('yes');puz++;put('bdpuz',puz);msg.textContent=L2('🎉 सही जवाब!','🎉 Correct!');say(msg.textContent);party();setTimeout(()=>{if(b.isConnected)swap(riddleRoom)},1800)},g)});say(q)}
 /* Hindi verbs must agree with girl, butterfly and duck */
 const SHE=['गुड़िया','एक छोटी तितली','एक गाती बत्तख'];

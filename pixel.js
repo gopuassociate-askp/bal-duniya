@@ -27,9 +27,9 @@ function toGrid(sym,N){const letter=!/\p{Extended_Pictographic}/u.test(sym);N=N|
  return {N,cell:cell.map(k=>k<0?-1:keep.indexOf(keep.includes(k)?k:near(k))),colors:keep.map(k=>HUE[k])}}
 let pixDone=get('bdpixdone',{}),pixWork=get('bdpixwork',{});
 function pixelHome(){screen(true);const h=L2('पिक्सेल रंग भरो','Pixel colouring');txt('h2','','🟦 '+h);say(h);txt('div','warn',`${PIXTOTAL} ${L2('चित्र','pictures')} · ✔ ${Object.keys(pixDone).length}`);
- btn('go','🎲 '+L2('कोई भी चित्र','Surprise me'),()=>{let k,s;for(let i=0;i<40;i++){k=rnd(PIX.length);s=PIX[k][3][rnd(PIX[k][3].length)];if(!pixDone[s])break}go(()=>pixelPlay(k,PIX[k][3].indexOf(s)))});
+ btn('go','🎲 '+L2('कोई भी चित्र','Surprise me'),()=>{let k,s;for(let i=0;i<40;i++){k=rnd(PIX.length);s=PIX[k][3][rnd(PIX[k][3].length)];if(!used('x:'+s))break}go(()=>pixelPlay(k,PIX[k][3].indexOf(s)))});
  const g=el('div','grid','');PIX.forEach((c,k)=>btn('tile c'+k%6,`<span>${c[0]}</span><small>${L2(c[1],c[2])} · ${c[3].length}</small>`,()=>go(()=>pixelList(k,0)),g))}
-function pixelList(k,page){screen(true);const list=PIX[k][3],n=24,pages=Math.ceil(list.length/n);txt('h2','',L2(PIX[k][1],PIX[k][2]));const g=el('div','pix-list','');list.slice(page*n,page*n+n).forEach((s,i)=>btn(pixDone[s]?'done-one':'',s,()=>go(()=>pixelPlay(k,page*n+i)),g));
+function pixelList(k,page){screen(true);const list=PIX[k][3],n=24,pages=Math.ceil(list.length/n);txt('h2','',L2(PIX[k][1],PIX[k][2]));const g=el('div','pix-list','');list.slice(page*n,page*n+n).forEach((s,i)=>btn(used('x:'+s)?'done-one ticked':'',s,()=>go(()=>pixelPlay(k,page*n+i)),g));
  const r=el('div','row','');if(page)btn('soft','⏮️',()=>swap(()=>pixelList(k,page-1)),r);txt('div','warn',`${page+1} / ${pages}`,r);if(page<pages-1)btn('soft','⏭️',()=>swap(()=>pixelList(k,page+1)),r)}
 function pixelPlay(k,i){screen(true);const list=PIX[k][3],sym=list[i],p=toGrid(sym),N=p.N,next=()=>swap(()=>pixelPlay(k,(i+1)%list.length));
  if(p.cell.filter(v=>v>=0).length<12){txt('div','panel',L2('यह चित्र इस फ़ोन पर नहीं बनता','This picture cannot be shown on this phone'));btn('go','⏭️',next);return}
@@ -40,7 +40,7 @@ function pixelPlay(k,i){screen(true);const list=PIX[k][3],sym=list[i],p=toGrid(s
  const pal=el('div','pix-pal','');const paintPal=()=>{[...pal.children].forEach((b,v)=>{b.classList.toggle('on',v===ink);b.querySelector('small').textContent=left(v)||'✔'})};
  p.colors.forEach((col,v)=>{const b=btn('',`<b>${v+1}</b><small></small>`,()=>{ink=v;draw();paintPal();beep([600+v*80])},pal);b.style.background=col;const q=rgb(col);b.style.color=q[0]*.3+q[1]*.6+q[2]*.1>150?'#111':'#fff'});
  const picture=()=>{const o=document.createElement('canvas');o.width=400;o.height=440;const y=o.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,400,440);y.drawImage(c,0,20,400,400);return o.toDataURL('image/jpeg',.85)};
- const win_=()=>{finished=true;pixDone[sym]=1;put('bdpixdone',pixDone);pixWork={};put('bdpixwork',pixWork);puz++;put('bdpuz',puz);party();fireworks();const m=L2('वाह! पूरा चित्र रंग गया!','Wow! You coloured it all!');msg.textContent=m;say(m)};
+ const win_=()=>{finished=true;tick('x:'+sym);pixDone[sym]=1;put('bdpixdone',pixDone);pixWork={};put('bdpixwork',pixWork);puz++;put('bdpuz',puz);party();fireworks();const m=L2('वाह! पूरा चित्र रंग गया!','Wow! You coloured it all!');msg.textContent=m;say(m)};
  const tap=e=>{if(finished)return;const r=c.getBoundingClientRect(),gx=(e.clientX-r.left)/r.width*N|0,gy=(e.clientY-r.top)/r.height*N|0;if(gx<0||gy<0||gx>=N||gy>=N)return;const q=gy*N+gx;if(p.cell[q]!==ink||done[q]==='1')return;done[q]='1';beep([900]);draw();paintPal();pixWork={s:sym,d:done.join('')};put('bdpixwork',pixWork);
   if(!left(ink)){const n=p.colors.findIndex((_,v)=>left(v));if(n<0)return win_();ink=n;draw();paintPal()}};
  let down=false;c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);down=true;tap(e)};c.onpointermove=e=>down&&tap(e);c.onpointerup=c.onpointercancel=()=>down=false;
