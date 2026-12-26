@@ -2,7 +2,7 @@
 let BR=null;
 const BL=(o,k='')=>L2(o[k?k+'Hi':'hi'],o[k?k+'En':'en']);
 const after=(el_,ms,fn)=>setTimeout(()=>{if(el_.isConnected)fn()},ms);
-const cheer=(msg,el_,next)=>{el_.textContent='🎉 '+msg;say(msg);party();after(el_,3200,()=>swap(next))};
+const cheer=(msg,el_,next)=>{el_.textContent='🎉 '+msg;say(msg);party();whenQuiet(()=>swap(next),3200,()=>el_.isConnected)};
 /* each case: title, three clues, then suspects; the first suspect did it */
 const CASES=[
 ['गाजर किसने कुतरी?|Who nibbled the carrot?',['उसके कान लंबे हैं।|It has long ears.','वह फुदक-फुदक कर चलता है।|It hops.','उसे गाजर बहुत पसंद है।|It loves carrots.'],['🐰 खरगोश|Rabbit','🐱 बिल्ली|Cat','🐟 मछली|Fish','🦁 शेर|Lion']],

@@ -3,7 +3,7 @@ let EN=null,enr=get('bd_enrichment_v1',{});
 const eL=(o,k)=>L2(o[k+'Hi'],o[k+'En']),nm=o=>L2(o.hi,o.en),keep=()=>put('bd_enrichment_v1',enr);
 /* parent note, spoken after a confirmed win */
 const parentNote=()=>get('bd_family_note','')||(EN?eL(EN.familyAudioPostcard,'default'):'');
-function praise(){if(EN&&EN.familyAudioPostcard.speakViaTTS)setTimeout(()=>say(parentNote()),2600)}
+function praise(){if(EN&&EN.familyAudioPostcard.speakViaTTS)whenQuiet(()=>say(parentNote()),2600)}
 /* one hidden star a day */
 function skyStar(){const h=EN.hiddenSkyStar;if(!h.enabled||enr.sky===today||trail.length||timeUp())return;const n=+today.replace(/-/g,''),it=h.items[n%h.items.length],z=h.safeZones[n%h.safeZones.length];
  const b=btn('skystar',it.icon,()=>{if(enr.sky===today)return;enr.sky=today;keep();for(let k=0;k<h.rewardCrowns;k++)wins.push({e:it.icon,c:true,k:'sky',d:today,n:nm(it)});put('bdwins',wins);b.remove();app.querySelector('.clue')?.remove();party();say(eL(h,'found'))});b.style.left=z.xPct+'vw';b.style.top=z.yPct+'vh';b.setAttribute('aria-label',nm(it))}
@@ -17,7 +17,7 @@ function feelings(){screen(true);const q=eL(EN.emotionCheckIn,'prompt');txt('h2'
 function feelReply(f){screen(true);el('div','big',f.icon);const r=eL(f,'reply');txt('div','panel',r);say(r);
  const to={watch,asleep:tales,balloonBreathing:breathe,riddleRoom}[f.route]||tales;btn('go','▶ '+L2('चलो','Let us go'),()=>go(to))}
 function breathe(){screen(true);const b=EN.emotionCheckIn.balloonBreathing,msg=txt('h2','',''),ball=el('div','breath','🎈');let cycle=0;
- const step=(key,sec,size,next)=>{if(!ball.isConnected)return;msg.textContent=eL(b,key);say(msg.textContent);ball.style.transitionDuration=sec+'s';if(size)ball.style.transform=`scale(${size})`;setTimeout(next,sec*1000)};
+ const step=(key,sec,size,next)=>{if(!ball.isConnected)return;msg.textContent=eL(b,key);say(msg.textContent);ball.style.transitionDuration=sec+'s';if(size)ball.style.transform=`scale(${size})`;whenQuiet(next,sec*1000)};
  const run=()=>{if(!ball.isConnected)return;if(cycle++>=b.cycles){msg.textContent=eL(b,'done');say(msg.textContent);party();return}step('inhale',b.inhaleSec,2.2,()=>step('hold',b.holdSec,0,()=>step('exhale',b.exhaleSec,1,run)))};setTimeout(run,300)}
 /* sound safari */
 function playNotes(freqs,ms,el_){let at=0;freqs.forEach((f,i)=>{setTimeout(()=>{if(!el_||el_.isConnected)tone(f,ms[i]/1000+.1,'triangle')},at);at+=ms[i]+60});return at}
@@ -30,7 +30,7 @@ function match(){screen(true);const all=EN.soundSafari.modes.patternMatch,list=a
 function echo(len){screen(true);const m=EN.soundSafari.modes.memoryEcho;txt('h2','',nm(m));const msg=txt('div','panel',`${len} ${L2('सुर','notes')}`),g=el('div','echo',''),seq=Array.from({length:len},()=>rnd(m.pads.length));let at=0,ready=false;
  const flash=i=>{const b=g.children[i];tone(m.pads[i].freq,.45,'sine');b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),380)};
  const show=()=>{ready=false;at=0;seq.forEach((i,k)=>setTimeout(()=>{if(g.isConnected)flash(i)},600+k*650));setTimeout(()=>{ready=true},600+len*650)};
- m.pads.forEach((p,i)=>{const b=btn('',p.icon,()=>{if(!ready)return;flash(i);if(i!==seq[at]){msg.textContent=t('again');say(msg.textContent);return show()}if(++at===len){ready=false;party();msg.textContent=L2('🎉 बढ़िया!','🎉 Great!');setTimeout(()=>{if(g.isConnected)swap(()=>echo(len<m.maxLength?len+1:m.startLength))},1600)}},g);b.style.background=p.color;b.setAttribute('aria-label',p.id)});
+ m.pads.forEach((p,i)=>{const b=btn('',p.icon,()=>{if(!ready)return;flash(i);if(i!==seq[at]){msg.textContent=t('again');say(msg.textContent);return show()}if(++at===len){ready=false;party();msg.textContent=L2('🎉 बढ़िया!','🎉 Great!');whenQuiet(()=>swap(()=>echo(len<m.maxLength?len+1:m.startLength)),1600,()=>g.isConnected)}},g);b.style.background=p.color;b.setAttribute('aria-label',p.id)});
  btn('soft','🔊 '+L2('फिर सुनो','Hear again'),show);show()}
 /* little scientist */
 function lab(){screen(true);const s=EN.littleScientist;txt('h2','','🔬 '+eL(s,'section'));const g=el('div','grid','');s.experiments.map((x,i)=>[x,i]).sort((a,b)=>used('sci:'+a[0].id)-used('sci:'+b[0].id)).forEach(([x],n)=>btn('tile c'+n%6,`<span>${x.icon}</span><small>${nm(x)}${used('sci:'+x.id)?' ✔':''}</small>`,()=>go(()=>experiment(x)),g))}
