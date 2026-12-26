@@ -3,7 +3,7 @@ const INK=['#111111','#e53935','#ff8a00','#fdd835','#43a047','#00acc1','#1e88e5'
 const STAMPS=['⭐','❤️','🌸','🦋','🐟','🚗','🌙','🎈','🐘','🌳'];
 const GUIDES=['','अ','आ','इ','क','ख','ग','A','B','C','1','2','3','○','△','□','❤','★'];
 let art_=get('bdart',[]),guide=0,draft=null; // draft: the drawing survives leaving the pad
-function keepArt(url){art_.push({u:url,d:today});art_=art_.slice(-12);try{localStorage.setItem('bdart',JSON.stringify(art_))}catch(e){art_=art_.slice(-4);put('bdart',art_)}}
+function keepArt(url){art_=art_.filter(a=>a.u!==url);art_.push({u:url,d:today});art_=art_.slice(-30);try{localStorage.setItem('bdart',JSON.stringify(art_))}catch(e){art_=art_.slice(-8);put('bdart',art_)}}
 function drawPad(){screen(true);const h=L2('जादुई ड्रॉ पैड','Magic draw pad');txt('h2','','🎨 '+h);say(h);
  const wrap=el('div','pad-wrap',''),back=el('b',null,GUIDES[guide],wrap),c=el('canvas',null,null,wrap),x=c.getContext('2d');c.width=600;c.height=660;c.setAttribute('aria-label',h);
  let ink=INK[1],size=14,stamp=null,erase=false,down=false,last,drawn=0;const undo=[];if(draft){x.putImageData(draft.img,0,0);drawn=draft.n}
@@ -26,10 +26,14 @@ function drawPad(){screen(true);const h=L2('जादुई ड्रॉ पै�
  const idea=txt('h2','','');
  const r2=el('div','row','');
  btn('soft','💾 '+L2('रखो','Keep'),()=>{if(!drawn)return say(L2('पहले कुछ बनाओ','Draw something first'));keepArt(picture());party();say(L2('रख लिया!','Saved!'))},r2);
+ btn('soft','📥 '+L2('फ़ोन में सहेजो','Save to phone'),()=>{if(!drawn)return say(L2('पहले कुछ बनाओ','Draw something first'));const u=picture();keepArt(u);go(()=>gate(()=>swap(()=>picturePage(u))))},r2);
  btn('soft','🖼️ '+L2('मेरे चित्र','My pictures'),()=>go(gallery),r2);
  btn('go','👨‍👩‍👧 '+t('show'),()=>{if(drawn<15)return say(L2('पहले कुछ बनाओ','Draw something first'));const u=picture();go(()=>gate(()=>{keepArt(u);draft=null;wins.push({e:'🎨',c:true,d:today,k:'draw',n:L2('ड्रॉ पैड पर चित्र बनाया','Made a picture on the draw pad')});put('bdwins',wins);swap(()=>{screen(true);const i=el('img','sheetview','');i.src=u;txt('div','panel',t('crown'));road();party();fireworks();say(t('crown'));btn('go','🎨 '+L2('और बनाओ','Draw more'),()=>go(drawPad))})}))},r2)}
 function gallery(){screen(true);txt('h2','','🖼️ '+L2('मेरे चित्र','My pictures'));if(!art_.length)return txt('div','panel',L2('अभी कोई चित्र नहीं। बनाओ और रखो!','No pictures yet. Draw and keep one!'));const g=el('div','grid','');art_.slice().reverse().forEach(a=>{const b=btn('card',`<img alt="" src="${a.u}">`,()=>go(()=>gate(()=>swap(()=>picturePage(a.u)))),g)})}
-function picturePage(u){screen(true);const c=document.createElement('canvas'),i=new Image();i.onload=()=>{c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0)};i.src=u;c.className='sheetview';app.append(c);sheetButtons(()=>c,'bal-duniya-drawing.png')}
+function picturePage(u){screen(true);const c=document.createElement('canvas'),i=new Image();i.onload=()=>{c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0)};i.src=u;c.className='sheetview';app.append(c);
+ btn('go','📥 '+L2('फ़ोन में सहेजो','Save to phone'),()=>{const a=document.createElement('a');a.href=u;a.download=`bal-duniya-drawing-${Date.now()}.jpg`;a.click();say(L2('सहेज लिया','Saved'))});
+ sheetButtons(()=>c,'bal-duniya-drawing.png');
+ const del=btn('soft','🗑️ '+L2('यह चित्र हटाओ','Delete this picture'),()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent=L2('हटाने के लिए दोबारा दबाओ','Tap again to delete');return}art_=art_.filter(a=>a.u!==u);put('bdart',art_);history.back()})}
 
 /* which animal or thing makes this sound? */
 function soundGame(){screen(true);const s=pickFresh('sounds',BD_FUN.sounds),sound=L2(s[1],s[2]),q=L2(`${sound}… कौन बोलता है?`,`${sound}… who says this?`);txt('h2','','🔊 '+L2('आवाज़ पहचानो','Guess the sound'));el('div','',robo(110));txt('div','panel',q);btn('soft','🔊 '+L2('फिर से सुनो','Hear again'),()=>say(q));
