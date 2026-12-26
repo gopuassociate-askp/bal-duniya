@@ -34,7 +34,7 @@ h2{margin:0;font-size:28px}
 <script src="new.js"></script>
 <script src="live.js"></script>
 <script>
-let LANG='hi',MINS=30;try{LANG=localStorage.getItem('bdlang')||'hi';MINS=+localStorage.getItem('bdmin')||30}catch(e){}
+let LANG='hi',MINS=240;try{LANG=localStorage.getItem('bdlang')||'hi';MINS=+localStorage.getItem('bdmin')||240}catch(e){}
 const FRESH=typeof NEWVIDEOS==='undefined'?[]:NEWVIDEOS,freshIds=new Set(FRESH.map(v=>v[0]));
 const ALL=[...FRESH,...VIDEOS.filter(v=>!freshIds.has(v[0]))];
 const inLang=v=>LANG==='all'||(v[3]?v[3]===LANG:LANG==='hi'||LANG==='en');

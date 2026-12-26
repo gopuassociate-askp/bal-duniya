@@ -4,7 +4,7 @@ let calm=false;try{calm=localStorage.getItem('bdcalm')==='true'}catch(e){}docume
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let lang='hi',mins=30;try{lang=localStorage.getItem('bdlang')==='en'?'en':'hi';mins=+localStorage.getItem('bdmin')||30}catch(e){}
+let lang='hi',mins=240;try{lang=localStorage.getItem('bdlang')==='en'?'en':'hi';mins=+localStorage.getItem('bdmin')||240}catch(e){}
 const today=new Date().toLocaleDateString('en-CA');
 let data=get('bd2');if(!data||data.day!==today)data={day:today,ids:[],stars:0,sec:0};
 let off=get('bdoff',[]),ok=get('bdok',[]),onlyOk=get('bdonly',false),wins=get('bdwins',[]),own=get('bdown',''),lastPic=null;
@@ -94,12 +94,16 @@ function liveTv(){if(timeUp())return asleep();screen(true);txt('h2','','📺 '+t
  const g=el('div','grid','');list.forEach((v,i)=>btn('tile c'+i%6,`<span>📡</span><small></small>`,()=>go(()=>play([...list.slice(i),...list.slice(0,i)],null,true)),g).querySelector('small').textContent=v[1].split(' - ')[0])}
 /* do, then win */
 function doList(){screen(true);const open=(k,x)=>{lastPic=null;const c=[...x];go(()=>task(k,c))};txt('h2','',t('do1'));say(t('do1'));const g=el('div','grid','');if(own)btn('tile c5','<span>⭐</span><small></small>',()=>open(null,['⭐',own,own,0]),g).querySelector('small').textContent=own;
- shuffle(Object.entries(TASKS).flatMap(([k,l])=>l.map(x=>[k,x]))).slice(0,own?3:4).forEach(([k,x],i)=>btn('tile c'+i,`<span>${x[0]}</span><small>${tl(x)}</small>`,()=>open(k,x),g));btn('soft','🔁 '+t('more'),doList)}
-const pickTask=pack=>{const l=TASKS[pack]||TASKS.draw;return [...(own?['⭐',own,own,0]:l[Math.floor(Math.random()*l.length)])]};
-function task(pack,x){if(x.won)return history.back();screen(true);txt('h2','',t('now'));el('div','big',x[0]);txt('div','panel',tl(x));const need=/paper|draw|card/i.test(x[2])?['✏️📄','कागज़ चाहिए','Needs paper']:/dough|leaves|socks|plant|smooth|bowl|spoon/i.test(x[2])?['🧺','घर की चीज़ें','Things at home']:['✋','कुछ नहीं चाहिए','Nothing needed'];if(x[1]!==own)btn('soft',need[0]+' '+need[lang==='hi'?1:2],()=>say(need[lang==='hi'?1:2]));if(x[3])txt('div','warn','🧑 '+t('ask'));btn('soft','🔊',()=>say(tl(x)));btn('go','✅ '+t('done'),()=>go(()=>finished(x)));say((x[3]?t('ask')+'। ':'')+tl(x))}
+ freshTasks(Object.entries(TASKS).flatMap(([k,l])=>l.map(x=>[k,x])),own?3:4).forEach(([k,x],i)=>btn('tile c'+i,`<span>${x[0]}</span><small>${tl(x)}</small>`,()=>open(k,x),g));btn('soft','🔁 '+t('more'),doList)}
+/* no repeats: finished tasks go to the back of the line, then ones already shown */
+let tried=get('bdtasks',{});
+const countTask=(x,n)=>{tried[x[2]]=(tried[x[2]]||0)+n;put('bdtasks',tried)};
+function freshTasks(list,n){const got=shuffle(list).sort((a,b)=>(tried[a[1][2]]||0)-(tried[b[1][2]]||0)).slice(0,n);got.forEach(([,x])=>countTask(x,1));return got}
+const pickTask=pack=>{const l=TASKS[pack]||TASKS.draw;return [...(own?['⭐',own,own,0]:freshTasks(l.map(x=>[pack,x]),1)[0][1])]};
+function task(pack,x){if(x.won)return history.back();screen(true);txt('h2','',t('now'));el('div','big',x[0]);txt('div','panel',tl(x));const need=x[4]?{p:['✏️📄','कागज़ चाहिए','Needs paper'],t:['🧺','घर की चीज़ें','Things at home'],n:['✋','कुछ नहीं चाहिए','Nothing needed']}[x[4]]:/paper|draw|card/i.test(x[2])?['✏️📄','कागज़ चाहिए','Needs paper']:/dough|leaves|socks|plant|smooth|bowl|spoon/i.test(x[2])?['🧺','घर की चीज़ें','Things at home']:['✋','कुछ नहीं चाहिए','Nothing needed'];if(x[1]!==own)btn('soft',need[0]+' '+need[lang==='hi'?1:2],()=>say(need[lang==='hi'?1:2]));if(x[3])txt('div','warn','🧑 '+t('ask'));btn('soft','🔊',()=>say(tl(x)));btn('go','✅ '+t('done'),()=>go(()=>finished(x)));say((x[3]?t('ask')+'। ':'')+tl(x))}
 function finished(x){if(x.won)return history.back();screen(true);say(t('show'));el('div','',robo(150));const g=el('div','grid','');btn('tile c3',`<span>👨‍👩‍👧</span>${t('show')}`,()=>go(()=>gate(()=>win(x,true))),g);btn('tile c4',`<span>🤖</span>${t('alone')}`,()=>win(x,false),g)}
 function quiz(pic){screen(true);txt('h2','',t('quiz'));say(t('quiz'));const other=shuffle(CURATED.map(v=>v[3]).filter(e=>e!==pic))[0],g=el('div','grid',''),msg=txt('h2','','');shuffle([pic,other]).forEach((e,i)=>btn('tile c'+(i*2+2),`<span>${e}</span>`,()=>{msg.textContent=t(e===pic?'right':'again');say(msg.textContent);beep(e===pic?[660,990]:[300,220])},g))}
-function win(x,crown){const pic=lastPic;x.won=1;wins.push({e:x[0],c:crown,d:today,n:tl(x)});if(x[1]===own){own='';put('bdown','')}put('bdwins',wins);lastPic=null;swap(()=>{screen(true);el('div','',robo(200,crown?'win':'happy'));txt('div','panel',t(crown?'crown':'yay'));el('div','big',x[0]);btn('go','⭐ '+t('wins'),()=>go(myWins));if(pic)btn('soft','🧩 '+t('play'),()=>go(()=>quiz(pic)))});party();fireworks();say(t(crown?'crown':'yay'))}
+function win(x,crown){const pic=lastPic;x.won=1;countTask(x,1000);wins.push({e:x[0],c:crown,d:today,n:tl(x)});if(x[1]===own){own='';put('bdown','')}put('bdwins',wins);lastPic=null;swap(()=>{screen(true);el('div','',robo(200,crown?'win':'happy'));txt('div','panel',t(crown?'crown':'yay'));el('div','big',x[0]);btn('go','⭐ '+t('wins'),()=>go(myWins));if(pic)btn('soft','🧩 '+t('play'),()=>go(()=>quiz(pic)))});party();fireworks();say(t(crown?'crown':'yay'))}
 function myWins(){screen(true);txt('h2','','⭐ '+t('wins'));say(t(wins.length?'wins':'empty'));dressUp();const j=el('div','jar','');wins.slice(-30).forEach(w=>txt('span','',w.c?'👑'+w.e:w.e,j));if(!wins.length)txt('div','panel',t('empty'));
  const r=el('div','row','');btn('soft','🖨️ '+(lang==='hi'?'10 सितारों का चार्ट':'10-star chart'),()=>go(()=>gate(chartPage)),r);if(wins.length)btn('soft','📜 '+(lang==='hi'?'प्रमाणपत्र':'Certificate'),()=>go(()=>gate(certPage)),r)}
 /* fun: balloons to pop, fireworks for a win */
