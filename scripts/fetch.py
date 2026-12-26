@@ -52,7 +52,7 @@ for handle, cat, lang in json.load(open('channels.json')):
         info = json.loads(get(f'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={m.group(1)}'))
         if BAD.search(info['title']):
             continue
-        live.append([m.group(1), info['author_name'], lang])
+        live.append([m.group(1), info['author_name'], lang, cat])
         print('LIVE', handle, '|', info['author_name'], '|', info['title'][:90])
     except Exception as err:
         print('NOLIVE', handle, type(err).__name__)
