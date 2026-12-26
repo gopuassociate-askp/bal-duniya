@@ -1,0 +1,1095 @@
+{
+ "schemaVersion": "1.0",
+ "collection": {
+  "id": "bal-duniya-think-and-play",
+  "title": {
+   "hi": "सोचो और खेलो",
+   "en": "Think & Play"
+  },
+  "description": {
+   "hi": "छोटे खेल, बड़ी सीख! तस्वीरें देखो, सोचो और खेलो।",
+   "en": "Little games, big discoveries. Look, think and play."
+  },
+  "ageRange": {
+   "min": 5,
+   "max": 7
+  },
+  "languageDefault": "hi",
+  "languages": [
+   "hi",
+   "en"
+  ],
+  "principles": [
+   "picture_first",
+   "no_countdown",
+   "no_autoplay",
+   "gentle_retry",
+   "large_touch_targets",
+   "short_rounds"
+  ]
+ },
+ "feedback": {
+  "correct": {
+   "hi": [
+    "शाबाश! सही जवाब!",
+    "वाह! तुमने कर दिखाया!",
+    "बहुत खूब!"
+   ],
+   "en": [
+    "Well done! That's right!",
+    "You did it!",
+    "Great thinking!"
+   ]
+  },
+  "tryAgain": {
+   "hi": [
+    "कोई बात नहीं, फिर कोशिश करो।",
+    "एक बार और सोचते हैं।"
+   ],
+   "en": [
+    "That's okay. Try again.",
+    "Let's think once more."
+   ]
+  },
+  "hint": {
+   "hi": [
+    "तस्वीरों को ध्यान से देखो।",
+    "एक छोटा-सा इशारा: फिर से देखो।"
+   ],
+   "en": [
+    "Look carefully at the pictures.",
+    "Here's a little hint: take another look."
+   ]
+  },
+  "completion": {
+   "hi": "खेल पूरा हुआ! अब चाहो तो एक और खेल चुनो।",
+   "en": "Game complete! Choose another game if you like."
+  }
+ },
+ "games": [
+  {
+   "id": "picture-jigsaw",
+   "order": 1,
+   "category": "picture_puzzles",
+   "title": {
+    "hi": "तस्वीर जोड़ो",
+    "en": "Picture Jigsaw"
+   },
+   "description": {
+    "hi": "टुकड़ों को सही जगह लगाकर तस्वीर पूरी करो।",
+    "en": "Put the pieces in the right places to complete the picture."
+   },
+   "ageRange": {
+    "min": 5,
+    "max": 7
+   },
+   "estimatedMinutes": 2,
+   "learningGoals": [
+    "spatial_reasoning",
+    "visual_discrimination",
+    "patience"
+   ],
+   "instructions": {
+    "hi": "तस्वीर के टुकड़ों को देखो। हर टुकड़े को उसकी सही जगह पर लगाओ।",
+    "en": "Look at the picture pieces. Place each piece in the correct spot."
+   },
+   "interaction": {
+    "type": "tap_select_then_tap_slot",
+    "alternative": "drag_and_drop",
+    "successCondition": "all_pieces_in_correct_slots",
+    "allowRetry": true,
+    "showReferenceImage": true
+   },
+   "levels": [
+    {
+     "id": "easy",
+     "label": {
+      "hi": "आसान",
+      "en": "Easy"
+     },
+     "pieceCount": 4,
+     "imageKey": "jigsaw_elephant",
+     "imageDescription": "Friendly cartoon elephant in a sunny green field",
+     "pieces": [
+      {
+       "id": "p1",
+       "correctSlot": 0
+      },
+      {
+       "id": "p2",
+       "correctSlot": 1
+      },
+      {
+       "id": "p3",
+       "correctSlot": 2
+      },
+      {
+       "id": "p4",
+       "correctSlot": 3
+      }
+     ]
+    },
+    {
+     "id": "medium",
+     "label": {
+      "hi": "थोड़ा मुश्किल",
+      "en": "A Little Harder"
+     },
+     "pieceCount": 6,
+     "imageKey": "jigsaw_butterfly",
+     "imageDescription": "Colourful butterfly sitting on a flower",
+     "pieces": [
+      {
+       "id": "p1",
+       "correctSlot": 0
+      },
+      {
+       "id": "p2",
+       "correctSlot": 1
+      },
+      {
+       "id": "p3",
+       "correctSlot": 2
+      },
+      {
+       "id": "p4",
+       "correctSlot": 3
+      },
+      {
+       "id": "p5",
+       "correctSlot": 4
+      },
+      {
+       "id": "p6",
+       "correctSlot": 5
+      }
+     ]
+    },
+    {
+     "id": "challenge",
+     "label": {
+      "hi": "चुनौती",
+      "en": "Challenge"
+     },
+     "pieceCount": 9,
+     "imageKey": "jigsaw_train",
+     "imageDescription": "Cheerful toy train in green countryside",
+     "pieces": [
+      {
+       "id": "p1",
+       "correctSlot": 0
+      },
+      {
+       "id": "p2",
+       "correctSlot": 1
+      },
+      {
+       "id": "p3",
+       "correctSlot": 2
+      },
+      {
+       "id": "p4",
+       "correctSlot": 3
+      },
+      {
+       "id": "p5",
+       "correctSlot": 4
+      },
+      {
+       "id": "p6",
+       "correctSlot": 5
+      },
+      {
+       "id": "p7",
+       "correctSlot": 6
+      },
+      {
+       "id": "p8",
+       "correctSlot": 7
+      },
+      {
+       "id": "p9",
+       "correctSlot": 8
+      }
+     ]
+    }
+   ],
+   "offlineActivity": {
+    "hi": "कागज़ पर अपना पसंदीदा जानवर बनाओ।",
+    "en": "Draw your favourite animal on paper."
+   },
+   "assetNotes": "imageKey values are identifiers; map them to locally hosted images in your repository."
+  },
+  {
+   "id": "complete-the-pattern",
+   "order": 2,
+   "category": "logic_patterns",
+   "title": {
+    "hi": "आगे क्या आएगा?",
+    "en": "Complete the Pattern"
+   },
+   "description": {
+    "hi": "तस्वीरों का क्रम देखकर अगली तस्वीर चुनो।",
+    "en": "Look at the picture sequence and choose what comes next."
+   },
+   "ageRange": {
+    "min": 5,
+    "max": 7
+   },
+   "estimatedMinutes": 2,
+   "learningGoals": [
+    "pattern_recognition",
+    "sequencing",
+    "early_math"
+   ],
+   "instructions": {
+    "hi": "तस्वीरों का क्रम ध्यान से देखो। खाली जगह में सही तस्वीर चुनो।",
+    "en": "Look carefully at the sequence. Choose the picture that belongs in the empty space."
+   },
+   "interaction": {
+    "type": "tap_answer",
+    "successCondition": "selected_option_id_equals_answer_id",
+    "allowRetry": true
+   },
+   "rounds": [
+    {
+     "id": "pattern-01",
+     "level": "easy",
+     "prompt": {
+      "hi": "अब कौन-सा रंग आएगा?",
+      "en": "Which colour comes next?"
+     },
+     "sequence": [
+      "🔴",
+      "🔵",
+      "🔴",
+      "🔵",
+      "?"
+     ],
+     "options": [
+      {
+       "id": "a",
+       "symbol": "🔴",
+       "label": {
+        "hi": "लाल",
+        "en": "Red"
+       }
+      },
+      {
+       "id": "b",
+       "symbol": "🔵",
+       "label": {
+        "hi": "नीला",
+        "en": "Blue"
+       }
+      },
+      {
+       "id": "c",
+       "symbol": "🟡",
+       "label": {
+        "hi": "पीला",
+        "en": "Yellow"
+       }
+      }
+     ],
+     "answerId": "a",
+     "hint": {
+      "hi": "लाल और नीला बारी-बारी से आ रहे हैं।",
+      "en": "Red and blue take turns."
+     },
+     "explanation": {
+      "hi": "लाल, नीला, लाल, नीला—अब लाल आएगा।",
+      "en": "Red, blue, red, blue—so red comes next."
+     }
+    },
+    {
+     "id": "pattern-02",
+     "level": "easy",
+     "prompt": {
+      "hi": "फल का क्रम पूरा करो।",
+      "en": "Complete the fruit pattern."
+     },
+     "sequence": [
+      "🍎",
+      "🍌",
+      "🍎",
+      "🍌",
+      "?"
+     ],
+     "options": [
+      {
+       "id": "a",
+       "symbol": "🍎",
+       "label": {
+        "hi": "सेब",
+        "en": "Apple"
+       }
+      },
+      {
+       "id": "b",
+       "symbol": "🍌",
+       "label": {
+        "hi": "केला",
+        "en": "Banana"
+       }
+      },
+      {
+       "id": "c",
+       "symbol": "🍇",
+       "label": {
+        "hi": "अंगूर",
+        "en": "Grapes"
+       }
+      }
+     ],
+     "answerId": "a",
+     "hint": {
+      "hi": "दो फल बारी-बारी से आ रहे हैं।",
+      "en": "Two fruits are taking turns."
+     },
+     "explanation": {
+      "hi": "सेब और केला दोहराए जा रहे हैं।",
+      "en": "Apple and banana repeat."
+     }
+    },
+    {
+     "id": "pattern-03",
+     "level": "medium",
+     "prompt": {
+      "hi": "आकारों का क्रम पूरा करो।",
+      "en": "Complete the shape pattern."
+     },
+     "sequence": [
+      "⚪",
+      "⚪",
+      "◼️",
+      "⚪",
+      "⚪",
+      "◼️",
+      "?"
+     ],
+     "options": [
+      {
+       "id": "a",
+       "symbol": "⚪",
+       "label": {
+        "hi": "गोला",
+        "en": "Circle"
+       }
+      },
+      {
+       "id": "b",
+       "symbol": "◼️",
+       "label": {
+        "hi": "वर्ग",
+        "en": "Square"
+       }
+      },
+      {
+       "id": "c",
+       "symbol": "🔺",
+       "label": {
+        "hi": "त्रिकोण",
+        "en": "Triangle"
+       }
+      }
+     ],
+     "answerId": "a",
+     "hint": {
+      "hi": "दो गोले के बाद एक वर्ग आता है।",
+      "en": "Two circles come before one square."
+     },
+     "explanation": {
+      "hi": "क्रम है: गोला, गोला, वर्ग।",
+      "en": "The repeating pattern is circle, circle, square."
+     }
+    },
+    {
+     "id": "pattern-04",
+     "level": "challenge",
+     "prompt": {
+      "hi": "इस क्रम में अगला कौन-सा फल आएगा?",
+      "en": "Which fruit comes next?"
+     },
+     "sequence": [
+      "🍎",
+      "🍎",
+      "🍌",
+      "🍎",
+      "🍎",
+      "🍌",
+      "?"
+     ],
+     "options": [
+      {
+       "id": "a",
+       "symbol": "🍎",
+       "label": {
+        "hi": "सेब",
+        "en": "Apple"
+       }
+      },
+      {
+       "id": "b",
+       "symbol": "🍌",
+       "label": {
+        "hi": "केला",
+        "en": "Banana"
+       }
+      },
+      {
+       "id": "c",
+       "symbol": "🍊",
+       "label": {
+        "hi": "संतरा",
+        "en": "Orange"
+       }
+      }
+     ],
+     "answerId": "a",
+     "hint": {
+      "hi": "दो सेब के बाद एक केला आता है।",
+      "en": "Two apples come before one banana."
+     },
+     "explanation": {
+      "hi": "दो सेब और एक केला बार-बार आते हैं।",
+      "en": "The pattern repeats two apples, then one banana."
+     }
+    }
+   ],
+   "offlineActivity": {
+    "hi": "तीन रंगों की चीज़ों से अपना रंगों का क्रम बनाओ।",
+    "en": "Make your own colour pattern using objects of three colours."
+   }
+  },
+  {
+   "id": "memory-match",
+   "order": 3,
+   "category": "memory",
+   "title": {
+    "hi": "जोड़ी मिलाओ",
+    "en": "Memory Match"
+   },
+   "description": {
+    "hi": "तस्वीरें पलटो और एक जैसी जोड़ियाँ ढूँढो।",
+    "en": "Turn over the cards and find matching pairs."
+   },
+   "ageRange": {
+    "min": 5,
+    "max": 7
+   },
+   "estimatedMinutes": 2,
+   "learningGoals": [
+    "working_memory",
+    "attention",
+    "visual_recognition"
+   ],
+   "instructions": {
+    "hi": "एक बार में दो कार्ड पलटो। एक जैसी तस्वीरों की जोड़ी ढूँढो।",
+    "en": "Turn over two cards at a time. Find two pictures that match."
+   },
+   "interaction": {
+    "type": "flip_two_cards",
+    "successCondition": "all_pairs_found",
+    "allowRetry": true,
+    "mismatchBehaviour": "Show both cards briefly, then turn them face down. Do not subtract points."
+   },
+   "levels": [
+    {
+     "id": "easy",
+     "label": {
+      "hi": "आसान",
+      "en": "Easy"
+     },
+     "pairs": 3,
+     "cards": [
+      "🐘",
+      "🐘",
+      "🐱",
+      "🐱",
+      "🦋",
+      "🦋"
+     ]
+    },
+    {
+     "id": "medium",
+     "label": {
+      "hi": "थोड़ा मुश्किल",
+      "en": "A Little Harder"
+     },
+     "pairs": 4,
+     "cards": [
+      "🍎",
+      "🍎",
+      "🚗",
+      "🚗",
+      "🐟",
+      "🐟",
+      "⭐",
+      "⭐"
+     ]
+    },
+    {
+     "id": "challenge",
+     "label": {
+      "hi": "चुनौती",
+      "en": "Challenge"
+     },
+     "pairs": 6,
+     "cards": [
+      "🐼",
+      "🐼",
+      "🌻",
+      "🌻",
+      "🚂",
+      "🚂",
+      "🍉",
+      "🍉",
+      "🦆",
+      "🦆",
+      "⚽",
+      "⚽"
+     ]
+    }
+   ],
+   "cardBack": "Bal Duniya star or robot illustration",
+   "offlineActivity": {
+    "hi": "घर की तीन चीज़ें देखो, फिर आँखें बंद करके उनके नाम याद करो।",
+    "en": "Look at three objects at home, close your eyes, and try to remember them."
+   }
+  },
+  {
+   "id": "little-maze",
+   "order": 4,
+   "category": "logic_mazes",
+   "title": {
+    "hi": "खरगोश का रास्ता",
+    "en": "Little Maze"
+   },
+   "description": {
+    "hi": "खरगोश को गाजर तक पहुँचने का रास्ता दिखाओ।",
+    "en": "Help the rabbit find a path to the carrot."
+   },
+   "ageRange": {
+    "min": 5,
+    "max": 7
+   },
+   "estimatedMinutes": 2,
+   "learningGoals": [
+    "planning",
+    "spatial_reasoning",
+    "problem_solving"
+   ],
+   "instructions": {
+    "hi": "खरगोश को रास्ते से गाजर तक ले जाओ। दीवारों से बचो।",
+    "en": "Guide the rabbit along the path to the carrot. Avoid the walls."
+   },
+   "interaction": {
+    "type": "tap_adjacent_cell",
+    "alternative": "large_direction_buttons",
+    "successCondition": "player_reaches_goal",
+    "allowRetry": true,
+    "invalidMoveFeedback": {
+     "hi": "यहाँ दीवार है। दूसरा रास्ता देखो।",
+     "en": "There is a wall here. Try another path."
+    }
+   },
+   "gridLegend": {
+    "S": "start",
+    "G": "goal",
+    "#": "wall",
+    ".": "path"
+   },
+   "levels": [
+    {
+     "id": "easy",
+     "label": {
+      "hi": "आसान",
+      "en": "Easy"
+     },
+     "grid": [
+      "S..",
+      "##.",
+      "..G"
+     ],
+     "start": [
+      0,
+      0
+     ],
+     "goal": [
+      2,
+      2
+     ],
+     "validPath": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "medium",
+     "label": {
+      "hi": "थोड़ा मुश्किल",
+      "en": "A Little Harder"
+     },
+     "grid": [
+      "S.#.",
+      "..#.",
+      "#...",
+      "...G"
+     ],
+     "start": [
+      0,
+      0
+     ],
+     "goal": [
+      3,
+      3
+     ],
+     "validPath": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ]
+    },
+    {
+     "id": "challenge",
+     "label": {
+      "hi": "चुनौती",
+      "en": "Challenge"
+     },
+     "grid": [
+      "S....",
+      "###..",
+      "...#.",
+      ".....",
+      "...#G"
+     ],
+     "start": [
+      0,
+      0
+     ],
+     "goal": [
+      4,
+      4
+     ],
+     "validPath": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       4
+      ]
+     ]
+    }
+   ],
+   "offlineActivity": {
+    "hi": "कागज़ पर एक छोटा रास्ता बनाओ और घर के किसी बड़े को हल करने दो।",
+    "en": "Draw a little maze on paper and ask an adult to solve it."
+   }
+  },
+  {
+   "id": "robot-directions",
+   "order": 5,
+   "category": "early_coding",
+   "title": {
+    "hi": "रोबोट को रास्ता बताओ",
+    "en": "Robot Directions"
+   },
+   "description": {
+    "hi": "तीर चुनकर रोबोट को तारे तक पहुँचाओ।",
+    "en": "Choose arrows to guide the robot to the star."
+   },
+   "ageRange": {
+    "min": 5,
+    "max": 7
+   },
+   "estimatedMinutes": 2,
+   "learningGoals": [
+    "sequencing",
+    "directional_language",
+    "early_computational_thinking"
+   ],
+   "instructions": {
+    "hi": "तीर चुनो। फिर चलाओ दबाकर देखो कि रोबोट तारे तक पहुँचता है या नहीं।",
+    "en": "Choose the arrows, then press Go to see if the robot reaches the star."
+   },
+   "interaction": {
+    "type": "build_command_sequence_then_run",
+    "commands": [
+     "up",
+     "down",
+     "left",
+     "right"
+    ],
+    "successCondition": "robot_reaches_goal_without_hitting_wall",
+    "allowRetry": true,
+    "runOnlyOnChildPress": true
+   },
+   "levels": [
+    {
+     "id": "easy",
+     "label": {
+      "hi": "आसान",
+      "en": "Easy"
+     },
+     "gridSize": [
+      3,
+      3
+     ],
+     "start": [
+      0,
+      0
+     ],
+     "goal": [
+      0,
+      2
+     ],
+     "walls": [],
+     "solution": [
+      "right",
+      "right"
+     ],
+     "maxCommands": 3,
+     "prompt": {
+      "hi": "रोबोट को दाईं ओर तारे तक ले जाओ।",
+      "en": "Move the robot right to the star."
+     }
+    },
+    {
+     "id": "medium",
+     "label": {
+      "hi": "थोड़ा मुश्किल",
+      "en": "A Little Harder"
+     },
+     "gridSize": [
+      3,
+      3
+     ],
+     "start": [
+      0,
+      0
+     ],
+     "goal": [
+      2,
+      2
+     ],
+     "walls": [
+      [
+       1,
+       1
+      ]
+     ],
+     "solution": [
+      "right",
+      "right",
+      "down",
+      "down"
+     ],
+     "maxCommands": 6,
+     "prompt": {
+      "hi": "बीच की दीवार से बचकर तारे तक पहुँचो।",
+      "en": "Avoid the middle wall and reach the star."
+     }
+    },
+    {
+     "id": "challenge",
+     "label": {
+      "hi": "चुनौती",
+      "en": "Challenge"
+     },
+     "gridSize": [
+      4,
+      4
+     ],
+     "start": [
+      3,
+      0
+     ],
+     "goal": [
+      0,
+      3
+     ],
+     "walls": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "solution": [
+      "up",
+      "up",
+      "up",
+      "right",
+      "right",
+      "right"
+     ],
+     "maxCommands": 8,
+     "prompt": {
+      "hi": "रोबोट को ऊपर और दाईं ओर ले जाकर तारे तक पहुँचाओ।",
+      "en": "Guide the robot up and right to reach the star."
+     }
+    }
+   ],
+   "offlineActivity": {
+    "hi": "किसी खिलौने को तीन आसान निर्देश देकर एक जगह से दूसरी जगह पहुँचाओ।",
+    "en": "Give a toy three simple directions to move from one place to another."
+   }
+  },
+  {
+   "id": "feelings-detective",
+   "order": 6,
+   "category": "emotional_learning",
+   "title": {
+    "hi": "चेहरे से पहचानो",
+    "en": "Feelings Detective"
+   },
+   "description": {
+    "hi": "चेहरे और छोटी कहानियों से भावनाएँ पहचानो।",
+    "en": "Recognise feelings from faces and little stories."
+   },
+   "ageRange": {
+    "min": 5,
+    "max": 7
+   },
+   "estimatedMinutes": 2,
+   "learningGoals": [
+    "emotional_vocabulary",
+    "empathy",
+    "perspective_taking"
+   ],
+   "instructions": {
+    "hi": "चेहरे को ध्यान से देखो। तुम्हें क्या लगता है, यह बच्चा कैसा महसूस कर रहा है?",
+    "en": "Look carefully at the face. How do you think this child might feel?"
+   },
+   "interaction": {
+    "type": "tap_one_or_more_feelings",
+    "successCondition": "child_selects_a_reasonable_feeling",
+    "allowMultipleReasonableAnswers": true,
+    "allowRetry": true,
+    "importantNote": "Do not present emotions as diagnoses. Different people can feel differently in the same situation."
+   },
+   "feelings": [
+    {
+     "id": "happy",
+     "symbol": "😊",
+     "label": {
+      "hi": "खुश",
+      "en": "Happy"
+     }
+    },
+    {
+     "id": "sad",
+     "symbol": "😢",
+     "label": {
+      "hi": "उदास",
+      "en": "Sad"
+     }
+    },
+    {
+     "id": "surprised",
+     "symbol": "😮",
+     "label": {
+      "hi": "हैरान",
+      "en": "Surprised"
+     }
+    },
+    {
+     "id": "worried",
+     "symbol": "😟",
+     "label": {
+      "hi": "चिंतित",
+      "en": "Worried"
+     }
+    },
+    {
+     "id": "angry",
+     "symbol": "😠",
+     "label": {
+      "hi": "गुस्सा",
+      "en": "Angry"
+     }
+    },
+    {
+     "id": "calm",
+     "symbol": "😌",
+     "label": {
+      "hi": "शांत",
+      "en": "Calm"
+     }
+    }
+   ],
+   "rounds": [
+    {
+     "id": "feeling-01",
+     "prompt": {
+      "hi": "आरव को जन्मदिन पर एक सुंदर चित्र मिला। उसे कैसा लग सकता है?",
+      "en": "Aarav received a lovely picture for his birthday. How might he feel?"
+     },
+     "illustrationKey": "child_receives_gift",
+     "reasonableAnswers": [
+      "happy",
+      "surprised"
+     ],
+     "discussion": {
+      "hi": "उसे खुशी या आश्चर्य दोनों महसूस हो सकते हैं।",
+      "en": "He might feel happy or surprised."
+     }
+    },
+    {
+     "id": "feeling-02",
+     "prompt": {
+      "hi": "मीरा का खिलौना टूट गया। उसे कैसा लग सकता है?",
+      "en": "Meera's toy broke. How might she feel?"
+     },
+     "illustrationKey": "child_broken_toy",
+     "reasonableAnswers": [
+      "sad",
+      "angry",
+      "worried"
+     ],
+     "discussion": {
+      "hi": "अलग-अलग लोग अलग महसूस कर सकते हैं। हम मीरा से पूछ सकते हैं कि वह कैसी है।",
+      "en": "Different people may feel differently. We can ask Meera how she feels."
+     }
+    },
+    {
+     "id": "feeling-03",
+     "prompt": {
+      "hi": "कबीर का दोस्त उसके साथ खेलने आया। उसे कैसा लग सकता है?",
+      "en": "Kabir's friend came to play with him. How might he feel?"
+     },
+     "illustrationKey": "two_friends_playing",
+     "reasonableAnswers": [
+      "happy",
+      "surprised"
+     ],
+     "discussion": {
+      "hi": "दोस्त के आने पर कबीर खुश हो सकता है।",
+      "en": "Kabir might feel happy that his friend came."
+     }
+    },
+    {
+     "id": "feeling-04",
+     "prompt": {
+      "hi": "सिया पहली बार मंच पर गाना गाने जा रही है। उसे कैसा लग सकता है?",
+      "en": "Sia is going to sing on a stage for the first time. How might she feel?"
+     },
+     "illustrationKey": "child_about_to_sing",
+     "reasonableAnswers": [
+      "worried",
+      "happy",
+      "surprised"
+     ],
+     "discussion": {
+      "hi": "वह खुश भी हो सकती है और थोड़ी घबराई हुई भी।",
+      "en": "She might feel excited and a little worried at the same time."
+     }
+    }
+   ],
+   "offlineActivity": {
+    "hi": "घर में किसी से पूछो: आज आपको किस बात से खुशी मिली?",
+    "en": "Ask someone at home: What made you happy today?"
+   }
+  }
+ ],
+ "implementationNotes": {
+  "compatibility": "This is a content data file, not a complete game engine. The app needs JavaScript renderers for each interaction.type.",
+  "suggestedFileName": "think-and-play-games.json",
+  "suggestedRepositoryPath": "data/think-and-play-games.json",
+  "assetHandling": "imageKey and illustrationKey are asset identifiers, not URLs. Map them to illustrations stored in your repository. Emoji are fallback placeholders.",
+  "languageHandling": "Use hi or en based on the app language setting; fall back to hi if a translation is missing.",
+  "progressStorage": "Store only minimal local completion state if needed. Do not store children's names, photos, voice recordings or behavioural profiles.",
+  "accessibility": [
+   "Use large touch targets.",
+   "Do not rely on colour alone to communicate answers.",
+   "Provide optional spoken instructions.",
+   "Do not use countdown timers.",
+   "Allow retries without losing points.",
+   "Respect reduced-motion preferences."
+  ],
+  "testing": [
+   "Validate with JSON.parse before loading.",
+   "Test each level on a small Android phone.",
+   "Verify every puzzle has a reachable solution.",
+   "Have an adult check translations and instructions.",
+   "Observe children using the games without coaching."
+  ]
+ }
+}
