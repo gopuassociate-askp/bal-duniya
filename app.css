@@ -29,9 +29,18 @@ input,textarea{font:inherit;font-size:18px;width:100%;padding:12px;border-radius
 .item img{width:86px;border-radius:10px}.item span{flex:1}.item button{font-size:24px;background:#eee;border-radius:12px;padding:6px 8px}.item button.on{background:#ffd60a}
 #player{position:fixed;inset:0;z-index:20;background:#14102e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 #box{width:100%;max-width:760px;aspect-ratio:16/9;background:#000}#box iframe{width:100%;height:100%;border:0}
-#ctl{display:flex;gap:12px}#ctl button{font-size:34px;background:#5a33d6;border-radius:22px;padding:10px 20px;color:#fff}
+#ctl{display:flex;gap:8px;width:100%;max-width:520px;padding:0 8px}#ctl button{flex:1;min-width:0;font-size:28px;line-height:1.2;background:#5a33d6;border-radius:18px;padding:12px 0;color:#fff}
+#player.tall:not(.full) #box{width:auto;height:min(72dvh,170vw);aspect-ratio:9/16}
 #in{display:contents}
 #player.full #in{display:block;position:fixed;inset:0;background:#000}#player.full #box{position:absolute;inset:0;max-width:none;width:100%;height:100%}
-#player.full #ctl{position:absolute;top:8px;left:8px;right:8px;justify-content:space-between;pointer-events:none;z-index:2}#player.full #ctl button{pointer-events:auto;font-size:24px;padding:8px 14px;background:#000a}
-@media(orientation:portrait){#player.full #in{inset:auto;top:50%;left:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}}
+#player.full #ctl{position:absolute;top:8px;left:8px;right:8px;width:auto;max-width:none;padding:0;justify-content:space-between;pointer-events:none;z-index:2}#player.full #ctl button{flex:0 0 auto;min-width:52px;pointer-events:auto;font-size:24px;padding:8px 14px;background:#000a}
+@media(orientation:portrait){#player.full:not(.tall) #in{inset:auto;top:50%;left:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}}
 .bit{position:fixed;z-index:40;top:-30px;font-size:28px;pointer-events:none;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+
+.nav{display:flex;gap:8px}.bar .chip{padding:10px 14px}.tube{width:70px}
+.balloons{display:flex;justify-content:space-around;width:100%;padding-top:14px}.balloon{background:none;font-size:52px;padding:0;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-18px) rotate(6deg)}}
+.spark{position:fixed;z-index:45;width:10px;height:10px;border-radius:50%;pointer-events:none;box-shadow:0 0 10px 3px #fff8;animation:spark .9s ease-out forwards}@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+#sky::after{content:"✨      ⭐            ✨";white-space:pre;position:absolute;top:22%;left:4%;font-size:22px;animation:twinkle 2.2s infinite}@keyframes twinkle{50%{opacity:.2}}
+/* full screen: buttons get their own strip, never on the video */
+#player.full #box{top:64px;height:calc(100% - 64px)}
+#player.full #ctl button{flex:1 1 0;max-width:96px;min-width:0;padding:8px 0;background:#5a33d6}
