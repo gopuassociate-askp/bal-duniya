@@ -1,0 +1,543 @@
+{
+  "version": "1.0.0",
+  "app": "Bal Duniya",
+  "targetAge": "5-7",
+  "modeLabelHi": "दिमागी खेल (5–7 साल)",
+  "modeLabelEn": "Brain Challenge (5–7 yrs)",
+  "privacySafe": true,
+  "storageKey": "bd_brain_v1",
+  "detectiveCases": [
+    {
+      "id": "det_mango",
+      "titleHi": "आम किसने खाया?",
+      "titleEn": "Who Ate the Mango?",
+      "cluesHi": [
+        "रसोई में मिट्टी के निशान मिले।",
+        "चोर हाथी से छोटा है।",
+        "वह पेड़ पर चढ़ सकता है।"
+      ],
+      "cluesEn": [
+        "Muddy footprints were found in the kitchen.",
+        "The culprit is smaller than an elephant.",
+        "It can climb a tree."
+      ],
+      "suspects": [
+        {
+          "id": "monkey",
+          "icon": "🐒",
+          "hi": "बंदर",
+          "en": "Monkey",
+          "isCulprit": true,
+          "reasonHi": "शाबाश! बंदर छोटा है और पेड़ पर चढ़ता है।",
+          "reasonEn": "Correct! The monkey is small and climbs trees."
+        },
+        {
+          "id": "elephant",
+          "icon": "🐘",
+          "hi": "हाथी",
+          "en": "Elephant",
+          "isCulprit": false,
+          "reasonHi": "हाथी तो बहुत बड़ा है!",
+          "reasonEn": "Elephant is too big!"
+        },
+        {
+          "id": "fish",
+          "icon": "🐟",
+          "hi": "मछली",
+          "en": "Fish",
+          "isCulprit": false,
+          "reasonHi": "मछली रसोई में नहीं चल सकती।",
+          "reasonEn": "Fish cannot walk in the kitchen."
+        },
+        {
+          "id": "turtle",
+          "icon": "🐢",
+          "hi": "कछुआ",
+          "en": "Turtle",
+          "isCulprit": false,
+          "reasonHi": "कछुआ पेड़ पर नहीं चढ़ सकता।",
+          "reasonEn": "Turtle cannot climb trees."
+        }
+      ]
+    },
+    {
+      "id": "det_bell",
+      "titleHi": "घंटी किसने बजाई?",
+      "titleEn": "Who Rang the Bell?",
+      "cluesHi": [
+        "घंटी बहुत ऊपर लटकी हुई थी।",
+        "दरवाज़े के पास एक पंख मिला।",
+        "वह आसमान में उड़ सकता है।"
+      ],
+      "cluesEn": [
+        "The bell was hanging very high up.",
+        "A colorful feather was found near the door.",
+        "It can fly in the sky."
+      ],
+      "suspects": [
+        {
+          "id": "peacock",
+          "icon": "🦚",
+          "hi": "मोर",
+          "en": "Peacock",
+          "isCulprit": true,
+          "reasonHi": "सही पकड़ा! मोर के पास रंगीन पंख होते हैं।",
+          "reasonEn": "Got it! The peacock has colorful feathers."
+        },
+        {
+          "id": "lion",
+          "icon": "🦁",
+          "hi": "शेर",
+          "en": "Lion",
+          "isCulprit": false,
+          "reasonHi": "शेर उड़ नहीं सकता।",
+          "reasonEn": "Lion cannot fly."
+        },
+        {
+          "id": "rabbit",
+          "icon": "🐰",
+          "hi": "खरगोश",
+          "en": "Rabbit",
+          "isCulprit": false,
+          "reasonHi": "खरगोश के पंख नहीं होते।",
+          "reasonEn": "Rabbit does not have feathers."
+        },
+        {
+          "id": "cow",
+          "icon": "🐄",
+          "hi": "गाय",
+          "en": "Cow",
+          "isCulprit": false,
+          "reasonHi": "गाय ऊपर नहीं उड़ सकती।",
+          "reasonEn": "Cow cannot fly up high."
+        }
+      ]
+    },
+    {
+      "id": "det_milk",
+      "titleHi": "दूध का कटोरा किसने खाली किया?",
+      "titleEn": "Who Drank the Milk?",
+      "cluesHi": [
+        "कटोरे के पास हल्के पंजों के निशान थे।",
+        "आवाज़ 'म्याऊँ' जैसी सुनी गई।",
+        "वह बिना आवाज़ किए भाग गई।"
+      ],
+      "cluesEn": [
+        "Soft tiny paw prints were near the bowl.",
+        "Someone heard a quiet 'meow'.",
+        "It ran away silently."
+      ],
+      "suspects": [
+        {
+          "id": "cat",
+          "icon": "🐱",
+          "hi": "बिल्ली",
+          "en": "Cat",
+          "isCulprit": true,
+          "reasonHi": "वाह जासूस! दूध बिल्ली ने पिया था।",
+          "reasonEn": "Great detective! The cat drank the milk."
+        },
+        {
+          "id": "dog",
+          "icon": "🐶",
+          "hi": "कुत्ता",
+          "en": "Dog",
+          "isCulprit": false,
+          "reasonHi": "कुत्ता 'भौं-भौं' बोलता है।",
+          "reasonEn": "A dog says woof, not meow."
+        },
+        {
+          "id": "duck",
+          "icon": "🦆",
+          "hi": "बत्तख",
+          "en": "Duck",
+          "isCulprit": false,
+          "reasonHi": "बत्तख 'क्वैक-क्वैक' करती है।",
+          "reasonEn": "A duck says quack."
+        },
+        {
+          "id": "horse",
+          "icon": "🐴",
+          "hi": "घोड़ा",
+          "en": "Horse",
+          "isCulprit": false,
+          "reasonHi": "घोड़ा बहुत बड़ा होता है।",
+          "reasonEn": "A horse is much bigger."
+        }
+      ]
+    }
+  ],
+  "patternMatrix": [
+    {
+      "id": "pat_1",
+      "level": "easy",
+      "promptHi": "आगे क्या आएगा?",
+      "promptEn": "What comes next?",
+      "sequence": [
+        "🔴",
+        "🔵",
+        "🔴",
+        "🔵",
+        "?"
+      ],
+      "options": [
+        "🔴",
+        "🟢",
+        "🟡"
+      ],
+      "answer": "🔴",
+      "explainHi": "लाल के बाद नीला, फिर लाल!",
+      "explainEn": "Red, blue, red, blue — next is red!"
+    },
+    {
+      "id": "pat_2",
+      "level": "medium",
+      "promptHi": "पैटर्न पूरा करो:",
+      "promptEn": "Complete the pattern:",
+      "sequence": [
+        "🌙",
+        "⭐",
+        "⭐",
+        "🌙",
+        "⭐",
+        "?"
+      ],
+      "options": [
+        "🌙",
+        "⭐",
+        "☀️"
+      ],
+      "answer": "⭐",
+      "explainHi": "एक चाँद और दो तारे!",
+      "explainEn": "One moon followed by two stars!"
+    },
+    {
+      "id": "pat_3",
+      "level": "medium",
+      "promptHi": "अगली संख्या चुनो:",
+      "promptEn": "Pick the next number:",
+      "sequence": [
+        "1️⃣",
+        "3️⃣",
+        "5️⃣",
+        "?"
+      ],
+      "options": [
+        "6️⃣",
+        "7️⃣",
+        "8️⃣"
+      ],
+      "answer": "7️⃣",
+      "explainHi": "हर बार 2 जोड़ना है: 1, 3, 5, 7!",
+      "explainEn": "Skip counting by 2: 1, 3, 5, 7!"
+    },
+    {
+      "id": "pat_4",
+      "level": "hard",
+      "promptHi": "जोड़ी समझो:",
+      "promptEn": "Complete the analogy:",
+      "sequence": [
+        "🐶",
+        "🦴",
+        "➡️",
+        "🐵",
+        "?"
+      ],
+      "options": [
+        "🍌",
+        "🐟",
+        "🥕"
+      ],
+      "answer": "🍌",
+      "explainHi": "कुत्ते को हड्डी पसंद है, बंदर को केला!",
+      "explainEn": "Dog loves a bone, monkey loves a banana!"
+    },
+    {
+      "id": "pat_5",
+      "level": "hard",
+      "promptHi": "आकार पैटर्न:",
+      "promptEn": "Shape pattern:",
+      "sequence": [
+        "🔺",
+        "🟦",
+        "⚪",
+        "🔺",
+        "🟦",
+        "?"
+      ],
+      "options": [
+        "🔺",
+        "⚪",
+        "🟩"
+      ],
+      "answer": "⚪",
+      "explainHi": "तिकोना, चौकोर, फिर गोल!",
+      "explainEn": "Triangle, square, then circle!"
+    }
+  ],
+  "shapeBuilder": [
+    {
+      "id": "shp_rocket",
+      "hi": "रॉकेट बनाओ",
+      "en": "Build a Rocket",
+      "icon": "🚀",
+      "slots": [
+        {
+          "id": "top",
+          "shape": "triangle",
+          "color": "#FF6B6B",
+          "hi": "लाल नोक (तिकोना)",
+          "en": "Red Cone (Triangle)"
+        },
+        {
+          "id": "body",
+          "shape": "rectangle",
+          "color": "#38BDF8",
+          "hi": "नीला शरीर (आयत)",
+          "en": "Blue Body (Rectangle)"
+        },
+        {
+          "id": "window",
+          "shape": "circle",
+          "color": "#FFD60A",
+          "hi": "गोल खिड़की",
+          "en": "Round Window"
+        }
+      ]
+    },
+    {
+      "id": "shp_house",
+      "hi": "घर बनाओ",
+      "en": "Build a House",
+      "icon": "🏠",
+      "slots": [
+        {
+          "id": "roof",
+          "shape": "triangle",
+          "color": "#EF4444",
+          "hi": "छत (तिकोना)",
+          "en": "Roof (Triangle)"
+        },
+        {
+          "id": "wall",
+          "shape": "square",
+          "color": "#FBBF24",
+          "hi": "दीवार (चौकोर)",
+          "en": "Wall (Square)"
+        },
+        {
+          "id": "door",
+          "shape": "rectangle",
+          "color": "#8B5CF6",
+          "hi": "दरवाज़ा (आयत)",
+          "en": "Door (Rectangle)"
+        }
+      ]
+    },
+    {
+      "id": "shp_boat",
+      "hi": "नाव बनाओ",
+      "en": "Build a Boat",
+      "icon": "⛵",
+      "slots": [
+        {
+          "id": "sail",
+          "shape": "triangle",
+          "color": "#FFFFFF",
+          "hi": "पाल (तिकोना)",
+          "en": "Sail (Triangle)"
+        },
+        {
+          "id": "hull",
+          "shape": "rectangle",
+          "color": "#92400E",
+          "hi": "नाव का नीचे वाला हिस्सा",
+          "en": "Boat Hull"
+        }
+      ]
+    }
+  ],
+  "oddOneOut": [
+    {
+      "id": "odd_1",
+      "items": [
+        "🍎",
+        "🍌",
+        "🥕",
+        "🍇"
+      ],
+      "answer": "🥕",
+      "explainHi": "गाजर सब्ज़ी है, बाकी सब फल हैं!",
+      "explainEn": "Carrot is a vegetable; the others are fruits!"
+    },
+    {
+      "id": "odd_2",
+      "items": [
+        "🚗",
+        "🚌",
+        "✈️",
+        "🚲"
+      ],
+      "answer": "✈️",
+      "explainHi": "हवाई जहाज़ आसमान में उड़ता है, बाकी सड़क पर चलते हैं!",
+      "explainEn": "Airplane flies in the sky; the others travel on roads!"
+    },
+    {
+      "id": "odd_3",
+      "items": [
+        "🦁",
+        "🐯",
+        "🐮",
+        "🐆"
+      ],
+      "answer": "🐮",
+      "explainHi": "गाय पालतू जानवर है, बाकी सब जंगली जानवर हैं!",
+      "explainEn": "Cow is a farm animal; the others are wild animals!"
+    },
+    {
+      "id": "odd_4",
+      "items": [
+        "☀️",
+        "🌙",
+        "⭐",
+        "🍦"
+      ],
+      "answer": "🍦",
+      "explainHi": "आइसक्रीम खाने की चीज़ है, बाकी सब आसमान में होते हैं!",
+      "explainEn": "Ice cream is food; the others are in the sky!"
+    },
+    {
+      "id": "odd_5",
+      "items": [
+        "✏️",
+        "📚",
+        "📏",
+        "⚽"
+      ],
+      "answer": "⚽",
+      "explainHi": "गेंद खेलने की चीज़ है, बाकी पढ़ाई के सामान हैं!",
+      "explainEn": "Ball is for playing; the others are for studying!"
+    }
+  ],
+  "codeMaze": {
+    "gridSize": 4,
+    "promptHi": "तीर चुनो और रोबो को क्राउन तक पहुँचाओ!",
+    "promptEn": "Pick arrows to guide Robo to the crown!",
+    "arrows": [
+      "⬆️",
+      "⬇️",
+      "⬅️",
+      "➡️"
+    ],
+    "levels": [
+      {
+        "id": "mz_1",
+        "start": [
+          0,
+          0
+        ],
+        "goal": [
+          2,
+          2
+        ],
+        "rocks": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "maxSteps": 6
+      },
+      {
+        "id": "mz_2",
+        "start": [
+          0,
+          3
+        ],
+        "goal": [
+          3,
+          0
+        ],
+        "rocks": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "maxSteps": 8
+      },
+      {
+        "id": "mz_3",
+        "start": [
+          3,
+          3
+        ],
+        "goal": [
+          0,
+          0
+        ],
+        "rocks": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "maxSteps": 9
+      }
+    ]
+  },
+  "passAndPlay": {
+    "enabled": true,
+    "games": [
+      {
+        "id": "memory_match",
+        "hi": "जोड़ी मिलाओ (2 खिलाड़ी)",
+        "en": "Memory Match (2 Players)",
+        "icon": "🃏",
+        "cardPairs": [
+          "🦁",
+          "🚀",
+          "🎈",
+          "🐘",
+          "🌈",
+          "⭐"
+        ]
+      },
+      {
+        "id": "tic_tac_toe",
+        "hi": "जीरो-काटा (⭕ बनाम ❌)",
+        "en": "Tic-Tac-Toe (⭕ vs ❌)",
+        "icon": "❌",
+        "boardSize": 3,
+        "symbols": [
+          "⭕",
+          "❌"
+        ]
+      }
+    ]
+  }
+}

@@ -152,3 +152,8 @@ canvas.pix{width:100%;aspect-ratio:1;touch-action:none;border-radius:14px;backgr
 .skystar{position:fixed;transform:translate(-50%,-50%);z-index:30;border:0;background:none;font-size:30px;padding:6px;animation:twinkle 1.6s ease-in-out infinite}@keyframes twinkle{50%{opacity:.45}}
 .breath{font-size:80px;margin:70px 0;transition-property:transform;transition-timing-function:ease-in-out}
 .echo{display:flex;gap:14px;justify-content:center;width:100%}.echo button{width:96px;height:96px;border-radius:50%;border:6px solid #fff;font-size:36px}.echo button.lit{filter:brightness(1.4);transform:scale(1.18);box-shadow:0 0 24px #fff}
+.seq{font-size:28px;letter-spacing:4px}
+.maze{display:grid;gap:6px;width:100%;max-width:320px;margin:10px auto}.maze i{aspect-ratio:1;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px;font-style:normal;box-shadow:0 2px 0 #0002}
+.row .arrow{font-size:28px;padding:10px 14px;min-width:0}
+.build{display:flex;flex-direction:column;align-items:center}.slot{line-height:0;padding:3px;border-radius:12px;border:3px dashed transparent}.slot.now{border-color:#d81b60}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px;width:100%;max-width:340px;margin:10px auto}.cards .card{aspect-ratio:1;font-size:34px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #0002;padding:0}.cards.three{grid-template-columns:repeat(3,1fr);max-width:300px}

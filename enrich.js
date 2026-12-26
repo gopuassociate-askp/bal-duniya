@@ -10,7 +10,7 @@ function skyStar(){const h=EN.hiddenSkyStar;if(!h.enabled||enr.sky===today||trai
 function homeExtras(){if(!EN)return;const g=app.querySelector('.grid');if(!g||app.querySelector('.feel'))return;
  const f=btn('soft feel','😊 '+eL(EN.emotionCheckIn,'prompt'),()=>go(feelings));g.before(f);
  if(EN.hiddenSkyStar.enabled&&enr.sky!==today&&!timeUp()){const c=document.createElement('div');c.className='warn clue';c.textContent=eL(EN.hiddenSkyStar,'clue');g.before(c);skyStar()}
- [['c4','🦜',L2('सुर सफ़ारी','Sound safari'),safari],['c1','🔬',eL(EN.littleScientist,'section'),lab],['c2','🖨️',L2('छापो','Print sheets'),prints]].forEach(([c,e,n,fn])=>btn('tile '+c,`<span>${e}</span>${n}`,()=>{say(n);go(fn)},g))}
+ [...(typeof brainHome==='function'&&BR?[['c3','🧠',L2('दिमागी खेल','Brain games'),brainHome]]:[]),['c4','🦜',L2('सुर सफ़ारी','Sound safari'),safari],['c1','🔬',eL(EN.littleScientist,'section'),lab],['c2','🖨️',L2('छापो','Print sheets'),prints]].forEach(([c,e,n,fn])=>btn('tile '+c,`<span>${e}</span>${n}`,()=>{say(n);go(fn)},g))}
 /* feelings: nothing is saved */
 function feelings(){screen(true);const q=eL(EN.emotionCheckIn,'prompt');txt('h2','',q);say(q);el('div','',robo(130));const g=el('div','grid','');
  EN.emotionCheckIn.feelings.forEach((f,i)=>btn('tile c'+i,`<span>${f.icon}</span><small>${nm(f)}</small>`,()=>go(()=>feelReply(f)),g))}
