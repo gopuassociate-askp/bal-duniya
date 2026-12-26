@@ -29,11 +29,23 @@ const TASKS={make:[['⛵','कागज़ की एक नाव बनाओ'
  story:[['🗣️','कहानी अपने शब्दों में सुनाओ','Tell the story in your own words',0],['🎭','कहानी का एक किरदार बनकर दिखाओ','Act like someone in the story',0]],
  know:[['🔎','घर में पाँच लाल चीज़ें ढूँढो','Find five red things at home',0],['🪴','एक पौधे को पानी दो और ध्यान से देखो','Water a plant and look closely',1],['🧦','मोज़ों की जोड़ियाँ बनाओ और गिनो','Pair the socks and count them',0]]};
 const tl=x=>lang==='hi'?x[1]:x[2];
+// newer uploads from channels made for young children (nobody has watched these; parents can switch them off)
+const CH={song:'ChuChuTVHindi infobellshindirhymes HooplakidzHindi ChuChuTV CoComelon SuperSimpleSongs Pinkfong Bebefinn LittleAngel LooLooKids DaveAndAva HooplaKidz SuperSimplePlay',
+ story:'MotuPatluTV KooKooTVHindi GreenGoldTV MashaBearHindi BabyBusHindi PeppaPigHindiOfficial PeppaPigOfficial BlueyOfficialChannel MashaBearEN netflixjr DisneyKids OmNomStories Booba StorylineOnline',
+ know:'natgeokids SciShowKids NumberBlocks msrachel SesameStreet Blippi Peekabookidz',draw:'artforkidshub',make:'redtedart',move:'DannyGo CosmicKidsYoga GoNoodle'};
+const PACK={};Object.entries(CH).forEach(([p,l])=>l.split(' ').forEach(h=>PACK[h]=p));
+const BAD=/kill|blood|horror|scary|zombie|\bgun|prank|kiss|ghost|bhoot|भूत|chudail|चुड़ैल|fight|teenage|vampire|skeleton|\bdie\b|\bdead\b|unboxing|world tv premiere/i;
+const have=new Set(CURATED.map(v=>v[0]));
+const EXTRA=(typeof NEWVIDEOS==='undefined'?[]:NEWVIDEOS).filter(r=>PACK[r[6]]&&(r[3]==='hi'||r[3]==='en')&&!have.has(r[0])&&!BAD.test(r[5])).map(r=>[r[0],PACK[r[6]],r[3],'',r[5],r[2]]);
+let extraOn=get('bdnew',true),seen=get('bdseen',[]);
+const saw=id=>{seen=[...seen.filter(x=>x!==id),id].slice(-1500);put('bdseen',seen)};
+// never watched first (full-width before tall), then the longest ago
+const fresh=a=>{const k=v=>{const i=seen.indexOf(v[0]);return i<0?(v[5]==='v'?1:0):10+i};return shuffle(a).sort((x,y)=>k(x)-k(y))};
 const fits=v=>(v[2]==='x'||v[2]===lang)&&!off.includes(v[0])&&(!onlyOk||ok.includes(v[0]));
-const lib=p=>CURATED.filter(v=>fits(v)&&(!p||v[1]===p));
+const lib=p=>(extraOn&&!onlyOk?[...CURATED,...EXTRA]:CURATED).filter(v=>fits(v)&&(!p||v[1]===p));
 // one sitting: the chosen video, then its pack, then other packs; full-width (usually longer) videos first
 const RUN=12;
-function runFrom(v,pack){const tall=a=>shuffle(a).sort((x,y)=>(x[5]==='v')-(y[5]==='v'));return [v,...tall(lib(pack).filter(x=>x!==v)),...tall(lib().filter(x=>x[1]!==pack))].slice(0,RUN)}
+function runFrom(v,pack){return [v,...fresh(lib(pack).filter(x=>x!==v)),...fresh(lib().filter(x=>x[1]!==pack))].slice(0,RUN)}
 const trail=[];
 const go=f=>{trail.push(f);history.pushState(trail.length,'');f()};
 const swap=f=>{if(!trail.length)return go(f);trail[trail.length-1]=f;f()};
@@ -42,12 +54,12 @@ addEventListener('popstate',e=>{trail.length=Math.min(e.state||0,trail.length);(
 function screen(back){stopPlayer();try{speechSynthesis.cancel()}catch(e){}app.innerHTML='';scrollTo(0,0);const bar=el('div','bar','');if(back){const n=el('div','nav','',bar);btn('chip','⬅️',()=>history.back(),n).setAttribute('aria-label','back');btn('chip','🏠',goHome,n)}else btn('chip',lang==='hi'?'EN':'हिं',()=>{lang=lang==='hi'?'en':'hi';try{localStorage.setItem('bdlang',lang)}catch(e){}home()},bar);
  el('div','chip lantern',`🏮<span class="tube"><i style="width:${left()*100}%"></i></span>`,bar);const lk=el('button','chip','🔒',bar);let h;const stop=()=>clearTimeout(h);lk.onpointerdown=()=>{h=setTimeout(()=>go(()=>gate(parents)),2000)};lk.onpointerup=lk.onpointerleave=stop;lk.oncontextmenu=e=>e.preventDefault();lk.setAttribute('aria-label','Parents: press and hold');return bar}
 function home(){trail.length=0;screen(false);txt('h1','','बाल दुनिया');if(timeUp())return asleep(true);
- const list=lib(),v=list[Math.floor(Date.now()/864e5)%Math.max(1,list.length)];
+ const list=lib(),v=fresh(list)[0];
  if(v){const hero=btn('hero',`<img alt="" src="${thumb(v[0])}">${robo(104)}<b>▶</b>`,()=>{const l=runFrom(v,v[1]);go(()=>play(l,v[1]))});hero.setAttribute('aria-label',t('watch'))}
  const g=el('div','grid','');[['c0','▶️',t('watch'),watch],['c1','✋',t('do'),doList],['c2','⭐',t('wins'),myWins],['c3','📺',t('live'),liveTv]].forEach(([c,e,n,f])=>btn('tile '+c,`<span>${e}</span>${n}`,()=>{say(n);go(f)},g));balloons()}
 function asleep(inHome){if(!inHome)screen(true);el('div','',robo(210,'sleep'));txt('div','panel',t('sleep'));const g=el('div','grid','');btn('tile c1',`<span>✋</span>${t('do')}`,()=>go(doList),g);btn('tile c2',`<span>⭐</span>${t('wins')}`,()=>go(myWins),g);say(t('sleep'))}
-function watch(){if(timeUp())return asleep();screen(true);const g=el('div','grid','');Object.entries(PACKS).forEach(([k,p],i)=>{if(lib(k).length)btn('tile c'+i,`<span>${p[0]}</span>${tl(p)}`,()=>{say(tl(p));const three=shuffle(lib(k)).slice(0,3);go(()=>pickOne(k,three))},g)})}
-function pickOne(k,three){screen(true);txt('h2','',`${PACKS[k][0]} ${t('pick')}`);three.forEach(v=>{const c=btn('card',`<img alt="" src="${thumb(v[0])}"><i>${v[3]}</i>`,()=>{const l=runFrom(v,k);go(()=>play(l,k))});c.setAttribute('aria-label',v[4])});btn('soft','🔁 '+t('more'),()=>{const next=shuffle(lib(k)).slice(0,3);swap(()=>pickOne(k,next))})}
+function watch(){if(timeUp())return asleep();screen(true);const g=el('div','grid','');Object.entries(PACKS).forEach(([k,p],i)=>{if(lib(k).length)btn('tile c'+i,`<span>${p[0]}</span>${tl(p)}`,()=>{say(tl(p));const three=fresh(lib(k)).slice(0,3);go(()=>pickOne(k,three))},g)})}
+function pickOne(k,three){screen(true);txt('h2','',`${PACKS[k][0]} ${t('pick')}`);three.forEach(v=>{const c=btn('card',`<img alt="" src="${thumb(v[0])}">${v[3]?`<i>${v[3]}</i>`:''}`,()=>{const l=runFrom(v,k);go(()=>play(l,k))});c.setAttribute('aria-label',v[4])});btn('soft','🔁 '+t('more'),()=>{const rest=lib(k).filter(v=>!three.includes(v)),next=fresh(rest.length>2?rest:lib(k)).slice(0,3);swap(()=>pickOne(k,next))})}
 /* player: up to RUN in a row by itself, then something to do */
 let pl=null,clock=null,run=0,pv=null;
 function stopPlayer(){run++;clearInterval(clock);try{pl&&pl.destroy&&pl.destroy()}catch(e){}pl=null;const p=document.getElementById('player');if(p)p.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
@@ -55,11 +67,11 @@ function play(list,pack,live){if(timeUp())return asleep();screen(true);const min
  const p=el('div','','',document.body);p.id='player';const inner=el('div','','',p);inner.id='in';const box=el('div','','',inner);box.id='box';const host=el('div','','',box);const ctl=el('div','','',inner);ctl.id='ctl';
  const finish=()=>{if(live)return history.back();const x=pickTask(pack);swap(()=>task(pack,x))};
  const shape=()=>p.classList.toggle('tall',!live&&list[at][5]==='v'),lock=()=>{const o=window.screen.orientation;o&&o.lock&&o.lock(p.classList.contains('tall')?'portrait':'landscape').catch(()=>{})};shape();
- const move=d=>{const n=at+d;if(n<0)return;if(n>=list.length){if(!live)return finish();at=0}else at=n;if(!live)lastPic=list[at][3];shape();if(document.fullscreenElement)lock();pl&&pl.loadVideoById&&pl.loadVideoById(id())};
+ const move=d=>{const n=at+d;if(n<0)return;if(n>=list.length){if(!live)return finish();at=0}else at=n;if(!live){lastPic=list[at][3]||null;saw(id())}shape();if(document.fullscreenElement)lock();pl&&pl.loadVideoById&&pl.loadVideoById(id())};
  const full=on=>{p.classList.toggle('full',on);if(on){const f=p.requestFullscreen;f&&Promise.resolve(f.call(p)).then(lock).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
  [['⬅️','back',()=>history.back()],['⏮️','previous',()=>move(-1)],['⏭️','next',()=>move(1)],['⛶','full screen',()=>full(!p.classList.contains('full'))],['✋','do',finish]].forEach(([e,l,f])=>btn('',e,f,ctl).setAttribute('aria-label',l));
  const turned=matchMedia('(orientation:landscape) and (max-height:600px)');if(turned.matches)p.classList.add('full');turned.onchange=e=>{if(e.matches&&mine===run)p.classList.add('full')};
- if(!live)lastPic=list[0][3];
+ if(!live){lastPic=list[0][3]||null;saw(list[0][0])}
  const make=()=>{if(mine!==run)return;if(!window.YT||!YT.Player)return setTimeout(make,300);pl=new YT.Player(host,{host:'https://www.youtube-nocookie.com',videoId:id(),playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,origin:location.origin},events:{onStateChange:e=>{if(e.data===0)move(1)},onError:()=>move(1)}})};make();
  clock=setInterval(()=>{if(document.hidden)return;data.sec=(data.sec||0)+1;put('bd2',data);if(timeUp())swap(()=>asleep())},1000)}
 function liveTv(){if(timeUp())return asleep();screen(true);txt('h2','','📺 '+t('live'));const list=(typeof LIVE==='undefined'?[]:LIVE).slice().sort((a,b)=>(b[2]===lang)-(a[2]===lang));if(!list.length)return txt('div','panel',t('none'));
@@ -82,9 +94,10 @@ function gate(then){screen(true);const a=6+Math.floor(Math.random()*4),b=6+Math.
 function parents(){screen(true);txt('h2','','👨‍👩‍👧 Parents');txt('div','panel',`Video time today: ${Math.round((data.sec||0)/60)} of ${mins} minutes`);
  const r=el('div','row','');[15,30,45,60].forEach(n=>btn(n===mins?'go':'soft',`${n} min`,()=>{mins=n;try{localStorage.setItem('bdmin',n)}catch(e){}parents()},r));
  txt('h2','','Give your own task');const i=el('textarea','');i.rows=2;i.value=own;i.placeholder='Type, or speak with your keyboard mic';btn('soft','Save task',e=>{own=i.value.trim();put('bdown',own);e.target.textContent=own?'✅ Saved: it is first in "Do"':'Task cleared'});
- txt('h2','',`Check the videos (${ok.filter(x=>CURATED.some(v=>v[0]===x)).length} of ${CURATED.length})`);txt('div','warn','Chosen by title only. Please watch, then tap ✅ to approve or 🚫 to remove.');
+ txt('h2','',`Check the videos (${ok.filter(x=>CURATED.some(v=>v[0]===x)).length} of ${CURATED.length})`);txt('div','warn','Chosen by title only. Please watch, then tap ✅ to approve or 🚫 to remove. New videos she watched recently are listed first.');
  btn(onlyOk?'go':'soft',onlyOk?'✓ Child sees approved videos only':'Show only approved videos to the child',()=>{onlyOk=!onlyOk;put('bdonly',onlyOk);parents()});
- const holder=el('div','row','');btn('soft','📋 Open the video list',e=>{e.target.remove();CURATED.forEach(v=>{const row=el('div','item',`<img loading="lazy" alt="" src="${thumb(v[0])}"><span></span>`,holder);row.querySelector('span').textContent=`${v[3]} ${v[4]}`;const a=el('a','','▶️',row);a.href='https://www.youtube.com/watch?v='+v[0];a.target='_blank';a.rel='noopener';a.style.fontSize='24px';
+ btn(extraOn?'go':'soft',extraOn?`✓ New videos are ON (${EXTRA.length}, not checked)`:'New videos are OFF',()=>{extraOn=!extraOn;put('bdnew',extraOn);parents()});
+ const holder=el('div','row','');btn('soft','📋 Open the video list',e=>{e.target.remove();[...seen.slice(-20).reverse().map(i=>EXTRA.find(v=>v[0]===i)).filter(Boolean),...CURATED].forEach(v=>{const row=el('div','item',`<img loading="lazy" alt="" src="${thumb(v[0])}"><span></span>`,holder);row.querySelector('span').textContent=`${v[3]} ${v[4]}`;const a=el('a','','▶️',row);a.href='https://www.youtube.com/watch?v='+v[0];a.target='_blank';a.rel='noopener';a.style.fontSize='24px';
   const y=btn(ok.includes(v[0])?'on':'','✅',()=>{ok=ok.includes(v[0])?ok.filter(q=>q!==v[0]):[...ok,v[0]];off=off.filter(q=>q!==v[0]);put('bdok',ok);put('bdoff',off);y.className=ok.includes(v[0])?'on':'';n.className=''},row),n=btn(off.includes(v[0])?'on':'','🚫',()=>{off=off.includes(v[0])?off.filter(q=>q!==v[0]):[...off,v[0]];ok=ok.filter(q=>q!==v[0]);put('bdok',ok);put('bdoff',off);n.className=off.includes(v[0])?'on':'';y.className=''},row)})});
  txt('div','panel','Privacy: no sign-up, no names, no comments. Wins and settings stay on this phone. Videos and live TV play through YouTube, which processes data and may show ads. Live streams cannot be checked in advance, so sit nearby.').style.fontSize='16px';
  const more=btn('soft','🎲 Extra games',()=>location.href='classic.html#games');btn('soft','🗑️ Erase everything on this phone',()=>{if(more.dataset.sure){try{localStorage.clear()}catch(e){}location.reload()}else{more.dataset.sure=1;txt('div','warn','Tap Erase once more to confirm.')}})}

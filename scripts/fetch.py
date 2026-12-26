@@ -10,7 +10,8 @@ try:
     old = json.loads(open('new.js', encoding='utf-8').read().split('=', 1)[1].strip().rstrip(';'))
 except Exception:
     old = []
-found = {v[0]: v for v in old}
+keep = {h.lstrip('@') for h, _, _ in json.load(open('channels.json'))}
+found = {v[0]: v for v in old if len(v) > 6 and v[6] in keep}
 for handle, cat, lang in json.load(open('channels.json')):
     try:
         page = get(f'https://www.youtube.com/{handle}').decode('utf-8', 'ignore')
