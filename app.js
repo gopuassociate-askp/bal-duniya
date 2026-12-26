@@ -130,7 +130,7 @@ function certPage(){screen(true);const i=el('input','certname','');i.placeholder
 /* parents */
 function gate(then){screen(true);const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);txt('div','panel',`Grown-ups only: ${a} × ${b} = ?`);const g=el('div','row','');shuffle([a*b,a*b+a,a*b-b]).forEach(v=>btn('soft',v,()=>v===a*b?swap(then):history.back(),g))}
 function parents(){screen(true);txt('h2','','👨‍👩‍👧 Parents');txt('div','panel',`Video time today: ${Math.round((data.sec||0)/60)} of ${mins} minutes`);
- const r=el('div','row','');[15,30,45,60].forEach(n=>btn(n===mins?'go':'soft',`${n} min`,()=>{mins=n;try{localStorage.setItem('bdmin',n)}catch(e){}parents()},r));
+ const r=el('div','row','');[15,30,45,60,90,120,150,180,210,240].forEach(n=>btn(n===mins?'go':'soft',n<60?`${n} min`:n===60?'1 hour':`${n/60} hours`,()=>{mins=n;try{localStorage.setItem('bdmin',n)}catch(e){}parents()},r));
  txt('h2','','Give your own task');const i=el('textarea','');i.rows=2;i.value=own;i.placeholder='Type, or speak with your keyboard mic';btn('soft','Save task',e=>{own=i.value.trim();put('bdown',own);e.target.textContent=own?'✅ Saved: it is first in "Do"':'Task cleared'});
  txt('h2','',`Check the videos (${ok.filter(x=>CURATED.some(v=>v[0]===x)).length} of ${CURATED.length})`);txt('div','warn','Chosen by title only. Please watch, then tap ✅ to approve or 🚫 to remove. New videos she watched recently are listed first.');
  btn(onlyOk?'go':'soft',onlyOk?'✓ Child sees approved videos only':'Show only approved videos to the child',()=>{onlyOk=!onlyOk;put('bdonly',onlyOk);parents()});
