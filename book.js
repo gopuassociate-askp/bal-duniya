@@ -1,6 +1,6 @@
 // Achievement book, puzzles and read-aloud stories.
 let awards=get('bdawards',[]),puz=get('bdpuz',0),read=get('bdread',{});
-const GROUPS=[['make','✂️','बनाया','Made'],['draw','🎨','चित्र','Drawings'],['move','💃','कसरत और नाच','Moving'],['song','🎵','गाने','Songs'],['story','📖','कहानी सुनाई','Story telling'],['know','🔎','खोजा और जाना','Discovering'],['family','⭐','घर से मिले काम','Family tasks']];
+const GROUPS=[['make','✂️','बनाया','Made'],['draw','🎨','चित्र','Drawings'],['move','💃','कसरत और नाच','Moving'],['song','🎵','गाने','Songs'],['story','📖','कहानी सुनाई','Story telling'],['know','🔎','खोजा और जाना','Discovering'],['family','⭐','घर से मिले काम','Family tasks'],['quest','🗺️','रोमांच','Adventures']];
 const groupOf=w=>w.k||(Object.entries(TASKS).find(([,l])=>l.some(x=>x[1]===w.n||x[2]===w.n))||[])[0]||(Object.entries(TASKS).find(([,l])=>l.some(x=>x[0]===w.e))||['family'])[0];
 const tally=()=>{const c={};wins.forEach(w=>{const g=groupOf(w);c[g]=(c[g]||0)+1});return c};
 const medal=n=>n>=25?'🥇':n>=10?'🥈':n>=3?'🥉':'';
@@ -10,14 +10,14 @@ const when=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString(lang=
 /* her achievement book: nothing here is lost or spent */
 function book(){screen(true);const h=L2('मेरी उपलब्धि','My Achievements');txt('h2','','🏆 '+h);say(h);el('div','',robo(110,'win'));
  const top=el('div','totals','');[['⭐',stars(),L2('पक्के सितारे','Stars')],['🏆',trophies.length,L2('बड़े इनाम','Big prizes')],['🧩',puz,L2('पहेलियाँ','Puzzles')],['📚',Object.keys(read).length,L2('कहानियाँ','Stories')]].forEach(([e,n,l])=>el('div','',`<span>${e}</span><b>${n}</b><small>${l}</small>`,top));
- const c=tally(),list=el('div','groups','');GROUPS.forEach(([k,e,hi,en])=>{const n=c[k]||0;if(k==='family'&&!n)return;const r=el('div','group','',list);el('span','',e,r);const mid=el('div','',`<b></b><i><u style="width:${Math.min(100,n/nextAt(n)*100)}%"></u></i>`,r);mid.querySelector('b').textContent=`${L2(hi,en)}: ${n}`;el('em','',medal(n)||`${n}/${nextAt(n)}`,r)});
+ const c=tally(),list=el('div','groups','');GROUPS.forEach(([k,e,hi,en])=>{const n=c[k]||0;if((k==='family'||k==='quest')&&!n)return;const r=el('div','group','',list);el('span','',e,r);const mid=el('div','',`<b></b><i><u style="width:${Math.min(100,n/nextAt(n)*100)}%"></u></i>`,r);mid.querySelector('b').textContent=`${L2(hi,en)}: ${n}`;el('em','',medal(n)||`${n}/${nextAt(n)}`,r)});
  if(trophies.length){txt('h2','',L2('बड़े इनाम','Big prizes'));const g=el('div','shelf','');trophies.forEach((t,i)=>{const a=awards[i]||{};const d=el('div','',`<span>${t}</span><small></small>`,g);d.querySelector('small').textContent=[when(a.d),a.p].filter(Boolean).join(' · ')||`#${i+1}`})}
  if(wins.length){txt('h2','',L2('मेरे पूरे किए काम','Tasks I finished'));const g=el('div','done','');wins.slice(-40).reverse().forEach(w=>txt('div','',`${w.e} ${w.n||''} ${when(w.d)?'· '+when(w.d):''}`,g))}
  btn('go','📣 '+L2('दोस्तों को दिखाओ','Show to family and friends'),()=>go(()=>gate(bookCard)))}
 function drawBook(name){const [c,x]=paper(1000,1414),n=tally();x.fillStyle='#fff8dc';x.fillRect(0,0,1000,1414);x.strokeStyle='#c98f00';x.lineWidth=18;x.strokeRect(30,30,940,1354);
  say2(x,'🏆',125,110);say2(x,L2('मेरी उपलब्धि','My Achievements'),245,66,'#d81b60');say2(x,name||'______________',340,60);
  say2(x,`⭐ ${stars()}    🏆 ${trophies.length}    🧩 ${puz}    📚 ${Object.keys(read).length}`,445,48);
- GROUPS.filter(g=>g[0]!=='family'||n.family).forEach(([k,e,hi,en],i)=>say2(x,`${e} ${L2(hi,en)}: ${n[k]||0} ${medal(n[k]||0)}`,545+i*75,40,'#2b1d63',700));
+ GROUPS.filter(g=>(g[0]!=='family'&&g[0]!=='quest')||n[g[0]]).forEach(([k,e,hi,en],i)=>say2(x,`${e} ${L2(hi,en)}: ${n[k]||0} ${medal(n[k]||0)}`,545+i*75,40,'#2b1d63',700));
  if(trophies.length)say2(x,trophies.slice(-10).join(' '),1130,64);
  say2(x,`⭐ ${L2('बाल दुनिया','Bal Duniya')} ⭐`,1260,42,'#5b3fd6');say2(x,new Date().toLocaleDateString(L2('hi-IN','en-IN'),{day:'numeric',month:'long',year:'numeric'}),1325,32,'#555',600);return c}
 function bookCard(){screen(true);const i=el('input','certname','');i.placeholder=L2('बच्चे का नाम (चाहें तो)','Child\'s name (optional)');let c=drawBook('');c.className='sheetview';app.append(c);i.oninput=()=>{const n=drawBook(i.value.trim());n.className='sheetview';c.replaceWith(n);c=n};sheetButtons(()=>c,'bal-duniya-achievements.png')}
@@ -53,7 +53,7 @@ function taleEnd(i){screen(true);el('div','',robo(170,'win'));const m=L2('कह
 for(const k in BD_FUN.extraTasks)TASKS[k].push(...BD_FUN.extraTasks[k]);
 const pickFresh=(key,list)=>pickMonth(key,list,x=>Array.isArray(x)?x.join('|'):x);let turn=0;
 function riddleRoom(){screen(true);const r=++turn%2?pickFresh('riddles',BD_FUN.riddles):pickFresh('numr',NUMR),q=L2(r[3],r[4]);txt('h2','','❓ '+L2('बूझो तो जानें','Riddle time'));el('div','',robo(118));txt('div','panel',q);btn('soft','🔊 '+L2('फिर से सुनो','Hear again'),()=>say(q));
- const msg=txt('h2','',''),g=el('div','puz','');g.style.gridTemplateColumns='repeat(3,1fr)';shuffle(r.slice(0,3)).forEach(e=>{const b=btn('',e,()=>{if(g.dataset.won)return;if(e!==r[0]){b.classList.add('no');msg.textContent=t('again');say(msg.textContent);beep([300,220]);return}g.dataset.won=1;b.classList.add('yes');puz++;put('bdpuz',puz);msg.textContent=L2('🎉 सही जवाब!','🎉 Correct!');say(msg.textContent);party();setTimeout(()=>{if(b.isConnected)swap(riddleRoom)},1800)},g)});say(q)}
+ const msg=txt('h2','',''),g=el('div','puz','');g.style.gridTemplateColumns='repeat(3,1fr)';shuffle(r.slice(0,3)).forEach(e=>{const b=btn('',e,()=>{if(g.dataset.won)return;if(e!==r[0]){b.classList.add('no');msg.textContent=t('again');say(msg.textContent);beep([300,220]);return}g.dataset.won=1;b.classList.add('yes');questHit('riddle');puz++;put('bdpuz',puz);msg.textContent=L2('🎉 सही जवाब!','🎉 Correct!');say(msg.textContent);party();setTimeout(()=>{if(b.isConnected)swap(riddleRoom)},1800)},g)});say(q)}
 /* Hindi verbs must agree with girl, butterfly and duck */
 const SHE=['गुड़िया','एक छोटी तितली','एक गाती बत्तख'];
 function storyLine(w,p,a){return L2(`${w[1]} ${p[1]} ${SHE.includes(w[1])?a[1].replace(/रहा था$/,'रही थी'):a[1]}। अब आगे की कहानी सुनाओ!`,`${w[2][0].toUpperCase()+w[2].slice(1)} was ${a[2]} ${p[2]}. Now tell what happens next!`)}

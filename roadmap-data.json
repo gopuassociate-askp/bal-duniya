@@ -1,0 +1,114 @@
+{
+  "version": "1.0.0",
+  "gardenMilestones": [
+    { "id": "flower_1", "winsRequired": 1, "icon": "🌸", "hi": "पहला फूल", "en": "First Flower", "slot": "ground_left" },
+    { "id": "bush_2", "winsRequired": 2, "icon": "🌿", "hi": "हरी झाड़ी", "en": "Green Bush", "slot": "ground_right" },
+    { "id": "mango_tree", "winsRequired": 3, "icon": "🌳", "hi": "आम का पेड़", "en": "Mango Tree", "slot": "center_left" },
+    { "id": "butterfly", "winsRequired": 4, "icon": "🦋", "hi": "तितली", "en": "Butterfly", "slot": "sky_left" },
+    { "id": "duck_pond", "winsRequired": 5, "icon": "🦆", "hi": "बत्तख वाला तालाब", "en": "Duck Pond", "slot": "bottom_center" },
+    { "id": "rainbow", "winsRequired": 7, "icon": "🌈", "hi": "इंद्रधनुष", "en": "Rainbow", "slot": "sky_top" },
+    { "id": "kite", "winsRequired": 8, "icon": "🪁", "hi": "रंगीन पतंग", "en": "Bright Kite", "slot": "sky_right" },
+    { "id": "treehouse", "winsRequired": 10, "icon": "🏡", "hi": "ट्रीहाउस", "en": "Treehouse", "slot": "center_right" },
+    { "id": "peacock", "winsRequired": 15, "icon": "🦚", "hi": "नाचता मोर", "en": "Dancing Peacock", "slot": "ground_center" },
+    { "id": "castle", "winsRequired": 20, "icon": "🏰", "hi": "सपनों का महल", "en": "Dream Castle", "slot": "back_center" }
+  ],
+  "stickerCalendar": {
+    "punitiveReset": false,
+    "days": [
+      { "day": 1, "hi": "सोम", "en": "Mon", "sticker": "⭐" },
+      { "day": 2, "hi": "मंगल", "en": "Tue", "sticker": "🌟" },
+      { "day": 3, "hi": "बुध", "en": "Wed", "sticker": "✨" },
+      { "day": 4, "hi": "गुरु", "en": "Thu", "sticker": "💫" },
+      { "day": 5, "hi": "शुक्र", "en": "Fri", "sticker": "🌈" },
+      { "day": 6, "hi": "शनि", "en": "Sat", "sticker": "🎈" },
+      { "day": 7, "hi": "रवि", "en": "Sun", "sticker": "👑" }
+    ],
+    "weeklyBonusReward": {
+      "type": "firework_theme",
+      "value": "rainbow_mega",
+      "hi": "रविवार का जादुई इनाम!",
+      "en": "Sunday Magic Reward!"
+    }
+  },
+  "drawPad": {
+    "colors": [
+      { "name": "Red", "hex": "#FF6B6B" },
+      { "name": "Yellow", "hex": "#FFD60A" },
+      { "name": "Green", "hex": "#2EC4B6" },
+      { "name": "Blue", "hex": "#3B82F6" },
+      { "name": "Purple", "hex": "#8B5CF6" },
+      { "name": "Black", "hex": "#1E293B" }
+    ],
+    "brushSizes": [6, 12, 20],
+    "stamps": ["⭐", "❤️", "🌸", "🦋", "☀️", "🎈", "🐶", "🚗"]
+  },
+  "musicMaker": {
+    "xylophone": [
+      { "note": "Sa", "freq": 261.63, "color": "#FF6B6B" },
+      { "note": "Re", "freq": 293.66, "color": "#FF9F1C" },
+      { "note": "Ga", "freq": 329.63, "color": "#FFD60A" },
+      { "note": "Ma", "freq": 349.23, "color": "#4ADE80" },
+      { "note": "Pa", "freq": 392.00, "color": "#2EC4B6" },
+      { "note": "Dha", "freq": 440.00, "color": "#3B82F6" },
+      { "note": "Ni", "freq": 493.88, "color": "#8B5CF6" },
+      { "note": "Sa+", "freq": 523.25, "color": "#EC4899" }
+    ],
+    "tablaPads": [
+      { "id": "dha", "label": "धा", "freq": 140, "decay": 0.35, "color": "#D97706" },
+      { "id": "tin", "label": "तिन", "freq": 320, "decay": 0.18, "color": "#F59E0B" },
+      { "id": "ge", "label": "गे", "freq": 95, "decay": 0.45, "color": "#92400E" }
+    ],
+    "simpleSongs": [
+      {
+        "id": "twinkle",
+        "hi": "ट्विंकल ट्विंकल",
+        "en": "Twinkle Twinkle",
+        "notes": ["Sa", "Sa", "Pa", "Pa", "Dha", "Dha", "Pa"]
+      },
+      {
+        "id": "saregama",
+        "hi": "सा रे गा मा",
+        "en": "Sa Re Ga Ma",
+        "notes": ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni", "Sa+"]
+      }
+    ]
+  },
+  "weeklyQuests": [
+    {
+      "id": "quest_space",
+      "hi": "अंतरिक्ष की सैर",
+      "en": "Space Adventure",
+      "icon": "🚀",
+      "steps": [
+        { "order": 1, "type": "watch", "pack": "know", "hi": "1 छोटा वीडियो देखो", "en": "Watch 1 short video" },
+        { "order": 2, "type": "riddle", "count": 2, "hi": "2 पहेलियाँ बूझो", "en": "Solve 2 riddles" },
+        { "order": 3, "type": "draw", "hi": "एक रॉकेट बनाओ (कागज़ या पैड पर)", "en": "Draw a rocket (paper or pad)" }
+      ],
+      "reward": { "crowns": 2, "badge": "🚀" }
+    },
+    {
+      "id": "quest_animals",
+      "hi": "जंगल के दोस्त",
+      "en": "Jungle Friends",
+      "icon": "🦁",
+      "steps": [
+        { "order": 1, "type": "watch", "pack": "story", "hi": "1 कहानी वीडियो देखो", "en": "Watch 1 story video" },
+        { "order": 2, "type": "do", "hi": "मेंढक की तरह 5 बार कूदो", "en": "Jump like a frog 5 times" },
+        { "order": 3, "type": "storyMix", "hi": "1 जादुई कहानी सुनाओ", "en": "Tell 1 Story Builder story" }
+      ],
+      "reward": { "crowns": 2, "badge": "🦁" }
+    },
+    {
+      "id": "quest_music",
+      "hi": "संगीत का जादू",
+      "en": "Music Magic",
+      "icon": "🎵",
+      "steps": [
+        { "order": 1, "type": "watch", "pack": "song", "hi": "1 गाना सुनो", "en": "Watch 1 song video" },
+        { "order": 2, "type": "music", "hi": "ज़ाइलोफ़ोन पर सा रे गा मा बजाओ", "en": "Play Sa Re Ga Ma on Xylophone" },
+        { "order": 3, "type": "do", "hi": "घर वालों को एक गाना सुनाओ", "en": "Sing a song for your family" }
+      ],
+      "reward": { "crowns": 2, "badge": "🎵" }
+    }
+  ]
+}
