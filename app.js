@@ -38,7 +38,7 @@ const BAD=/kill|blood|horror|\bgun|prank|kiss|fight|\bdie\b|\bdead\b|unboxing|wo
 const SPOOKY=/scary|spooky|ghost|bhoot|भूत|zombie|monster|vampir|skeleton|witch|haunted/i;
 let spooky=get('bdspooky',false),loved=get('bdlove',[]);
 const have=new Set(CURATED.map(v=>v[0]));
-const EXTRA=(typeof NEWVIDEOS==='undefined'?[]:NEWVIDEOS).filter(r=>PACK[r[6]]&&(r[3]==='hi'||r[3]==='en')&&!have.has(r[0])&&!BAD.test(r[5])).map(r=>[r[0],PACK[r[6]],r[3],'',r[5],r[2]]);
+const EXTRA=(typeof NEWVIDEOS==='undefined'?[]:NEWVIDEOS).filter(r=>PACK[r[6]]&&(r[3]==='hi'||r[3]==='en')&&!have.has(r[0])&&!BAD.test(r[5])&&(!r[6].startsWith('channel/UC760')||/honey|bunny|guru aur bhole|kicko|obocchama|paap|shin ?chan|magoo|हनी|शिनचैन/i.test(r[5]))).map(r=>[r[0],PACK[r[6]],r[3],'',r[5],r[2]]);
 let extraOn=get('bdnew',true),seen=get('bdseen',[]);
 const saw=id=>{seen=[...seen.filter(x=>x!==id),id].slice(-1500);put('bdseen',seen)};
 // never watched first (full-width before tall), then the longest ago
