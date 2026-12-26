@@ -22,6 +22,7 @@ p.onclick=()=>{const a=6+R(4),b=6+R(4),w=open('👨‍👩‍👧 माता-�
  shuffle([a*b,a*b+a,a*b-b]).forEach(v=>el('button','opt',v,row).onclick=()=>{if(v!==a*b)return showHome();w.innerHTML='';
   el('p','q','For parents',w);el('p','',`Video time today: ${Math.round((data.sec||0)/60)} of ${MINS} minutes. Videos: ${data.ids.length}. Stars: ${data.stars}.`,w);
   el('p','q','Brain gym levels',w);const br=window.BD.brain;br.GAMES.forEach(n=>el('p','',`${n}: level ${br.L[n]||1}`,w));
+  const ag=el('button','pill','👶 बच्चे की उम्र बदलो',w);ag.onclick=()=>{showHome();window.BDTV.ages()};
   el('p','q','Video time per day',w);const lim=el('div','row','',w);[15,30,45,60].forEach(n=>{const t=el('button','tile',`<span>⏱️</span>${n===MINS?'✓ ':''}${n} min`,lim);t.style.background=n===MINS?'#00a878':'#7b2ff7';t.onclick=()=>{MINS=n;try{localStorage.setItem('bdmin',n)}catch(e){}build();showHome()}});
   el('p','','Videos play through YouTube and may show ads. Please watch with your child and check what is shown.',w);
   el('p','','This app has no sign-up, comments or search. It stores today\'s stars and watched videos on this phone only. YouTube has its own data practices when a video plays.',w);

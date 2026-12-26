@@ -75,7 +75,7 @@ setInterval(()=>{if(document.hidden||!current)return;data.sec=(data.sec||0)+1;sa
 function stop(){if(!current)return;try{player&&player.destroy&&player.destroy()}catch(e){}player=null;current.querySelector('.screen').innerHTML=thumb(current.dataset.id);current=null}
 function play(c){if(current===c)return;stop();if(!started||!window.YT||!YT.Player)return;current=c;
  const box=c.querySelector('.screen'),el=document.createElement('div');box.innerHTML='';box.append(el);
- player=new YT.Player(el,{host:'https://www.youtube-nocookie.com',videoId:c.dataset.id,playerVars:{autoplay:1,playsinline:1,rel:0,origin:location.origin},
+ player=new YT.Player(el,{host:'https://www.youtube-nocookie.com',videoId:c.dataset.id,playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,origin:location.origin},
   events:{onStateChange:e=>{if(current!==c)return;if(e.data===1&&!data.ids.includes(c.dataset.id)){data.ids.push(c.dataset.id);save()}if(e.data===0)next(c)},
           onError:()=>{if(current!==c)return;const n=c.nextElementSibling;stop();c.remove();if(n)n.scrollIntoView()}}})}
 let timer;
