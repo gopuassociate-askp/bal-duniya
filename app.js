@@ -7,8 +7,8 @@ const today=new Date().toLocaleDateString('en-CA');
 let data=get('bd2');if(!data||data.day!==today)data={day:today,ids:[],stars:0,sec:0};
 let off=get('bdoff',[]),ok=get('bdok',[]),onlyOk=get('bdonly',false),wins=get('bdwins',[]),own=get('bdown',''),lastPic=null;
 const left=()=>Math.max(0,1-(data.sec||0)/(mins*60)),timeUp=()=>left()<=0;
-const S={hi:{watch:'देखो',do:'करो',wins:'मेरी जीत',live:'लाइव टीवी',hello:'नमस्ते! चलो, कुछ नया करें।',pick:'एक चुनो',more:'और दिखाओ',done:'हो गया!',ask:'पहले बड़ों से पूछो',show:'मम्मी-पापा को दिखाओ',alone:'मैं अकेला हूँ',quiz:'वीडियो में क्या था?',again:'फिर सोचो',yay:'शाबाश! तुमने कर दिखाया!',crown:'वाह! तुम विजेता हो!',sleep:'आज का सफ़र बहुत अच्छा रहा। अब आराम करो और बाहर खेलो। फिर मिलेंगे!',now:'अब ये करो',none:'अभी कोई लाइव नहीं है',empty:'पहली जीत का इंतज़ार है!',do1:'कोई एक काम चुनो'},
- en:{watch:'Watch',do:'Do',wins:'My Wins',live:'Live TV',hello:'Hello! Let us do something new.',pick:'Pick one',more:'Show more',done:'Done!',ask:'Ask a grown-up first',show:'Show Mummy or Papa',alone:'I am on my own',quiz:'What was in the video?',again:'Try again',yay:'Well done! You did it!',crown:'Wow! You are a winner!',sleep:'That was a lovely adventure. Time to rest and play outside. See you next time!',now:'Now try this',none:'Nothing is live right now',empty:'Waiting for your first win!',do1:'Pick one thing to do'}};
+const S={hi:{watch:'देखो',do:'करो',wins:'मेरी जीत',live:'लाइव टीवी',hello:'नमस्ते! चलो, कुछ नया करें।',pick:'एक चुनो',more:'और दिखाओ',done:'हो गया!',ask:'पहले बड़ों से पूछो',show:'मम्मी-पापा को दिखाओ',alone:'मैं अकेला हूँ',quiz:'वीडियो में क्या था?',again:'फिर सोचो',yay:'शाबाश! तुमने कर दिखाया!',crown:'वाह! तुम विजेता हो!',sleep:'आज का सफ़र बहुत अच्छा रहा। अब आराम करो और बाहर खेलो। फिर मिलेंगे!',now:'अब ये करो',none:'अभी कोई लाइव नहीं है',empty:'पहली जीत का इंतज़ार है!',do1:'कोई एक काम चुनो',again2:'फिर से देखो',nothing:'पहले कुछ देखो, फिर वह यहाँ मिलेगा'},
+ en:{watch:'Watch',do:'Do',wins:'My Wins',live:'Live TV',hello:'Hello! Let us do something new.',pick:'Pick one',more:'Show more',done:'Done!',ask:'Ask a grown-up first',show:'Show Mummy or Papa',alone:'I am on my own',quiz:'What was in the video?',again:'Try again',yay:'Well done! You did it!',crown:'Wow! You are a winner!',sleep:'That was a lovely adventure. Time to rest and play outside. See you next time!',now:'Now try this',none:'Nothing is live right now',empty:'Waiting for your first win!',do1:'Pick one thing to do',again2:'Watch again',nothing:'Watch something first, then it will be here'}};
 const t=k=>S[lang][k];
 function say(x){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang=lang==='hi'?'hi-IN':'en-IN';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 let ac;function beep(n){try{ac=ac||new AudioContext();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.11;o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.26)})}catch(e){}}
@@ -30,11 +30,13 @@ const TASKS={make:[['⛵','कागज़ की एक नाव बनाओ'
  know:[['🔎','घर में पाँच लाल चीज़ें ढूँढो','Find five red things at home',0],['🪴','एक पौधे को पानी दो और ध्यान से देखो','Water a plant and look closely',1],['🧦','मोज़ों की जोड़ियाँ बनाओ और गिनो','Pair the socks and count them',0]]};
 const tl=x=>lang==='hi'?x[1]:x[2];
 // newer uploads from channels made for young children (nobody has watched these; parents can switch them off)
-const CH={song:'ChuChuTVHindi infobellshindirhymes HooplakidzHindi ChuChuTV CoComelon SuperSimpleSongs Pinkfong Bebefinn LittleAngel LooLooKids DaveAndAva HooplaKidz SuperSimplePlay',
- story:'MotuPatluTV KooKooTVHindi GreenGoldTV MashaBearHindi BabyBusHindi PeppaPigHindiOfficial PeppaPigOfficial BlueyOfficialChannel MashaBearEN netflixjr DisneyKids OmNomStories Booba StorylineOnline',
- know:'natgeokids SciShowKids NumberBlocks msrachel SesameStreet Blippi Peekabookidz',draw:'artforkidshub',make:'redtedart',move:'DannyGo CosmicKidsYoga GoNoodle'};
+const CH={song:'ScratchGarden ChuChuTVHindi infobellshindirhymes HooplakidzHindi ChuChuTV CoComelon SuperSimpleSongs Pinkfong Bebefinn LittleAngel LooLooKids DaveAndAva HooplaKidz SuperSimplePlay',
+ story:'SonyYay disneychannel DisneyIndia MotuPatluTV KooKooTVHindi GreenGoldTV MashaBearHindi BabyBusHindi PeppaPigHindiOfficial PeppaPigOfficial BlueyOfficialChannel MashaBearEN netflixjr DisneyKids OmNomStories Booba StorylineOnline',
+ know:'MarkRober TEDEd crashcoursekids natgeokids SciShowKids NumberBlocks msrachel SesameStreet Blippi Peekabookidz',draw:'artforkidshub',make:'redtedart',move:'DannyGo CosmicKidsYoga GoNoodle'};
 const PACK={};Object.entries(CH).forEach(([p,l])=>l.split(' ').forEach(h=>PACK[h]=p));
-const BAD=/kill|blood|horror|scary|zombie|\bgun|prank|kiss|ghost|bhoot|भूत|chudail|चुड़ैल|fight|teenage|vampire|skeleton|\bdie\b|\bdead\b|unboxing|world tv premiere/i;
+const BAD=/kill|blood|horror|\bgun|prank|kiss|fight|\bdie\b|\bdead\b|unboxing|world tv premiere|sony ?liv|chudail|चुड़ैल|sasura+l|rom-?com|india vs pak|starts tonight/i;
+const SPOOKY=/scary|spooky|ghost|bhoot|भूत|zombie|monster|vampir|skeleton|witch|haunted/i;
+let spooky=get('bdspooky',false),loved=get('bdlove',[]);
 const have=new Set(CURATED.map(v=>v[0]));
 const EXTRA=(typeof NEWVIDEOS==='undefined'?[]:NEWVIDEOS).filter(r=>PACK[r[6]]&&(r[3]==='hi'||r[3]==='en')&&!have.has(r[0])&&!BAD.test(r[5])).map(r=>[r[0],PACK[r[6]],r[3],'',r[5],r[2]]);
 let extraOn=get('bdnew',true),seen=get('bdseen',[]);
@@ -42,7 +44,8 @@ const saw=id=>{seen=[...seen.filter(x=>x!==id),id].slice(-1500);put('bdseen',see
 // never watched first (full-width before tall), then the longest ago
 const fresh=a=>{const k=v=>{const i=seen.indexOf(v[0]);return i<0?(v[5]==='v'?1:0):10+i};return shuffle(a).sort((x,y)=>k(x)-k(y))};
 const fits=v=>(v[2]==='x'||v[2]===lang)&&!off.includes(v[0])&&(!onlyOk||ok.includes(v[0]));
-const lib=p=>(extraOn&&!onlyOk?[...CURATED,...EXTRA]:CURATED).filter(v=>fits(v)&&(!p||v[1]===p));
+const all=()=>extraOn&&!onlyOk?[...CURATED,...EXTRA]:CURATED;
+const lib=p=>all().filter(v=>spooky||!SPOOKY.test(v[4])).filter(v=>fits(v)&&(!p||v[1]===p));
 // one sitting: the chosen video, then its pack, then other packs; full-width (usually longer) videos first
 const RUN=12;
 function runFrom(v,pack){return [v,...fresh(lib(pack).filter(x=>x!==v)),...fresh(lib().filter(x=>x[1]!==pack))].slice(0,RUN)}
@@ -56,10 +59,13 @@ function screen(back){stopPlayer();try{speechSynthesis.cancel()}catch(e){}app.in
 function home(){trail.length=0;screen(false);txt('h1','','बाल दुनिया');if(timeUp())return asleep(true);
  const list=lib(),v=fresh(list)[0];
  if(v){const hero=btn('hero',`<img alt="" src="${thumb(v[0])}">${robo(104)}<b>▶</b>`,()=>{const l=runFrom(v,v[1]);go(()=>play(l,v[1]))});hero.setAttribute('aria-label',t('watch'))}
- const g=el('div','grid','');[['c0','▶️',t('watch'),watch],['c1','✋',t('do'),doList],['c2','⭐',t('wins'),myWins],['c3','📺',t('live'),liveTv]].forEach(([c,e,n,f])=>btn('tile '+c,`<span>${e}</span>${n}`,()=>{say(n);go(f)},g));balloons()}
+ const g=el('div','grid','');[['c0','▶️',t('watch'),watch],['c1','✋',t('do'),doList],['c2','⭐',t('wins'),myWins],['c3','📺',t('live'),liveTv]].forEach(([c,e,n,f])=>btn('tile '+c,`<span>${e}</span>${n}`,()=>{say(n);go(f)},g));btn('tile c5 wide',`<span>❤️</span>${t('again2')}`,()=>{say(t('again2'));go(again)},g);balloons()}
 function asleep(inHome){if(!inHome)screen(true);el('div','',robo(210,'sleep'));txt('div','panel',t('sleep'));const g=el('div','grid','');btn('tile c1',`<span>✋</span>${t('do')}`,()=>go(doList),g);btn('tile c2',`<span>⭐</span>${t('wins')}`,()=>go(myWins),g);say(t('sleep'))}
 function watch(){if(timeUp())return asleep();screen(true);const g=el('div','grid','');Object.entries(PACKS).forEach(([k,p],i)=>{if(lib(k).length)btn('tile c'+i,`<span>${p[0]}</span>${tl(p)}`,()=>{say(tl(p));const three=fresh(lib(k)).slice(0,3);go(()=>pickOne(k,three))},g)})}
 function pickOne(k,three){screen(true);txt('h2','',`${PACKS[k][0]} ${t('pick')}`);three.forEach(v=>{const c=btn('card',`<img alt="" src="${thumb(v[0])}">${v[3]?`<i>${v[3]}</i>`:''}`,()=>{const l=runFrom(v,k);go(()=>play(l,k))});c.setAttribute('aria-label',v[4])});btn('soft','🔁 '+t('more'),()=>{const rest=lib(k).filter(v=>!three.includes(v)),next=fresh(rest.length>2?rest:lib(k)).slice(0,3);swap(()=>pickOne(k,next))})}
+function again(){screen(true);txt('h2','','🔁 '+t('again2'));const pool=all().filter(v=>!off.includes(v[0])&&(!onlyOk||ok.includes(v[0]))),ids=[...new Set([...loved.slice().reverse(),...seen.slice().reverse()])],list=ids.map(i=>pool.find(v=>v[0]===i)).filter(Boolean).slice(0,30);
+ if(!list.length)return txt('div','panel',t('nothing'));
+ list.forEach(v=>{const c=btn('card',`<img loading="lazy" alt="" src="${thumb(v[0])}">${loved.includes(v[0])?'<i>❤️</i>':''}`,()=>{const l=runFrom(v,v[1]);go(()=>play(l,v[1]))});c.setAttribute('aria-label',v[4])})}
 /* player: up to RUN in a row by itself, then something to do */
 let pl=null,clock=null,run=0,pv=null;
 function stopPlayer(){run++;clearInterval(clock);try{pl&&pl.destroy&&pl.destroy()}catch(e){}pl=null;const p=document.getElementById('player');if(p)p.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
@@ -67,9 +73,10 @@ function play(list,pack,live){if(timeUp())return asleep();screen(true);const min
  const p=el('div','','',document.body);p.id='player';const inner=el('div','','',p);inner.id='in';const box=el('div','','',inner);box.id='box';const host=el('div','','',box);const ctl=el('div','','',inner);ctl.id='ctl';
  const finish=()=>{if(live)return history.back();const x=pickTask(pack);swap(()=>task(pack,x))};
  const shape=()=>p.classList.toggle('tall',!live&&list[at][5]==='v'),lock=()=>{const o=window.screen.orientation;o&&o.lock&&o.lock(p.classList.contains('tall')?'portrait':'landscape').catch(()=>{})};shape();
- const move=d=>{const n=at+d;if(n<0)return;if(n>=list.length){if(!live)return finish();at=0}else at=n;if(!live){lastPic=list[at][3]||null;saw(id())}shape();if(document.fullscreenElement)lock();pl&&pl.loadVideoById&&pl.loadVideoById(id())};
+ const move=d=>{const n=at+d;if(n<0)return;if(n>=list.length){if(!live)return finish();at=0}else at=n;if(!live){lastPic=list[at][3]||null;saw(id())}shape();heart();if(document.fullscreenElement)lock();pl&&pl.loadVideoById&&pl.loadVideoById(id())};
  const full=on=>{p.classList.toggle('full',on);if(on){const f=p.requestFullscreen;f&&Promise.resolve(f.call(p)).then(lock).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
- [['⬅️','back',()=>history.back()],['⏮️','previous',()=>move(-1)],['⏭️','next',()=>move(1)],['⛶','full screen',()=>full(!p.classList.contains('full'))],['✋','do',finish]].forEach(([e,l,f])=>btn('',e,f,ctl).setAttribute('aria-label',l));
+ [['⬅️','back',()=>history.back()],['⏮️','previous',()=>move(-1)],['⏭️','next',()=>move(1)],['🤍','love',()=>{const i=id();loved=loved.includes(i)?loved.filter(x=>x!==i):[...loved,i].slice(-200);put('bdlove',loved);heart();beep([660,990])}],['⛶','full screen',()=>full(!p.classList.contains('full'))],['✋','do',finish]].forEach(([e,l,f])=>btn('',e,f,ctl).setAttribute('aria-label',l));
+ const heart=()=>{const b=ctl.querySelector('[aria-label="love"]');b.textContent=loved.includes(id())?'❤️':'🤍';b.style.display=live?'none':''};heart();
  const turned=matchMedia('(orientation:landscape) and (max-height:600px)');if(turned.matches)p.classList.add('full');turned.onchange=e=>{if(e.matches&&mine===run)p.classList.add('full')};
  if(!live){lastPic=list[0][3]||null;saw(list[0][0])}
  const make=()=>{if(mine!==run)return;if(!window.YT||!YT.Player)return setTimeout(make,300);pl=new YT.Player(host,{host:'https://www.youtube-nocookie.com',videoId:id(),playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,origin:location.origin},events:{onStateChange:e=>{if(e.data===0)move(1)},onError:()=>move(1)}})};make();
@@ -97,6 +104,7 @@ function parents(){screen(true);txt('h2','','👨‍👩‍👧 Parents');txt('d
  txt('h2','',`Check the videos (${ok.filter(x=>CURATED.some(v=>v[0]===x)).length} of ${CURATED.length})`);txt('div','warn','Chosen by title only. Please watch, then tap ✅ to approve or 🚫 to remove. New videos she watched recently are listed first.');
  btn(onlyOk?'go':'soft',onlyOk?'✓ Child sees approved videos only':'Show only approved videos to the child',()=>{onlyOk=!onlyOk;put('bdonly',onlyOk);parents()});
  btn(extraOn?'go':'soft',extraOn?`✓ New videos are ON (${EXTRA.length}, not checked)`:'New videos are OFF',()=>{extraOn=!extraOn;put('bdnew',extraOn);parents()});
+ btn(spooky?'go':'soft',spooky?'👻 Spooky cartoons are ON':'👻 Spooky cartoons are OFF',()=>{spooky=!spooky;put('bdspooky',spooky);parents()});
  const holder=el('div','row','');btn('soft','📋 Open the video list',e=>{e.target.remove();[...seen.slice(-20).reverse().map(i=>EXTRA.find(v=>v[0]===i)).filter(Boolean),...CURATED].forEach(v=>{const row=el('div','item',`<img loading="lazy" alt="" src="${thumb(v[0])}"><span></span>`,holder);row.querySelector('span').textContent=`${v[3]} ${v[4]}`;const a=el('a','','▶️',row);a.href='https://www.youtube.com/watch?v='+v[0];a.target='_blank';a.rel='noopener';a.style.fontSize='24px';
   const y=btn(ok.includes(v[0])?'on':'','✅',()=>{ok=ok.includes(v[0])?ok.filter(q=>q!==v[0]):[...ok,v[0]];off=off.filter(q=>q!==v[0]);put('bdok',ok);put('bdoff',off);y.className=ok.includes(v[0])?'on':'';n.className=''},row),n=btn(off.includes(v[0])?'on':'','🚫',()=>{off=off.includes(v[0])?off.filter(q=>q!==v[0]):[...off,v[0]];ok=ok.filter(q=>q!==v[0]);put('bdok',ok);put('bdoff',off);n.className=off.includes(v[0])?'on':'';y.className=''},row)})});
  txt('div','panel','Privacy: no sign-up, no names, no comments. Wins and settings stay on this phone. Videos and live TV play through YouTube, which processes data and may show ads. Live streams cannot be checked in advance, so sit nearby.').style.fontSize='16px';

@@ -44,3 +44,5 @@ input,textarea{font:inherit;font-size:18px;width:100%;padding:12px;border-radius
 /* full screen: buttons get their own strip, never on the video */
 #player.full #box{top:64px;height:calc(100% - 64px)}
 #player.full #ctl button{flex:1 1 0;max-width:96px;min-width:0;padding:8px 0;background:#5a33d6}
+.tile.wide{grid-column:1/-1;min-height:84px;flex-direction:row;gap:12px}.tile.wide span{font-size:46px}
+#ctl{gap:6px}

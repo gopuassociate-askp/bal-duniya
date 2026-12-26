@@ -2,7 +2,7 @@
 import json, re, datetime, urllib.request, xml.etree.ElementTree as ET
 NS = {'a': 'http://www.w3.org/2005/Atom', 'y': 'http://www.youtube.com/xml/schemas/2015'}
 # titles that should never reach children
-BLOCK = re.compile(r'kill|blood|horror|scary|zombie|gun|prank|kiss|girlfriend|boyfriend|challenge eating|mukbang|giveaway|buy now|merch|unboxing|\bAD\b|sponsored|ghost|bhoot|भूत|fight|\bdie[sd]?\b|\bdead\b|live\b|🔴', re.I)
+BLOCK = re.compile(r'kill|blood|horror|gun|prank|kiss|girlfriend|boyfriend|challenge eating|mukbang|giveaway|buy now|merch|unboxing|\bAD\b|sponsored|fight|\bdie[sd]?\b|\bdead\b|live\b|🔴|world tv premiere|sony ?liv|chudail|चुड़ैल|sasura+l|rom-?com|india vs pak|starts tonight', re.I)
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en', 'Cookie': 'SOCS=CAI'})
     return urllib.request.urlopen(req, timeout=30).read()
