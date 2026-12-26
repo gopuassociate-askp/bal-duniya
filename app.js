@@ -37,7 +37,7 @@ const CH={song:'kidschannelindia kidstvindiahindirhymes funforkidstvhindirhymes 
 const PACK={};Object.entries(CH).forEach(([p,l])=>l.split(' ').forEach(h=>PACK[h]=p));
 const BAD=/kill|blood|horror|\bgun|prank|kiss|fight|\bdie\b|\bdead\b|unboxing|world tv premiere|sony ?liv|chudail|चुड़ैल|sasura+l|rom-?com|india vs pak|starts tonight/i;
 const SPOOKY=/scary|spooky|ghost|bhoot|भूत|zombie|monster|vampir|skeleton|witch|haunted/i;
-let spooky=get('bdspooky',false),loved=get('bdlove',[]);
+let spooky=get('bdspooky',true),loved=get('bdlove',[]);
 const have=new Set(CURATED.map(v=>v[0]));
 const EXTRA=(typeof NEWVIDEOS==='undefined'?[]:NEWVIDEOS).filter(r=>PACK[r[6]]&&(r[3]==='hi'||r[3]==='en')&&!have.has(r[0])&&!BAD.test(r[5])&&(!r[6].startsWith('channel/UC760')||/honey|bunny|guru aur bhole|kicko|obocchama|paap|shin ?chan|magoo|हनी|शिनचैन/i.test(r[5]))).map(r=>[r[0],PACK[r[6]],r[3],'',r[5],r[2]]);
 let extraOn=get('bdnew',true),seen=get('bdseen',[]);
