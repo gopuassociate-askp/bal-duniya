@@ -57,5 +57,6 @@ window.BDTV={ages};
 const home=document.getElementById('home'),oldTile=[...home.querySelectorAll('.tile')].find(t=>t.textContent.includes('लाइव टीवी'));oldTile&&oldTile.remove();
 const bar=document.createElement('div');bar.style.width='100%';const h1=home.querySelector('h1');h1?h1.after(bar):home.prepend(bar);
 btn('📺 लाइव टीवी','लाइव टीवी',()=>live(toGames),bar).className='tvtop';btn('▶️ बाल टीवी','बाल टीवी',()=>{const a=mine();a?(back=toGames,start(a),back=toGames):ages()},bar).className='tvtop';
+if(location.hash==='#games'){tv.remove();const l=document.createElement('a');l.href='index.html';l.textContent='⬅️ बाल दुनिया';l.style.cssText='display:block;color:#ffd60a;font-weight:800;font-size:20px;padding:10px';document.getElementById('home').prepend(l);return}
 const a=mine();if(a){start(a,true);if(!timeUp())back=toGames}else ages();
 })();
