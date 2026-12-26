@@ -33,3 +33,22 @@ limit = (datetime.date.today() - datetime.timedelta(days=45)).isoformat()
 rows = sorted((v for v in found.values() if v[4] >= limit), key=lambda v: v[4], reverse=True)[:900]
 open('new.js', 'w', encoding='utf-8').write('const NEWVIDEOS=' + json.dumps(rows) + ';\n')
 print('total', len(rows))
+
+# Live streams running now on the same children's channels.
+BAD = re.compile(r'kill|blood|horror|scary|zombie|gun|prank|kiss|girlfriend|boyfriend|mukbang|giveaway', re.I)
+live = []
+for handle, cat, lang in json.load(open('channels.json')):
+    try:
+        page = get(f'https://www.youtube.com/{handle}/live').decode('utf-8', 'ignore')
+        m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', page)
+        if not m or '"isLiveNow":true' not in page:
+            continue
+        title = re.search(r'<title>(.*?)</title>', page, re.S)
+        if title and BAD.search(title.group(1)):
+            continue
+        live.append([m.group(1), handle.lstrip('@'), lang])
+        print('LIVE', handle)
+    except Exception as err:
+        print('NOLIVE', handle, type(err).__name__)
+open('live.js', 'w', encoding='utf-8').write('const LIVE=' + json.dumps(live) + ';\n')
+print('live', len(live))
