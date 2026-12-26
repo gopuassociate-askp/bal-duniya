@@ -25,7 +25,7 @@ for handle, cat, lang in json.load(open('channels.json')):
             if BLOCK.search(title):
                 continue
             shape = 'v' if '/shorts/' in link or '#shorts' in title.lower() else 'h'
-            found[vid] = [vid, cat, shape, lang, date]; n += 1
+            found[vid] = [vid, cat, shape, lang, date, title[:100], handle.lstrip('@')]; n += 1
         print('OK  ', handle, '|', feed.find('a:title', NS).text, '|', n)
     except Exception as err:
         print('SKIP', handle, type(err).__name__)
