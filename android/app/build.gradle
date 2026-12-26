@@ -1,0 +1,9 @@
+// A thin Android wrapper (Trusted Web Activity) around https://bal-duniya.vercel.app
+plugins { id 'com.android.application' }
+android {
+  namespace 'app.balduniya.kids'
+  compileSdk 35
+  defaultConfig { applicationId 'app.balduniya.kids'; minSdk 21; targetSdk 35; versionCode 1; versionName '1.0' }
+  lint { checkReleaseBuilds false }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
