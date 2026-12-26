@@ -121,3 +121,10 @@ body.calm .chest{animation:none}
 .puz{display:grid;gap:12px;width:100%}.puz button{font-size:44px;min-height:88px;border-radius:22px;background:#fff;box-shadow:0 6px 0 #0002;overflow-wrap:anywhere}.puz button.yes{background:#b8f36b}.puz button.no{opacity:.35}
 .scene{font-size:92px;background:#fffd;border-radius:30px;padding:12px 18px;width:100%;line-height:1.3}
 .grid.three{grid-template-columns:repeat(3,1fr);gap:8px}.grid.three .tile small{font-size:14px}
+
+/* draw pad */
+.pad-wrap{position:relative;width:100%;aspect-ratio:600/660;background:#fff;border-radius:22px;box-shadow:0 6px 0 #0002;overflow:hidden;container-type:inline-size}
+.pad-wrap b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:68cqw;color:#0002;pointer-events:none}
+.pad-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}.swatches button{height:48px;border-radius:16px;border:4px solid #fff}.swatches button.on{border-color:#2b1d63;transform:scale(1.08)}
+.tools,.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}.stamps{grid-template-columns:repeat(5,1fr)}.tools button,.stamps button{font-size:28px;min-height:52px;border-radius:14px;background:#fff;box-shadow:0 4px 0 #0002;padding:0}.tools button.on,.stamps button.on{background:#ffe25a}
