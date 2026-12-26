@@ -31,6 +31,9 @@ const TASKS={make:[['⛵','कागज़ की एक नाव बनाओ'
 const tl=x=>lang==='hi'?x[1]:x[2];
 const fits=v=>(v[2]==='x'||v[2]===lang)&&!off.includes(v[0])&&(!onlyOk||ok.includes(v[0]));
 const lib=p=>CURATED.filter(v=>fits(v)&&(!p||v[1]===p));
+// one sitting: the chosen video, then its pack, then other packs; full-width (usually longer) videos first
+const RUN=12;
+function runFrom(v,pack){const tall=a=>shuffle(a).sort((x,y)=>(x[5]==='v')-(y[5]==='v'));return [v,...tall(lib(pack).filter(x=>x!==v)),...tall(lib().filter(x=>x[1]!==pack))].slice(0,RUN)}
 const trail=[];
 const go=f=>{trail.push(f);history.pushState(trail.length,'');f()};
 const swap=f=>{if(!trail.length)return go(f);trail[trail.length-1]=f;f()};
@@ -40,12 +43,12 @@ function screen(back){stopPlayer();try{speechSynthesis.cancel()}catch(e){}app.in
  el('div','chip lantern',`🏮<span class="tube"><i style="width:${left()*100}%"></i></span>`,bar);const lk=el('button','chip','🔒',bar);let h;const stop=()=>clearTimeout(h);lk.onpointerdown=()=>{h=setTimeout(()=>go(()=>gate(parents)),2000)};lk.onpointerup=lk.onpointerleave=stop;lk.oncontextmenu=e=>e.preventDefault();lk.setAttribute('aria-label','Parents: press and hold');return bar}
 function home(){trail.length=0;screen(false);txt('h1','','बाल दुनिया');if(timeUp())return asleep(true);
  const list=lib(),v=list[Math.floor(Date.now()/864e5)%Math.max(1,list.length)];
- if(v){const hero=btn('hero',`<img alt="" src="${thumb(v[0])}">${robo(104)}<b>▶</b>`,()=>{const l=[v,...shuffle(lib(v[1]).filter(x=>x!==v))].slice(0,3);go(()=>play(l,v[1]))});hero.setAttribute('aria-label',t('watch'))}
+ if(v){const hero=btn('hero',`<img alt="" src="${thumb(v[0])}">${robo(104)}<b>▶</b>`,()=>{const l=runFrom(v,v[1]);go(()=>play(l,v[1]))});hero.setAttribute('aria-label',t('watch'))}
  const g=el('div','grid','');[['c0','▶️',t('watch'),watch],['c1','✋',t('do'),doList],['c2','⭐',t('wins'),myWins],['c3','📺',t('live'),liveTv]].forEach(([c,e,n,f])=>btn('tile '+c,`<span>${e}</span>${n}`,()=>{say(n);go(f)},g));balloons()}
 function asleep(inHome){if(!inHome)screen(true);el('div','',robo(210,'sleep'));txt('div','panel',t('sleep'));const g=el('div','grid','');btn('tile c1',`<span>✋</span>${t('do')}`,()=>go(doList),g);btn('tile c2',`<span>⭐</span>${t('wins')}`,()=>go(myWins),g);say(t('sleep'))}
 function watch(){if(timeUp())return asleep();screen(true);const g=el('div','grid','');Object.entries(PACKS).forEach(([k,p],i)=>{if(lib(k).length)btn('tile c'+i,`<span>${p[0]}</span>${tl(p)}`,()=>{say(tl(p));const three=shuffle(lib(k)).slice(0,3);go(()=>pickOne(k,three))},g)})}
-function pickOne(k,three){screen(true);txt('h2','',`${PACKS[k][0]} ${t('pick')}`);three.forEach(v=>{const c=btn('card',`<img alt="" src="${thumb(v[0])}"><i>${v[3]}</i>`,()=>{const l=[v,...shuffle(lib(k).filter(x=>x!==v))].slice(0,3);go(()=>play(l,k))});c.setAttribute('aria-label',v[4])});btn('soft','🔁 '+t('more'),()=>{const next=shuffle(lib(k)).slice(0,3);swap(()=>pickOne(k,next))})}
-/* player: up to three in a row by itself, then something to do */
+function pickOne(k,three){screen(true);txt('h2','',`${PACKS[k][0]} ${t('pick')}`);three.forEach(v=>{const c=btn('card',`<img alt="" src="${thumb(v[0])}"><i>${v[3]}</i>`,()=>{const l=runFrom(v,k);go(()=>play(l,k))});c.setAttribute('aria-label',v[4])});btn('soft','🔁 '+t('more'),()=>{const next=shuffle(lib(k)).slice(0,3);swap(()=>pickOne(k,next))})}
+/* player: up to RUN in a row by itself, then something to do */
 let pl=null,clock=null,run=0,pv=null;
 function stopPlayer(){run++;clearInterval(clock);try{pl&&pl.destroy&&pl.destroy()}catch(e){}pl=null;const p=document.getElementById('player');if(p)p.remove();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 function play(list,pack,live){if(timeUp())return asleep();screen(true);const mine=run;let at=0;const id=()=>list[at][0];
