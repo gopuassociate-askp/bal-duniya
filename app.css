@@ -85,3 +85,12 @@ body.talking .mouth{animation:chat .28s ease-in-out infinite alternate;transform
 .zzz{animation:zzz 2.4s ease-in-out infinite}@keyframes zzz{0%{opacity:.1;transform:translate(0,8px)}50%{opacity:1}100%{opacity:.1;transform:translate(8px,-10px)}}
 .dress{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}.dress button{background:#fff;border-radius:16px;border:4px solid #fff;padding:6px 0;box-shadow:0 4px 0 #0002;font-weight:800}.dress span{font-size:30px;display:block}.dress .on{border-color:#079a62;background:#e4fff3}.dress .locked{opacity:.65}
 body.calm .mouth,body.calm .zzz,body.calm .hop .robo{animation:none!important}
+
+/* lip sync while a friend is speaking */
+.lips{opacity:0;transform-box:fill-box;transform-origin:center}
+body.talking .lips{opacity:1;animation:lip .42s ease-in-out infinite}
+@keyframes lip{0%,100%{transform:scaleY(.2)}30%{transform:scaleY(1)}55%{transform:scaleY(.45)}80%{transform:scaleY(.85)}}
+body.talking .robo .mouth{opacity:0;animation:none}
+body.talking .jaw{animation:jaw .21s ease-in-out infinite alternate}@keyframes jaw{to{transform:translateY(7px)}}
+body.calm .lips,body.calm .jaw{animation:none!important}
+@media(prefers-reduced-motion:reduce){body.talking .lips,body.talking .jaw{animation:none}}
