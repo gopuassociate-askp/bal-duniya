@@ -15,7 +15,7 @@ const css=document.createElement('style');css.textContent=`#tv{position:fixed;in
 #tvsound{position:absolute;z-index:3;bottom:16%;left:50%;transform:translateX(-50%);font-size:44px;padding:12px 30px;border-radius:40px;background:#ff2e63}
 .tvtop{grid-column:1/-1;width:min(100%,560px);margin:6px auto;display:block;font-size:26px;font-weight:800;padding:16px;border-radius:26px;background:#ff2e63;box-shadow:0 6px 0 #0004}`;document.head.append(css);
 let tv=document.createElement('div');tv.id='tv';document.body.append(tv);
-let pl=null,timer=null,queue=[],lives=[],at=0,cur=null,back=null,liveMode=false,run=0;
+let pl=null,timer=null,queue=[],lives=[],at=0,cur=null,back=null,liveMode=false,run=0,ended=0;
 const off=()=>{tv.classList.remove('full');run++;clearInterval(timer);try{pl&&pl.destroy&&pl.destroy()}catch(e){}pl=null;tv.classList.remove('play');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
 const btn=(txt,label,f,parent=tv)=>{const b=document.createElement('button');b.textContent=txt;b.setAttribute('aria-label',label);b.onclick=f;parent.append(b);return b};
 const toGames=()=>{off();tv.remove()};
@@ -28,7 +28,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 let likes={};try{likes=JSON.parse(localStorage.getItem('bdlike'))||{}}catch(e){}
 let since=Date.now();const learn=d=>{const v=ALL.find(x=>x[0]===cur);if(v&&d>0){likes[v[1]]=(likes[v[1]]||0)+(Date.now()-since<10000?-1:1);likes[v[1]]=Math.max(-10,Math.min(10,likes[v[1]]));try{localStorage.setItem('bdlike',JSON.stringify(likes))}catch(e){}}since=Date.now()};
 const show_tv=()=>{if(!tv.isConnected)document.body.append(tv)};
-function sleep(){off();tv.innerHTML='<div style="font-size:120px">🌙</div><h2>आज के लिए बस!<br>अब खेलने चलो।</h2>';say('आज के लिए बस। अब बाहर खेलने चलो।');btn('🎮','खेल',toGames)}
+function sleep(){off();if(window.ROBOT){ROBOT.sleep(tv,btn);return}tv.innerHTML='<div style="font-size:120px">🌙</div><h2>आज के लिए बस!<br>अब खेलने चलो।</h2>';say('आज के लिए बस। अब बाहर खेलने चलो।');btn('🎮','खेल',toGames)}
 function ages(){off();show_tv();tv.innerHTML='';let last;try{last=localStorage.getItem('bdage')}catch(e){}
  AGES.forEach(a=>{const b=btn('',a[2]+' साल',()=>{try{localStorage.setItem('bdage',a[0])}catch(e){}start(a)});b.className='age'+(a[0]===last?' on':'');b.innerHTML=`${a[1]}<b>${a[2]}</b>`});
  btn('📺','लाइव टीवी',()=>live(ages));btn('🎮','खेल',toGames)}
@@ -44,7 +44,7 @@ function player(quiet){off();show_tv();const mine=run;tv.classList.add('play');t
  if(quiet){const s=btn('🔊','आवाज़',()=>{pl&&pl.unMute&&pl.unMute();s.remove()},tv.querySelector('#tvin'));s.id='tvsound'}
  const make=()=>{if(mine!==run)return;if(!window.YT||!YT.Player)return setTimeout(make,300);
   pl=new YT.Player(tv.querySelector('#tvbox div'),{host:'https://www.youtube-nocookie.com',videoId:cur,playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,mute:quiet?1:0,origin:location.origin},
-   events:{onStateChange:e=>{if(e.data===1&&!data.ids.includes(cur)){data.ids.push(cur);save()}if(e.data===0)move(1)},onError:()=>move(1)}})};make();
+   events:{onStateChange:e=>{if(e.data===1&&!data.ids.includes(cur)){data.ids.push(cur);save()}if(e.data===0){if(++ended%3===0&&window.ROBOT)ROBOT.offer(tv,()=>move(1));else move(1)}},onError:()=>move(1)}})};make();
  timer=setInterval(()=>{if(document.hidden)return;data.sec=(data.sec||0)+1;save();if(timeUp())sleep()},1000)}
 const allLive=()=>shuffle([...(typeof LIVE==='undefined'?[]:LIVE)]).sort((x,y)=>(y[2]===LANG)-(x[2]===LANG));
 function live(from){back=from;show_tv();if(timeUp())return sleep();stop();queue=allLive().map(v=>v[0]);at=0;
