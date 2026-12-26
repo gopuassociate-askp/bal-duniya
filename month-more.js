@@ -114,6 +114,7 @@ for(let a=1;a<=9;a++)for(let b=1;b<=9;b++)N_(a+b,`${a} और ${b} मिलक�
 // pattern pages to colour: every one is different
 for(let k=0;k<44;k++){const petals=5+k%6,rings=2+k%3,style=(k/6|0)%4,d=[],P=(r,a)=>`${(300+r*Math.cos(a)).toFixed(1)} ${(330+r*Math.sin(a)).toFixed(1)}`;
  for(let j=rings;j>0;j--){const R=270*j/rings,step=2*Math.PI/petals,off=j%2?0:step/2;for(let i=0;i<petals;i++){const a=i*step+off,b=a+step,m=a+step/2;d.push(style===0?`M300 330L${P(R*.7,a)}Q${P(R*1.25,m)} ${P(R*.7,b)}Z`:style===1?`M300 330L${P(R*.75,a)}L${P(R,m)}L${P(R*.75,b)}Z`:style===2?C_(+(300+R*.66*Math.cos(m)).toFixed(1),+(330+R*.66*Math.sin(m)).toFixed(1),+(R*.34).toFixed(1)):`M300 330Q${P(R*1.15,a)} ${P(R,m)}Q${P(R*1.15,b)} 300 330Z`)}d.push(C_(300,330,+(R*.3).toFixed(1)))}
+ if(k>=24)d.unshift(C_(300,330,292));
  PAGES.push([['❄️','🌼','✴️','🏵️'][style],`नमूना ${k+1}`,`Pattern ${k+1}`,d])}
 // drop any task that appears twice
 {const got=new Set();for(const k in TASKS)TASKS[k].splice(0,Infinity,...TASKS[k].filter(x=>!got.has(x[2])&&got.add(x[2])))}
