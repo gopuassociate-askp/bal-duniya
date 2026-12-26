@@ -161,3 +161,5 @@ canvas.pix{width:100%;aspect-ratio:1;touch-action:none;border-radius:14px;backgr
 .jig{display:grid;gap:3px;width:100%;max-width:240px;margin:8px auto}.jig.tray{gap:8px}.slotj{aspect-ratio:var(--r);padding:0;border:2px dashed #fff;border-radius:8px;background:#ffffff55;overflow:hidden}.slotj img{display:block;width:100%;height:100%}.slotj[data-full]{border-style:solid}.slotj.held{outline:5px solid #d81b60}
 .maze .cell{aspect-ratio:1;border:0;padding:0;border-radius:12px;background:#fff;font-size:34px;box-shadow:0 2px 0 #0002;min-width:0}
 .grid.three{grid-template-columns:repeat(3,1fr)}.grid.three .tile span{font-size:40px}
+.tile.picked{outline:6px solid #fff;transform:scale(.94)}
+.record{width:100%;border-collapse:collapse;background:#fff;color:#2b1d63;border-radius:12px;font-size:14px}.record td,.record th{padding:6px;border-bottom:1px solid #0001;text-align:center}.record td:first-child{text-align:left}
