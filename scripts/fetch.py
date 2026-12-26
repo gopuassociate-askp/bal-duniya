@@ -28,7 +28,7 @@ for handle, cat, lang in channels:
             q = {'id': handle.split('/')[-1]}
         item = api('channels', part='snippet,contentDetails', **q)['items'][0]
         uploads = item['contentDetails']['relatedPlaylists']['uploads']
-        items = api('playlistItems', part='contentDetails', playlistId=uploads, maxResults=20)['items']
+        items = api('playlistItems', part='contentDetails', playlistId=uploads, maxResults=50)['items']
         for i in items:
             ids[i['contentDetails']['videoId']] = (handle, cat, lang)
         print('OK  ', handle, '|', item['snippet']['title'], '|', len(items))
@@ -60,8 +60,8 @@ for vid, v in info.items():
 
 if not found:
     raise SystemExit('Nothing came back; keeping the old files.')
-limit = (datetime.date.today() - datetime.timedelta(days=120)).isoformat()
-rows = sorted((v for v in found.values() if v[4] >= limit), key=lambda v: v[4], reverse=True)[:2000]
+limit = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
+rows = sorted((v for v in found.values() if v[4] >= limit), key=lambda v: v[4], reverse=True)[:3000]
 open('new.js', 'w', encoding='utf-8').write('const NEWVIDEOS=' + json.dumps(rows) + ';\n')
 open('live.js', 'w', encoding='utf-8').write('const LIVE=' + json.dumps(list(live.values())) + ';\n')
 print('videos', len(rows), '| live', len(live), '| made for kids', sum(1 for r in rows if len(r) > 7 and r[7]))
