@@ -6,9 +6,10 @@ const FRIENDS=[ // [id, Hindi, English, body, accent]
 ['peacock','मोर','Peacock','#1f8fe0','#12b886'],['rabbit','खरगोश','Rabbit','#fff4f7','#ff9bbd'],['panda','पांडा','Panda','#ffffff','#2b2b3d'],
 ['girl','गुड़िया','Girl','#f6b98a','#ff4f81'],['boy','मुन्ना','Boy','#e8a877','#2fbf71']];
 let friend='blue';try{friend=localStorage.getItem('bdfriend')||'blue'}catch(e){}
-function mascot(size=150,mood='happy',id=friend){const f=FRIENDS.find(x=>x[0]===id)||FRIENDS[0],[k,,,b,a]=f,z=mood==='sleep',w=mood==='win',robot=k==='blue'||k==='pink',human=k==='girl'||k==='boy';
+let wear={};try{wear=JSON.parse(localStorage.getItem('bdwear'))||{}}catch(e){}
+function mascot(size=150,mood='happy',id=friend,on=id===friend?wear:{}){const f=FRIENDS.find(x=>x[0]===id)||FRIENDS[0],[k,,,b,a]=f,z=mood==='sleep',w=mood==='win',robot=k==='blue'||k==='pink',human=k==='girl'||k==='boy';
  const eye=(x,y,c)=>z?L(`M${x-9} ${y}q9 9 18 0`,c):`<g class="blink">${O(x,y,8,w?7:10,c)}${C(x+3,y-4,3,'#fff')}</g>`;
- const mouth=(y,c)=>L(`M86 ${y}q14 ${z?3:w?20:12} 28 0`,c,4);
+ const mouth=(y,c)=>`<g class="mouth">${L(`M86 ${y}q14 ${z?3:w?20:12} 28 0`,c,4)}</g>`;
  let back='',head='',body='',ink=robot?'#7ff6ff':'#23233a';
  body=R(64,142,72,54,26,human?a:b)+L(`M68 154q-30 8-24 ${w?-22:28}M132 154q30 8 24 ${w?-22:28}`,human?b:k==='panda'?a:k==='peacock'?'#1466b0':b,14)+R(72,192,22,18,8,human?'#35357a':k==='panda'?a:robot?a:b)+R(106,192,22,18,8,human?'#35357a':k==='panda'?a:robot?a:b);
  if(robot){head=L('M100 40V16','#8a93c9',6)+C(100,13,10,z?'#999':'#ffd60a')+R(22,72,18,34,9,a)+R(160,72,18,34,9,a)+R(34,38,132,104,46,b)+R(50,60,100,62,28,'#14163a');body+=C(100,168,11,'#fff')+`<text x="100" y="173" font-size="14" text-anchor="middle">⭐</text>`}
@@ -27,7 +28,10 @@ function mascot(size=150,mood='happy',id=friend){const f=FRIENDS.find(x=>x[0]===
  else if(k==='tiger'||k==='rabbit'||k==='monkey')face=eye(80,82,ink)+eye(120,82,ink)+O(100,103,8,5,k==='rabbit'?a:'#5b2b0e')+mouth(112,ink)+(k==='rabbit'?R(93,122,7,10,2,'#fff','stroke="#ccc"')+R(101,122,7,10,2,'#fff','stroke="#ccc"'):'');
  else face=eye(78,86,ink)+eye(122,86,ink)+mouth(robot?105:112,robot?ink:'#8a2d3a');
  const extra=w?P('M70 40l5-30 15 18 10-24 10 24 15-18 5 30z','#ffd60a','stroke="#c98f00" stroke-width="3"'):z?P('M62 46q40-60 94-2z','#8d6bff')+C(156,44,10,'#fff'):'';
- return `<svg class="robo" viewBox="0 -6 200 222" width="${size}" height="${size*1.11}" role="img" aria-label="${f[2]}">${back}${body}${head}${face}${extra}</svg>`}
+ const cape=on.cape?P('M64 138L22 206q78 18 156 0L136 138z','#ef4444'):'',bow=on.bow?P('M100 146l-24-12v24zM100 146l24-12v24z','#ff2d6c')+C(100,146,6,'#ffd60a'):'',specs=on.glasses?C(79,84,17,'none','stroke="#ffc400" stroke-width="5"')+C(121,84,17,'none','stroke="#ffc400" stroke-width="5"')+L('M96 84h8','#ffc400',5):'';
+ const hat=w||z?'':on.hat==='party'?P('M100-4L74 42h52z','#8d6bff','stroke="#fff" stroke-width="3"')+C(100,0,7,'#ffd60a'):on.hat==='crown'?P('M70 40l5-30 15 18 10-24 10 24 15-18 5 30z','#ffd60a','stroke="#c98f00" stroke-width="3"'):'';
+ const zzz=z?'<g class="zzz" font-weight="800" fill="#8d6bff"><text x="160" y="28" font-size="28">Z</text><text x="182" y="8" font-size="20">z</text></g>':'';
+ return `<svg class="robo${w?' win':''}" viewBox="0 -6 200 222" width="${size}" height="${size*1.11}" role="img" aria-label="${f[2]}">${cape}${back}${body}${head}${face}${specs}${bow}${hat}${extra}${zzz}</svg>`}
 /* picture tiles: the picture alone says what the tile does */
 const kid=(x,y,s,skin,shirt,arms)=>`<g transform="translate(${x} ${y}) scale(${s})">${L(arms,skin,7)}${R(-14,2,28,30,12,shirt)}${L('M-8 30l-6 20M8 30l6 20','#35357a',8)}${C(0,-14,17,skin)}${P('M-17-16q2-20 17-20t17 20q-12-2-17-10q-6 10-17 10z','#2a1a12')}${C(-6,-13,2.5,'#222')}${C(6,-13,2.5,'#222')}${L('M-6-6q6 6 12 0','#8a2d3a',2.5)}</g>`;
 const note=(x,y,c)=>`<g class="note">${C(x,y,6,c)}${L(`M${x+5} ${y}v-22l12 4`,c,4)}</g>`;
