@@ -13,6 +13,5 @@ if(svg){const NS='http://www.w3.org/2000/svg',night=document.body.classList.cont
 /* the painted meadow: the drawn scenery steps back, birds, butterflies, balloons and sparkles stay on top */
 let painted=false;const scene=()=>document.getElementById('sky').classList.toggle('cinematic-bg',painted&&get('bdcinema',true));
 if(svg)[...svg.children].forEach(n=>{const cls=n.getAttribute('class')||'';if(cls!=='cine'&&cls!=='fly'&&cls!=='rise'&&!n.textContent.includes('🦋')&&n.tagName!=='defs')n.classList.add('drawn')});
-fetch('assets/bg_cinematic_hills.webp',{method:'HEAD'}).then(r=>{if(r.ok){painted=true;scene()}}).catch(()=>{});
 const parentsCine=parents;parents=()=>{parentsCine();txt('h2','','✨ New look');const on=get('bdcinema',true);btn(on?'soft':'go',on?'Cinematic look is ON · tap to switch off':'Switch the cinematic look on',()=>{put('bdcinema',!on);apply();scene();parents()})};
 })();
