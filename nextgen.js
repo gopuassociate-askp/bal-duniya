@@ -33,7 +33,7 @@ function beatGrid(){screen(true);const B=NG.soundArchitect;txt('h2','','🥁 '+I
  btn('go','▶ '+L2('मेरी धुन चलाओ','Play my beat'),()=>play(mine_,check));
  btn('soft','👂 '+L2('ताल सुनो और दोहराओ','Hear a beat and copy it'),()=>{target=ngNext('bdbeat',B.challengePatterns);msg.textContent=choose(target);play(target.grid)})}
 /* shadows */
-function shadows(){screen(true);const S=NG.shadowAndScale,x=ngNext('bdshadow',S.puzzles);txt('h2','','🔦 '+IL(S,'title'));const msg=txt('div','panel',IL(S,'prompt'));say(msg.textContent);el('div','shadow',`<span style="transform:rotate(${x.rotateDeg}deg)">${x.icon}</span>`);const g=el('div','grid three','');let over=false;
+function shadows(){screen(true);const S=NG.shadowAndScale,x=ngNext('bdshadow',S.puzzles);txt('h2','','🔦 '+IL(S,'title'));const msg=txt('div','panel',IL(S,'prompt'));say(msg.textContent);el('div','silhouette',`<span style="transform:rotate(${x.rotateDeg}deg)">${x.icon}</span>`);const g=el('div','grid three','');let over=false;
  shuffle(x.options.slice()).forEach((o,i)=>{const b=btn('tile c'+[1,3,4][i],`<span style="transform:rotate(${o.rotateDeg}deg)">${o.icon}</span>`,()=>{if(over)return;if(!o.isCorrect){beep([220]);return say(L2('ध्यान से देखो, फिर सोचो','Look carefully and think again'))}over=true;ngDone('bdshadow');b.classList.add('picked');const s=L2('शाबाश! सही परछाई!','Well done! The right shadow!');msg.textContent='🎉 '+s;say(s);party();ngButton(L2('अगली परछाई','Next shadow'),shadows)},g)})}
 /* clue game for two */
 function telephone(){screen(true);const W=NG.whisperingTelephone,card=W.cards[(get('bdclue',0)*5)%W.cards.length];txt('h2','','🤫 '+L2('बातों की पहेली','Clue game'));const msg=txt('div','panel',IL(W,'step1'));say(msg.textContent);const C=ngClock();
