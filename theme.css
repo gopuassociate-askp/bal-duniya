@@ -276,3 +276,22 @@ body.calm .toon .breathe,body.calm .toon .tilt{animation:none}
 .en-word{font-size:1.7rem!important;color:#2b2140!important;text-shadow:none!important}
 .en-dot{display:inline-block;width:86px;height:86px;border-radius:50%;border:4px solid #2b2140}.en-card .en-dot{width:130px;height:130px}
 .en-food{font-size:2.5rem;font-weight:400;line-height:1.25;word-break:break-all}
+/* the friend looks around, turns its face, waves and feels with the child */
+.toon .tilt{animation:none;transition:transform .5s}
+.toon .face,.toon .ears{transition:transform .35s ease-out}
+.toon .face{transform:translate(calc(var(--lx,0)*11px),calc(var(--ly,0)*7px))}.toon .ears{transform:translate(calc(var(--lx,0)*-5px),calc(var(--ly,0)*-3px))}
+.toon .pupil{translate:calc(var(--lx,0)*4px) calc(var(--ly,0)*3px);transition:transform .2s,translate .2s}
+.toon .arm{transform-box:fill-box;transform-origin:50% 12%;transition:transform .35s}
+.toon.wave .ar{animation:wave .5s ease-in-out 5}@keyframes wave{0%,100%{transform:rotate(-115deg)}50%{transform:rotate(-160deg)}}
+.toon.clap .al{animation:clapl .35s ease-in-out 7}.toon.clap .ar{animation:clapr .35s ease-in-out 7}@keyframes clapl{50%{transform:rotate(-55deg) translateX(8px)}}@keyframes clapr{50%{transform:rotate(55deg) translateX(-8px)}}
+.toon.hug .al{transform:rotate(105deg)}.toon.hug .ar{transform:rotate(-105deg)}
+.toon.giggle .breathe{animation:giggle .18s linear 8}@keyframes giggle{50%{transform:translateY(-6px) scaleY(.97)}}
+.toon .hearts,.toon .v-sad{display:none}
+body[data-emo=love] .toon .hearts{display:inline}body[data-emo=love] .toon .eye{opacity:0}body[data-emo=love] .toon .blush{opacity:.8}
+body[data-emo=sad] .toon .brow.left{transform:translateY(-2px) rotate(-18deg)}body[data-emo=sad] .toon .brow.right{transform:translateY(-2px) rotate(18deg)}
+body[data-emo=sad] .toon .eye{transform:scaleY(.8)}body[data-emo=sad] .toon .tilt{transform:rotate(7deg) translateY(5px)}
+body[data-emo=sad] .toon[data-v=rest] .v-rest{display:none}body[data-emo=sad] .toon[data-v=rest] .v-sad{display:inline}
+body[data-emo=surprised] .toon .brow{transform:translateY(-10px)}body[data-emo=surprised] .toon .eye{transform:scale(1.22)}
+body[data-emo=surprised] .toon[data-v=rest] .v-rest{display:none}body[data-emo=surprised] .toon[data-v=rest] .v-round{display:inline}
+.buddy .tell{flex-basis:100%;margin:2px auto}.buddy{flex-wrap:wrap}
+body.calm .toon .arm,body.calm .toon .breathe{animation:none!important}

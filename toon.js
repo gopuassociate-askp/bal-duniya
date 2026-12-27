@@ -40,7 +40,7 @@ function toonParts(k,c,a){ // [behind the head, head, on the face]
  if(k==='peacock'){let f='';for(let i=0;i<7;i++){const t=Math.PI*(1.0+i/6),x=100+78*Math.cos(t),y=112+84*Math.sin(t);f+=L(`M100 110L${x} ${y}`,'#0f766e',6)+ball(x,y,17,a)+C(x,y,8,'#1d4ed8')+C(x,y,3,'#fde047')}return[f,egg(100,106,56,56,c)+L('M100 52v-16',TINK,4)+C(100,32,7,a),shape('M91 118h18l-9 13Z','#f59e0b')]}
  const hair=k==='girl'?two(()=>ball(36,126,19,'#4a2511'))+egg(100,94,76,70,'#4a2511'):'';
  return[hair,head,(k==='girl'?P('M38 92C50 36 150 36 162 92C128 82 112 62 100 58C86 74 64 86 38 92Z','#4a2511')+ball(100,42,11,a):P('M36 86C40 30 160 30 164 86C140 66 116 76 100 56C90 74 62 70 36 86Z','#3b2314'))+L('M95 121q5 4 10 0',TINK,3)]}
-const MOUTHS=(y,n)=>`<g class="v v-rest">${L(`M84 ${y}q16 13 32 0`,TINK,5)}</g><g class="v v-small">${egg(100,y+4,13,7,'#7a1f3d')}</g><g class="v v-open">${egg(100,y+6,15,16,'#7a1f3d')+O(100,y+14,9,6,'#ff6b8f')}</g><g class="v v-round">${egg(100,y+5,9,13,'#7a1f3d')}</g><g class="v v-smile_talk">${shape(`M80 ${y-3}Q100 ${y+32} 120 ${y-3}Q100 ${y+5} 80 ${y-3}Z`,'#7a1f3d')+O(100,y+11,9,4,'#ff6b8f')}</g>`;
+const MOUTHS=(y,n)=>`<g class="v v-sad">${L(`M84 ${y+12}q16 -15 32 0`,TINK,5)}</g><g class="v v-rest">${L(`M84 ${y}q16 13 32 0`,TINK,5)}</g><g class="v v-small">${egg(100,y+4,13,7,'#7a1f3d')}</g><g class="v v-open">${egg(100,y+6,15,16,'#7a1f3d')+O(100,y+14,9,6,'#ff6b8f')}</g><g class="v v-round">${egg(100,y+5,9,13,'#7a1f3d')}</g><g class="v v-smile_talk">${shape(`M80 ${y-3}Q100 ${y+32} 120 ${y-3}Q100 ${y+5} 80 ${y-3}Z`,'#7a1f3d')+O(100,y+11,9,4,'#ff6b8f')}</g>`;
 function toonSvg(size,mood,id,on){const t=toon(id),[k,,en,c,a]=t,z=mood==='sleep',w=mood==='win',[back,head,front]=toonParts(k,c,a);
  const eyeY=k==='frog'?54:98,ex=k==='frog'?68:74,mouthY=k==='frog'?112:k==='elephant'?126:k==='owl'?142:k==='dino'?134:136;
  const eye=x=>`<g class="eye">${egg(x,eyeY,15.5,18,'#fff')}<g class="pupil">${C(x,eyeY+2,10,TINK)+C(x+4,eyeY-3,4,'#fff')+C(x-4,eyeY+6,1.8,'#fff')}</g></g>`;
@@ -48,9 +48,9 @@ function toonSvg(size,mood,id,on){const t=toon(id),[k,,en,c,a]=t,z=mood==='sleep
  const mouth=k==='elephant'?`<g transform="translate(-38 6) scale(.9)">${MOUTHS(mouthY,k)}</g>`:MOUTHS(mouthY,k);
  const hat=w||(!z&&on.hat==='crown')?emoji('👑',100,54,52):!z&&on.hat==='party'?emoji('🥳',100,48,46):'';
  return `<svg data-k="${k}" data-mood="${mood}" data-v="rest" class="robo toon${w?' win':''}${z?' sleep':''}" viewBox="0 -6 200 222" width="${size}" height="${size*1.11}" role="img" aria-label="${en}">`+
-  `<ellipse cx="100" cy="212" rx="60" ry="8" fill="${TINK}" opacity=".09"/>${on.cape?emoji('🧣',44,200,56):''}<g class="breathe">${egg(100,180,40,30,c)+two(()=>egg(58,180,11,19,c))}<g class="tilt">${back+head+front}`+
-  two(()=>O(52,126,12,7,'#ff5d8f','class="blush"'))+eye(ex)+eye(200-ex)+`<g class="brow left">${L(`M${ex-14} ${eyeY-27}q14 -7 28 0`,TINK,5)}</g><g class="brow right">${L(`M${186-ex} ${eyeY-27}q14 -7 28 0`,TINK,5)}</g>`+mouth+
-  (on.glasses?emoji('👓',100,eyeY+20,76):'')+hat+`</g>${on.bow?emoji('🎀',100,190,40):''}</g>${z?emoji('💤',170,44,44):''}</svg>`}
+  `<ellipse cx="100" cy="212" rx="60" ry="8" fill="${TINK}" opacity=".09"/>${on.cape?emoji('🧣',44,200,56):''}<g class="breathe">${egg(100,180,40,30,c)+`<g class="arm al">${egg(56,184,11,23,c)}</g><g class="arm ar">${egg(144,184,11,23,c)}</g>`}<g class="tilt">${'<g class="ears">'+back+'</g>'+head+'<g class="face">'+front}`+
+  two(()=>O(52,126,12,7,'#ff5d8f','class="blush"'))+eye(ex)+eye(200-ex)+`<g class="brow left">${L(`M${ex-14} ${eyeY-27}q14 -7 28 0`,TINK,5)}</g><g class="brow right">${L(`M${186-ex} ${eyeY-27}q14 -7 28 0`,TINK,5)}</g>`+mouth+`<g class="hearts"><text x="${ex}" y="${eyeY+12}" font-size="34" text-anchor="middle">💖</text><text x="${200-ex}" y="${eyeY+12}" font-size="34" text-anchor="middle">💖</text></g>`+
+  (on.glasses?emoji('👓',100,eyeY+20,76):'')+hat+`</g></g>${on.bow?emoji('🎀',100,190,40):''}</g>${z?emoji('💤',170,44,44):''}</svg>`}
 mascot=(size=150,mood='happy',id=friend,on=id===friend?wear:{})=>toonSvg(size,mood,id,on);
 /* the chosen friend says its own hello */
 const homeGreet=home;home=()=>{const t_=toon(friend);HELLO.hi[0]=t_[5];HELLO.en[0]=t_[6];homeGreet()};
