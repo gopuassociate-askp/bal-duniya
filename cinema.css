@@ -37,3 +37,11 @@ body.calm #sky *,body.calm #meadow img,body.calm .big,body.calm .skystar{animati
 /* wide screens: show hills and stream, not only the grass, and keep the objects nearer the middle */
 @media (orientation:landscape){#sky.cinematic-bg{background-position:center 58%}
 .m-sunflower{left:14%}.m-mushroom{left:11%}.m-tulip{left:24%}.m-rabbit{left:33%}.m-peacock{right:13%}.m-hibiscus{right:10%}.m-boat{height:19vh}}
+/* the moving scene. Until it can play, the painted meadow and objects above stay. */
+#lively{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#sky.cinematic-bg.moving #lively{display:block}
+#sky.cinematic-bg.moving #meadow{display:none}
+#sky.cinematic-bg.moving{background-image:none;background-color:#d9cfa4}
+#sky.moving #lively::before{content:'';position:absolute;inset:-30px;background:url('assets/scene/lively.webp') center/cover;filter:blur(10px)}
+#lively video{position:absolute;width:150vw;left:-25vw;bottom:70px;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 90%,transparent)}
+@media (orientation:landscape){#lively video{width:100%;height:100%;left:0;bottom:0;object-position:center 60%;-webkit-mask-image:none;mask-image:none}}

@@ -14,7 +14,15 @@ if(svg){const NS='http://www.w3.org/2000/svg',night=document.body.classList.cont
 const sky=document.getElementById('sky');
 if(svg)[...svg.children].forEach(n=>{const cls=n.getAttribute('class')||'';if(!['cine','fly','rise','kite','leaf','twinkle'].includes(cls)&&!n.textContent.includes('🦋')&&n.tagName!=='defs')n.classList.add('drawn')});
 const meadow=document.createElement('div');meadow.id='meadow';meadow.innerHTML=['boat','sunflower','mushroom','tulip','rabbit','peacock','hibiscus'].map(n=>`<img class="m-${n}" src="assets/scene/${n}.webp" alt="">`).join('');sky.append(meadow);
-const scene=()=>sky.classList.toggle('cinematic-bg',get('bdcinema',true));scene();
+/* his moving garden scene: silent, loops forward and back so the boat never jumps */
+const live=document.createElement('div');live.id='lively';live.innerHTML='<video muted loop playsinline preload="auto" poster="assets/scene/lively.webp" src="assets/scene/lively.mp4"></video>';sky.append(live);
+const film=live.firstChild;film.muted=true;
+/* rest it while a video is on screen, in calm mode, or when the old look is chosen */
+const run=()=>{const on=get('bdcinema',true)&&!document.hidden&&!document.body.classList.contains('calm')&&!app.querySelector('iframe');if(!on)film.pause();else if(film.paused)film.play().catch(()=>{})};
+film.addEventListener('playing',()=>sky.classList.add('moving'));
+const scene=()=>{sky.classList.toggle('cinematic-bg',get('bdcinema',true));run()};scene();
+document.addEventListener('visibilitychange',run);document.addEventListener('pointerdown',run);
+new MutationObserver(run).observe(app,{childList:true,subtree:true});
 /* the big star of a task is the golden one */
 new MutationObserver(()=>{if(get('bdcinema',true))app.querySelectorAll('.big').forEach(b=>{if(b.textContent.trim()==='⭐')b.innerHTML='<img class="star3d" src="assets/scene/star.webp" alt="⭐">'})}).observe(app,{childList:true,subtree:true});
 const parentsCine=parents;parents=()=>{parentsCine();txt('h2','','✨ New look');const on=get('bdcinema',true);btn(on?'soft':'go',on?'Cinematic look is ON · tap to switch off':'Switch the cinematic look on',()=>{put('bdcinema',!on);apply();scene();parents()})};
