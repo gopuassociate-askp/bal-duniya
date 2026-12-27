@@ -10,10 +10,10 @@ made = json.load(open("voice/list.json")) if os.path.exists("voice/list.json") e
 new = 0
 for text in lines:
     key = "".join(c for c in text if unicodedata.category(c)[0] in "LMN")
-    name = hashlib.sha1(("ishita|" + text).encode()).hexdigest()[:10]
+    name = hashlib.sha1(("roopa|" + text).encode()).hexdigest()[:10]
     if made.get(key) == name and os.path.exists(f"voice/{name}.mp3"):
         continue
-    body = {"text": text, "language_code": "hi-IN", "model": "bulbul:v4-flash", "speaker": "ishita_enhi_companion",
+    body = {"text": text, "language_code": "hi-IN", "model": "bulbul:v4-flash", "speaker": "roopa_hi_companion",
             "pace": 0.95, "output_audio_codec": "mp3"}
     request = urllib.request.Request("https://api.sarvam.ai/text-to-speech", data=json.dumps(body).encode(),
                                      headers={"api-subscription-key": KEY, "Content-Type": "application/json"})
