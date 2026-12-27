@@ -296,3 +296,4 @@ body[data-emo=surprised] .toon[data-v=rest] .v-rest{display:none}body[data-emo=s
 .buddy .tell{flex-basis:100%;margin:2px auto}.buddy{flex-wrap:wrap}
 body.calm .toon .arm,body.calm .toon .breathe{animation:none!important}
 button.mic{font-size:1.35rem;min-height:72px}body.hearing button.mic{animation:hear 1s ease-in-out infinite}@keyframes hear{50%{transform:scale(1.04)}}
+.buddy .tell{width:100%;font-size:1.3rem;min-height:66px}button.micon{user-select:none;-webkit-user-select:none;touch-action:none}

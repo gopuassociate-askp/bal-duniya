@@ -27,7 +27,24 @@ const TOPICS=[
  ['sad','😢','उदास',/(खुश नही|उदास|रोना|रोया|रोई|दुखी|याद आ|अकेल)/,'sad','hug',['ओह, यह सुनकर मुझे भी उदास लगा। आओ, एक झप्पी। मम्मी-पापा को भी बताना।','Oh, that makes me sad too. Come, a hug. Tell Mummy and Papa as well.'],['पिछली बार तुम उदास थे। आज कैसे हो?','Last time you were sad. How are you today?']],
  ['sleepy','😴','थकान',/(नीद|नींद|थक)/,'sleepy','',['थक गए हो? थोड़ा पानी पियो और आराम करो।','Are you tired? Drink some water and rest.'],null],
  ['happy','😊','खुश',/(खुश|मजा आया|अच्छा लगा|बहुत अच्छा|स्टार मिला|जीत|happy)/,'happy','clap',['यह सुनकर मैं भी खुश हूँ! चलो, साथ में ताली!','That makes me happy too! Let us clap!'],['पिछली बार तुम बहुत खुश थे। आज क्या अच्छा हुआ?','You were so happy last time. What good thing happened today?']]];
-const OTHER=['अच्छा! मैं सुन रहा हूँ। और बताओ।','I see! I am listening. Tell me more.'];
+const CHAT=[
+ [/(कहानी|story)/,['चलो, एक मज़ेदार कहानी सुनते हैं!','Let us hear a fun story!'],'happy','clap',()=>tales()],
+ [/(रंग भर|कलर|ड्राइंग|पेंटिंग|चित्र)/,['वाह! चलो रंग भरते हैं!','Wow! Let us colour!'],'happy','clap',()=>bookList()],
+ [/(पहेली|puzzle)/,['ठीक है, पहेली खेलते हैं!','All right, let us solve a puzzle!'],'happy','clap',()=>puzzle()],
+ [/(वीडियो|कार्टून|video)/,['ठीक है, चलो देखें!','All right, let us watch!'],'happy','wave',()=>watch()],
+ [/(तुम्हारा नाम|आपका नाम|तुम कौन|your name)/,['मैं तुम्हारा बाल दुनिया वाला दोस्त हूँ। मैं एक रोबो जैसा दोस्त हूँ, असली इंसान नहीं। तुम्हें क्या पसंद है?','I am your Bal Duniya friend. I am a computer friend, not a real person. What do you like?'],'happy','wave'],
+ [/(कैसे हो|कैसी हो|how are you)/,['मैं बढ़िया हूँ! तुम्हारा दिन कैसा था?','I am great! How was your day?'],'happy','wave'],
+ [/(नमस्ते|हेलो|हैलो|हाय |hello)/,['नमस्ते दोस्त! आज तुमने क्या किया?','Hello friend! What did you do today?'],'happy','wave'],
+ [/(प्यार|love you)/,['तुम बहुत प्यारे दोस्त हो! घर पर सबको भी एक झप्पी देना।','You are a lovely friend! Give everyone at home a hug too.'],'love','hug'],
+ [/(स्कूल|क्लास|school)/,['अच्छा, स्कूल की बात! वहाँ आज क्या हुआ?','Oh, school! What happened there today?'],'happy',''],
+ [/(खेला|खेली|खेलना|खेल रहे)/,['खेलना तो मज़ेदार होता है! तुमने कौन सा खेल खेला?','Playing is fun! Which game did you play?'],'happy','clap'],
+ [/(खाना खा|खाना खाया|खा लिया|आइसक्रीम|चॉकलेट|फल )/,['वाह! तुम्हें खाने में सबसे अच्छा क्या लगता है?','Nice! What do you like to eat best?'],'happy',''],
+ [/(डॉग|कुत्ता|बिल्ली|खरगोश|मोर|हाथी|शेर|जानवर)/,['मुझे जानवर बहुत पसंद हैं! तुम्हें कौन सा सबसे अच्छा लगता है?','I love animals! Which one do you like best?'],'happy','clap'],
+ [/(मम्मी|पापा|दादी|दादा|नानी|भैया|दीदी)/,['घर वालों की बात! उनके साथ तुम्हें क्या करना अच्छा लगता है?','Your family! What do you like doing with them?'],'happy','']];
+const BYE_WORDS=/ (बाय|bye|टाटा|फिर मिलेंगे|अलविदा) /,YES=/ (हा|हां|हाँ|जी|yes) /,NO=/ (नही|नहीं|ना|no) /;
+const MORE=[['अच्छा! फिर क्या हुआ?','I see! What happened then?'],['हम्म, मैं सुन रहा हूँ। और बताओ।','Hmm, I am listening. Tell me more.'],['अरे वाह! उसके बाद क्या किया?','Oh! What did you do after that?']];
+const NEXT=['और कुछ बताओगे?','Anything else to tell?'];
+const norm_=re=>new RegExp(re.source.normalize('NFD').replace(/[\u093C\u0901\u0902]/g,''));
 const topic=id=>TOPICS.find(t=>t[0]===id);
 function understand(words){const p=plain(words),found=TOPICS.filter(t=>new RegExp(t[3].source.normalize('NFD').replace(/[\u093C\u0901\u0902]/g,'')).test(p)).map(t=>t[0]);
  // "not happy", "no fun" must not count as happy
@@ -42,23 +59,49 @@ const BYES=[['🏫','स्कूल','School','school',['अच्छे से
  ['⚽','खेलने','To play','play',['जाओ, दोस्तों के साथ खूब खेलो!','Go and have a great time with your friends!']],
  ['😴','सोने','To bed','sleep',['शुभ रात्रि! मीठे सपने देखना।','Good night! Sweet dreams.']]];
 const BACK={school:['स्कूल कैसा रहा? जब मन करे, मुझे बताना।','How was school? Tell me whenever you like.'],play:['खेलने में मज़ा आया? जब मन करे, मुझे बताना।','Did you enjoy playing? Tell me whenever you like.'],sleep:['नमस्ते! नींद अच्छी आई?','Hello! Did you sleep well?'],any:['वाह, मेरा दोस्त! तुम्हें देखकर मज़ा आ गया!','Yay, my friend! So good to see you!']};
-function talkTo(){screen(true);const big=el('div','big friendbig',mascot(190));const line=txt('div','panel',hi()?'अपने दोस्त से बोलो':'Tell your friend');
- const speak=(l,emo,move)=>{line.textContent=both(l);big.scrollIntoView({behavior:'smooth',block:'start'});say(both(l));feel(emo,8000);if(move)act(move)};
- const answer=ids=>{if(!ids.length){speak(OTHER,'listening','');return}remember(ids);const [first,second]=ids.map(topic);
-  const l=second&&first[0]!=='serious'?[first[6][0]+' '+second[6][0],first[6][1]+' '+second[6][1]]:first[6];speak(l,first[4],first[5])};
- const talk=btn('go mic','🎤 '+(hi()?'दबाओ और बोलो':'Tap and speak'),()=>listen(),app);const note=txt('div','warn','');
- function listen(){if(ear){ear.abort();return}
-  if(!get('bdfriendmic',false)){note.textContent=hi()?'माइक बंद है। मम्मी-पापा 🔒 में चालू कर सकते हैं। तब तक तस्वीर दबाओ।':'The microphone is off. A grown-up can switch it on under 🔒.';return}
+let asked=null,more=0,talking_=0;
+function talkTo(){screen(true);asked=null;const id=++talking_;const big=el('div','big friendbig',mascot(190));const line=txt('div','panel','');
+ const talk=btn('go mic','',()=>{if(ear){stopTalk()}else{silent=0;listen()}},app);const note=txt('div','warn','');let silent=0;
+ const label=x=>talk.textContent=x||('🎤 '+(hi()?'दबाओ और बोलो':'Tap and speak'));label();
+ const here=()=>id===talking_&&talk.isConnected&&!document.hidden;
+ /* wait till the friend has finished speaking, so it does not hear itself */
+ const after=f=>{let n=0;const wait=()=>{if(!here())return;if(document.body.classList.contains('talking')&&n++<100)return setTimeout(wait,200);setTimeout(()=>here()&&f(),350)};setTimeout(wait,600)};
+ const speak=(l,emo,move,then)=>{line.textContent=both(l);big.scrollIntoView({behavior:'smooth',block:'start'});say(both(l));feel(emo,8000);if(move)act(move);if(then)after(then)};
+ const on=()=>Ear&&get('bdfriendmic',false);
+ const next=()=>{if(on())listen()};
+ function answer(ids,then){remember(ids);const [first,second]=ids.map(topic);const l=second&&first[0]!=='serious'?[first[6][0]+' '+second[6][0],first[6][1]+' '+second[6][1]]:first[6];asked=ids.includes('nofood')?'food':null;speak(l,first[4],first[5],then)}
+ function reply(words){const p=plain(words),ids=understand(words),yes=norm_(YES).test(p),no=norm_(NO).test(p);
+  if(ids.length)return answer(ids,next);
+  if(asked==='food'&&(yes||no)){asked=null;return speak(yes&&!no?['ठीक है! खाओगे तो ताकत आएगी। और कुछ बताओगे?','Good! Food will give you strength. Anything else?']:['तो अभी मम्मी से कुछ माँग लो। और कुछ बताओगे?','Then ask Mummy for something now. Anything else?'],'happy','',next)}
+  if(norm_(BYE_WORDS).test(p))return speak(['बाय बाय! फिर आना।','Bye bye! Come again.'],'happy','wave');
+  const c=CHAT.find(c=>norm_(c[0]).test(p));if(c)return speak(c[1],c[2],c[3],c[4]?()=>go(c[4]):next);
+  if(yes||no)return speak(NEXT,'happy','',next);
+  speak(MORE[more++%MORE.length],'listening','',next)}
+ function stopTalk(){const r=ear;ear=null;if(r){r.onend=r.onresult=r.onerror=null;r.abort()}document.body.classList.remove('hearing');label()}
+ function listen(){if(!here()||ear)return;
+  if(!get('bdfriendmic',false)){askGrownUp();return}
   if(!Ear){note.textContent=hi()?'इस फ़ोन पर बोलकर नहीं चलता। तस्वीर दबाओ।':'Speaking does not work on this phone. Tap a picture.';return}
   try{speechSynthesis.cancel();if(typeof hushMine==='function')hushMine();if(typeof sound!=='undefined'&&sound)sound.pause()}catch(e){}
-  const r=ear=new Ear();r.lang=hi()?'hi-IN':'en-IN';const stop=()=>{if(ear===r)ear=null;talk.textContent='🎤 '+(hi()?'फिर बोलो':'Speak again');document.body.classList.remove('hearing')};
-  r.onresult=e=>{if(!talk.isConnected)return;const words=[...e.results].map(x=>x[0].transcript).join(' ');note.textContent='“'+words+'”';answer(understand(words))};
-  r.onerror=()=>{note.textContent=hi()?'सुनाई नहीं दिया। फिर बोलो या तस्वीर दबाओ।':'I could not hear. Try again or tap a picture.'};r.onend=stop;
-  talk.textContent='👂 '+(hi()?'मैं सुन रहा हूँ…':'I am listening…');document.body.classList.add('hearing');feel('listening',8000);try{r.start()}catch(e){stop()}}
- const g=el('div','grid','');['happy','sad','angry','scared','nofun','nofood','fight','hurt'].forEach((id,i)=>{const t=topic(id);btn('tile c'+i%6,`<span>${t[1]}</span><small>${hi()?t[2]:id}</small>`,()=>answer([id]),g)});
+  const r=ear=new Ear();r.lang=hi()?'hi-IN':'en-IN';let got=false,failed='';const done=()=>{if(ear===r)ear=null;document.body.classList.remove('hearing');label()};
+  r.onresult=e=>{if(!here())return;got=true;silent=0;const words=[...e.results].map(x=>x[0].transcript).join(' ');note.textContent='“'+words+'”';done();reply(words)};
+  r.onerror=e=>{failed=e?.error||'error'};
+  r.onend=()=>{done();if(got||!here())return;
+   if(failed==='not-allowed'||failed==='service-not-allowed'){note.textContent=hi()?'फ़ोन में माइक की इजाज़त बंद है। बड़ों से कहो।':'The phone has not allowed the microphone.';return}
+   if(failed&&failed!=='no-speech'){note.textContent=hi()?'सुनाई नहीं दिया। फिर दबाओ।':'I could not hear. Tap again.';return}
+   if(++silent<2)speak(['मैं सुन रहा हूँ। बोलो!','I am listening. Speak!'],'happy','wave',next);else note.textContent=hi()?'जब बोलना हो, बटन दबाओ।':'Tap the button when you want to talk.'};
+  label('👂 '+(hi()?'बोलो, मैं सुन रहा हूँ…':'Speak, I am listening…'));document.body.classList.add('hearing');feel('listening',8000);try{r.start()}catch(e){done()}}
+ /* the microphone is switched on by a grown-up: hold the button for two seconds */
+ function askGrownUp(){note.textContent=hi()?'पहले किसी बड़े को माइक चालू करना होगा। तब तक तस्वीर दबाओ।':'A grown-up has to switch the microphone on first. Tap a picture till then.';if(app.querySelector('.micon'))return;
+  const b=el('button','soft micon',hi()?'👨‍👩‍👧 बड़े: माइक चालू करने के लिए 2 सेकंड दबाकर रखें':'👨‍👩‍👧 Grown-up: hold 2 seconds to switch the microphone on');note.after(b);
+  note.after(el('div','warn','Her speech usually goes to Google to become text. Only the subject and time are kept, on this phone.'));
+  let t=0;const off=()=>clearTimeout(t);b.onpointerdown=()=>{off();t=setTimeout(()=>{put('bdfriendmic',true);b.previousElementSibling?.remove();b.remove();note.textContent=hi()?'माइक चालू हो गया!':'The microphone is on!';listen()},2000)};b.onpointerup=b.onpointerleave=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault()}
+ const g=el('div','grid','');['happy','sad','angry','scared','nofun','nofood','fight','hurt'].forEach((k,i)=>{const t=topic(k);btn('tile c'+i%6,`<span>${t[1]}</span><small>${hi()?t[2]:k}</small>`,()=>{stopTalk();answer([k])},g)});
  txt('h2','',hi()?'👋 बाय बोलो':'👋 Say bye');const b=el('div','grid','');
- BYES.forEach(([e,h,n,w,l],i)=>btn('tile c'+(i+3),`<span>${e}</span><small>${hi()?h:n}</small>`,()=>{put('bdbye',{w,t:Date.now()});speak(l,'happy','wave')},b));
- big.onclick=tickle;say(line.textContent);act('wave')}
+ BYES.forEach(([e,h,n,w,l],i)=>btn('tile c'+(i+3),`<span>${e}</span><small>${hi()?h:n}</small>`,()=>{stopTalk();put('bdbye',{w,t:Date.now()});speak(l,'happy','wave')},b));
+ big.onclick=()=>{silent=0;act('wave');listen()};
+ if(!on())askGrownUp();
+ speak(['नमस्ते! मैं तुम्हारा दोस्त हूँ। आज का दिन कैसा था? बोलो!','Hello! I am your friend. How was your day? Tell me!'],'happy','wave',next)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ear){ear.abort()}});
 const screenHear=screen;screen=back=>{if(ear){ear.abort();ear=null}document.body.classList.remove('hearing');screenHear(back)};
 /* for grown-ups: the microphone switch and what she has told her friend */
 const parentsFriend=parents;parents=()=>{parentsFriend();txt('h2','','💬 Friend talk');const on=get('bdfriendmic',false);
@@ -67,15 +110,13 @@ const parentsFriend=parents;parents=()=>{parentsFriend();txt('h2','','💬 Frien
  const list=memory().slice().reverse();if(!list.length){txt('div','panel','Nothing told yet.');return}
  list.sort((a,b)=>(b.id==='serious')-(a.id==='serious'));list.slice(0,15).forEach(m=>txt('div','panel',`${m.id==='serious'?'⚠️ Please talk to her. She spoke of being hit, touched, threatened or a secret':(topic(m.id)||[])[2]} · ${new Date(m.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}`));
  btn('soft','Clear this list',()=>{put('bdfriendmem',[]);parents()})};
-const TICKLES=[['happy','giggle',['ही ही! गुदगुदी हो गई!','Hee hee! That tickles!']],['surprised','',['अरे! तुमने तो चौंका दिया!','Oh! You surprised me!']],['love','hug',['तुम मेरे अच्छे दोस्त हो!','You are my good friend!']]];
-let n=0;function tickle(){const [emo,move,l]=TICKLES[n++%3];say(both(l));feel(emo,3000);if(move)act(move)}
-addEventListener('click',e=>{if(e.target.closest?.('.pet')){const [emo,move]=TICKLES[n++%3];feel(emo,2500);act(move||'wave')}});
 /* when she comes back the friend waves and remembers where she said she was going */
 let greet=null,until=0,waved=false;function arrive(){const last=get('bdfriendlast',0),bye=get('bdbye',null);put('bdfriendlast',Date.now());if(!last||Date.now()-last<20*60e3)return;
  const told=memory().filter(m=>!m.asked&&topic(m.id)?.[7]&&Date.now()-m.t<48*3600e3).pop();
  greet=told?topic(told.id)[7]:BACK[bye&&Date.now()-bye.t<20*3600e3?bye.w:'any'];if(told)put('bdfriendmem',memory().map(m=>({...m,asked:1})));until=Date.now()+30000;waved=false;put('bdbye',null)}
 const homeFriend=home;home=()=>{homeFriend();const buddy=app.querySelector('.buddy');if(!buddy)return;
- btn('chip tell',hi()?'💬 दोस्त को बताओ':'💬 Tell your friend',()=>go(talkTo),buddy);
+ btn('go tell',hi()?'🎤 दोस्त से बात करो':'🎤 Talk to your friend',()=>go(talkTo),buddy);
+ const pet=buddy.querySelector('.pet');if(pet)pet.onclick=()=>go(talkTo);const bubble_=buddy.querySelector('.bubble');if(bubble_)bubble_.onclick=()=>go(talkTo);
  if(greet&&Date.now()<until){const bubble=buddy.querySelector('.bubble');if(bubble)bubble.textContent=both(greet);if(!waved){waved=true;feel('happy',5000);setTimeout(()=>act('wave'),300)}}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)put('bdfriendlast',Date.now());else{arrive();if(greet&&app.querySelector('.buddy'))home()}});
 addEventListener('pagehide',()=>put('bdfriendlast',Date.now()));
