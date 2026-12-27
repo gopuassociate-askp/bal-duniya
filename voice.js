@@ -5,9 +5,15 @@ const pickMine=kind=>{const l=Object.keys(mine).filter(k=>k.startsWith(kind));re
 function kindOf(x){if(lang!=='hi'||x.length>60)return null;if(HELLO.hi.includes(x))return 'hello';if(/कोई बात नहीं|फिर कोशिश|एक बार और|फिर सोच/.test(x)||x===t('again'))return 'again';if(/शाबाश|बहुत खूब|बहुत बढ़िया|बहुत अच्छी|वाह|सही जवाब|कर दिखाया/.test(x)||x===t('right')||x===t('yay')||x===t('crown'))return 'praise';return null}
 function hushMine(){if(sound){sound.pause();sound=null}}
 const sayPhone=say;
-say=x=>{hushMine();const k=kindOf(String(x)),clip=k&&pickMine(k);if(!clip)return sayPhone(x);
- try{speechSynthesis.cancel()}catch(e){}const run=++talkRun,a=sound=new Audio(clip);talking=true;saidAt=Date.now();document.body.classList.add('talking');
- const done=()=>{if(run===talkRun){talking=false;document.body.classList.remove('talking')}};a.onended=a.onerror=done;a.play().catch(()=>{done();sayPhone(x)});setTimeout(done,9000)};
+// ready-made lines in the chosen voice (voice/ folder); anything not made yet uses the phone's voice
+let ready={};fetch('voice/list.json').then(r=>r.ok?r.json():{}).then(d=>ready=d).catch(()=>{});
+const keyOf=x=>x.replace(/[^\p{L}\p{M}\p{N}]+/gu,'');
+function readyFor(x){if(lang!=='hi')return null;const one=ready[keyOf(x)];if(one)return[one];const p=x.split(/[।.!?]+/).map(keyOf).filter(Boolean);return p.length&&p.every(k=>ready[k])?p.map(k=>ready[k]):null}
+say=x=>{hushMine();const text=String(x),k=kindOf(text),own=k&&pickMine(k),made=own?null:readyFor(text),list=own?[own]:made&&made.map(f=>'voice/'+f+'.mp3');if(!list)return sayPhone(x);
+ try{speechSynthesis.cancel()}catch(e){}const run=++talkRun;talking=true;saidAt=Date.now();document.body.classList.add('talking');
+ const done=()=>{if(run===talkRun){talking=false;document.body.classList.remove('talking')}};
+ const play=i=>{if(run!==talkRun)return;if(i>=list.length)return done();const a=sound=new Audio(list[i]);a.onended=()=>play(i+1);a.onerror=()=>{done();sayPhone(x)};a.play().catch(()=>{done();sayPhone(x)})};
+ play(0);setTimeout(done,20000)};
 const screenPlain=screen;screen=back=>{if(Date.now()-saidAt>300)hushMine();if(recorder&&recorder.state==='recording')recorder.stop();screenPlain(back)};
 async function record(key,button,note){if(recorder&&recorder.state==='recording')return recorder.stop();
  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];recorder=new MediaRecorder(stream,{audioBitsPerSecond:32000});recorder.ondataavailable=e=>parts.push(e.data);
