@@ -1,0 +1,411 @@
+{
+  "version": "1.0.0",
+  "app": "Bal Duniya",
+  "concept": "AI-Era Sensor, Logic & Social Games",
+  "privacySafe": true,
+  "noCloudUploads": true,
+  "storageKey": "bd_nextgen_games_v1",
+  "freezeAndPose": {
+    "enabled": true,
+    "usesSensor": "DeviceMotionEvent_accelerometer",
+    "requiresCamera": false,
+    "savesData": false,
+    "titleHi": "स्टैच्यू बनो! (Freeze Game)",
+    "titleEn": "Freeze & Pose Statue",
+    "introHi": "जब संगीत बजे तो नाचो! रुकते ही स्टैच्यू बन जाओ और फ़ोन को बिल्कुल मत हिलाओ।",
+    "introEn": "Dance while the music plays! When it stops, freeze like a statue and keep the phone still.",
+    "stillThresholdAccel": 1.6,
+    "freezeDurationSec": 4,
+    "rounds": [
+      {
+        "id": "fr_dance",
+        "musicMs": 4500,
+        "tempoBpm": 120,
+        "poseHi": "मोर की तरह रुक जाओ!",
+        "poseEn": "Freeze like a peacock!"
+      },
+      {
+        "id": "fr_jump",
+        "musicMs": 5500,
+        "tempoBpm": 136,
+        "poseHi": "मेंढक की तरह रुक जाओ!",
+        "poseEn": "Freeze like a frog!"
+      },
+      {
+        "id": "fr_hero",
+        "musicMs": 6000,
+        "tempoBpm": 145,
+        "poseHi": "सुपरहीरो बनकर रुक जाओ!",
+        "poseEn": "Freeze like a superhero!"
+      }
+    ],
+    "voiceTags": {
+      "freezeHi": "स्टैच्यू! हिलना मत!",
+      "freezeEn": "Freeze! Don't move!",
+      "movedHi": "अरे! हिल गए! चलो फिर से।",
+      "movedEn": "Aha, you moved! Let's try again.",
+      "wonHi": "वाह! तुम तो असली स्टैच्यू हो!",
+      "wonEn": "Awesome! You are a real statue!"
+    }
+  },
+  "roboMemoryLeak": {
+    "enabled": true,
+    "titleHi": "रोबो का बग पकड़ो!",
+    "titleEn": "Robo's Memory Leak",
+    "promptHi": "रोबो के दिमाग़ में एक ग़लती (बग) आ गई है। ग़लत कार्ड को दबाकर उसे ठीक करो!",
+    "promptEn": "There is a bug in Robo's memory! Tap the wrong card to fix it!",
+    "timeLimitSec": 18,
+    "levels": [
+      {
+        "id": "bug_count",
+        "sequence": [
+          "1️⃣",
+          "2️⃣",
+          "3️⃣",
+          "5️⃣",
+          "4️⃣"
+        ],
+        "bugIndex": 3,
+        "bugValue": "5️⃣",
+        "fixHi": "गिनती 1, 2, 3, 4, 5 होती है!",
+        "fixEn": "Counting goes 1, 2, 3, 4, 5!"
+      },
+      {
+        "id": "bug_days",
+        "sequence": [
+          "सोम",
+          "मंगल",
+          "बुध",
+          "शुक्र",
+          "गुरु"
+        ],
+        "bugIndex": 3,
+        "bugValue": "शुक्र",
+        "fixHi": "बुधवार के बाद गुरुवार आता है!",
+        "fixEn": "Thursday comes right after Wednesday!"
+      },
+      {
+        "id": "bug_rainbow",
+        "sequence": [
+          "🔴",
+          "🟠",
+          "🟡",
+          "🚗",
+          "🔵"
+        ],
+        "bugIndex": 3,
+        "bugValue": "🚗",
+        "fixHi": "इंद्रधनुष में कार नहीं, हरा रंग होता है!",
+        "fixEn": "A car is not a rainbow color—green goes here!"
+      },
+      {
+        "id": "bug_skip2",
+        "sequence": [
+          "2️⃣",
+          "4️⃣",
+          "6️⃣",
+          "7️⃣",
+          "10"
+        ],
+        "bugIndex": 3,
+        "bugValue": "7️⃣",
+        "fixHi": "2-2 जोड़ने पर 6 के बाद 8 आता है!",
+        "fixEn": "Counting by 2s: 8 comes after 6!"
+      }
+    ],
+    "voiceTags": {
+      "foundHi": "अरे, बग मिल गया! शाबाश!",
+      "foundEn": "Bug fixed! Great debugging!",
+      "retryHi": "यह सही है—दूसरा कार्ड देखो।",
+      "retryEn": "That one is right—check another card."
+    }
+  },
+  "soundArchitect": {
+    "enabled": true,
+    "titleHi": "धुन बनाओ (Beat Grid)",
+    "titleEn": "Sound Architect",
+    "beats": 4,
+    "bpm": 110,
+    "tracks": [
+      {
+        "id": "dha",
+        "icon": "🥁",
+        "hi": "धा",
+        "en": "Dha",
+        "freq": 140,
+        "color": "#F59E0B"
+      },
+      {
+        "id": "tin",
+        "icon": "🔔",
+        "hi": "तिन",
+        "en": "Tin",
+        "freq": 420,
+        "color": "#38BDF8"
+      },
+      {
+        "id": "bird",
+        "icon": "🐦",
+        "hi": "चहक",
+        "en": "Chirp",
+        "freq": 680,
+        "color": "#4ADE80"
+      }
+    ],
+    "challengePatterns": [
+      {
+        "id": "pat_easy",
+        "hi": "आसान ताल दोहराओ",
+        "en": "Copy the easy beat",
+        "grid": {
+          "dha": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "tin": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "bird": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "pat_medium",
+        "hi": "जंगल की ताल दोहराओ",
+        "en": "Copy the jungle groove",
+        "grid": {
+          "dha": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "tin": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "bird": [
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "shadowAndScale": {
+    "enabled": true,
+    "titleHi": "परछाई पहचानो!",
+    "titleEn": "Shadow & Scale",
+    "promptHi": "यह काली परछाई किस चीज़ की है? कोण ध्यान से देखो!",
+    "promptEn": "Which real object makes this exact shadow? Watch the angle!",
+    "puzzles": [
+      {
+        "id": "sh_umbrella",
+        "icon": "☂️",
+        "rotateDeg": 35,
+        "options": [
+          {
+            "id": "a",
+            "icon": "☂️",
+            "rotateDeg": 35,
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "icon": "☂️",
+            "rotateDeg": 180,
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "icon": "🌳",
+            "rotateDeg": 0,
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "sh_plane",
+        "icon": "✈️",
+        "rotateDeg": -45,
+        "options": [
+          {
+            "id": "a",
+            "icon": "🚀",
+            "rotateDeg": 0,
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "icon": "✈️",
+            "rotateDeg": -45,
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "icon": "✈️",
+            "rotateDeg": 90,
+            "isCorrect": false
+          }
+        ]
+      },
+      {
+        "id": "sh_key",
+        "icon": "🔑",
+        "rotateDeg": 90,
+        "options": [
+          {
+            "id": "a",
+            "icon": "🔑",
+            "rotateDeg": 0,
+            "isCorrect": false
+          },
+          {
+            "id": "b",
+            "icon": "✂️",
+            "rotateDeg": 90,
+            "isCorrect": false
+          },
+          {
+            "id": "c",
+            "icon": "🔑",
+            "rotateDeg": 90,
+            "isCorrect": true
+          }
+        ]
+      }
+    ]
+  },
+  "whisperingTelephone": {
+    "enabled": true,
+    "players": 2,
+    "titleHi": "बातों की पहेली (2 खिलाड़ी)",
+    "titleEn": "Whispering Telephone (2 Players)",
+    "step1Hi": "खिलाड़ी 1: यह कार्ड देखो और बिना नाम लिए 1 लाइन में बताओ!",
+    "step1En": "Player 1: Look at this secret card and give 1 clue without saying its name!",
+    "step2Hi": "अब फ़ोन खिलाड़ी 2 को दो। सही कार्ड चुनो!",
+    "step2En": "Now pass the phone to Player 2. Tap the matching card!",
+    "clueTimeSec": 8,
+    "cards": [
+      {
+        "id": "wt_1",
+        "icons": [
+          "🐘",
+          "☂️"
+        ],
+        "hi": "बारिश में छतरी वाला हाथी",
+        "en": "Elephant with an umbrella"
+      },
+      {
+        "id": "wt_2",
+        "icons": [
+          "🐵",
+          "🚀"
+        ],
+        "hi": "रॉकेट पर बैठा बंदर",
+        "en": "Monkey on a rocket"
+      },
+      {
+        "id": "wt_3",
+        "icons": [
+          "🐯",
+          "🍦"
+        ],
+        "hi": "आइसक्रीम खाता बाघ",
+        "en": "Tiger eating ice cream"
+      },
+      {
+        "id": "wt_4",
+        "icons": [
+          "🐢",
+          "🚲"
+        ],
+        "hi": "साइकिल चलाता कछुआ",
+        "en": "Turtle riding a bicycle"
+      },
+      {
+        "id": "wt_5",
+        "icons": [
+          "🦚",
+          "🥁"
+        ],
+        "hi": "ढोल बजाता मोर",
+        "en": "Peacock playing a drum"
+      },
+      {
+        "id": "wt_6",
+        "icons": [
+          "🐸",
+          "👑"
+        ],
+        "hi": "ताज पहने मेंढक",
+        "en": "Frog wearing a crown"
+      }
+    ]
+  },
+  "secretTapCodeVault": {
+    "enabled": true,
+    "titleHi": "सीक्रेट लॉक तिजोरी!",
+    "titleEn": "Secret Tap-Code Vault",
+    "promptHi": "पहले धुन सुनो, फिर वैसे ही छोटा (टैप) या लंबा (होल्ड) दबाओ!",
+    "promptEn": "Listen first, then tap SHORT or HOLD long on the button to open the vault!",
+    "dotMaxMs": 260,
+    "dashMinMs": 320,
+    "toleranceMs": 250,
+    "levels": [
+      {
+        "id": "v1",
+        "pattern": [
+          "dot",
+          "dot",
+          "dash"
+        ],
+        "labelHi": "टैप – टैप – होल्ड",
+        "labelEn": "Tap – Tap – Hold",
+        "reward": "⭐"
+      },
+      {
+        "id": "v2",
+        "pattern": [
+          "dash",
+          "dot",
+          "dash"
+        ],
+        "labelHi": "होल्ड – टैप – होल्ड",
+        "labelEn": "Hold – Tap – Hold",
+        "reward": "👑"
+      },
+      {
+        "id": "v3",
+        "pattern": [
+          "dot",
+          "dash",
+          "dot",
+          "dot"
+        ],
+        "labelHi": "टैप – होल्ड – टैप – टैप",
+        "labelEn": "Tap – Hold – Tap – Tap",
+        "reward": "🏆"
+      }
+    ],
+    "voiceTags": {
+      "listenHi": "एक बार फिर सुनो!",
+      "listenEn": "Listen one more time!",
+      "openHi": "सीक्रेट लॉक खुल गया! वाह!",
+      "openEn": "Secret vault unlocked! Awesome!"
+    }
+  }
+}
