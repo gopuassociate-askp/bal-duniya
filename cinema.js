@@ -10,8 +10,12 @@ if(svg){const NS='http://www.w3.org/2000/svg',night=document.body.classList.cont
  if(!night){s+='<g class="rays">';for(const [a,w] of [[105,9],[128,6],[150,11],[175,7]]){const r=t=>`${(330+760*Math.cos(t*Math.PI/180)).toFixed(0)} ${(92+760*Math.sin(t*Math.PI/180)).toFixed(0)}`;s+=`<path d="M330 92L${r(a)}L${r(a+w)}Z" fill="#fff2b0" opacity=".16"/>`}s+='</g>'}
  for(let i=0;i<16;i++)s+=`<circle class="spark" cx="${(i*97+40)%400}" cy="${260+(i*71)%430}" r="${2+i%3}" fill="#ffd60a" stroke="#fff6c2" stroke-width="1.5" style="animation-delay:-${i*.55}s"/>`;
  layer.innerHTML=s;svg.append(layer)}
-/* the painted meadow: the drawn scenery steps back, birds, butterflies, balloons and sparkles stay on top */
-let painted=false;const scene=()=>document.getElementById('sky').classList.toggle('cinematic-bg',painted&&get('bdcinema',true));
-if(svg)[...svg.children].forEach(n=>{const cls=n.getAttribute('class')||'';if(cls!=='cine'&&cls!=='fly'&&cls!=='rise'&&!n.textContent.includes('🦋')&&n.tagName!=='defs')n.classList.add('drawn')});
+/* the painted meadow and objects from his pictures, in the places of the drawings. Birds, kites, butterflies and balloons stay. */
+const sky=document.getElementById('sky');
+if(svg)[...svg.children].forEach(n=>{const cls=n.getAttribute('class')||'';if(!['cine','fly','rise','kite','leaf','twinkle'].includes(cls)&&!n.textContent.includes('🦋')&&n.tagName!=='defs')n.classList.add('drawn')});
+const meadow=document.createElement('div');meadow.id='meadow';meadow.innerHTML=['boat','sunflower','mushroom','tulip','rabbit','peacock','hibiscus'].map(n=>`<img class="m-${n}" src="assets/scene/${n}.webp" alt="">`).join('');sky.append(meadow);
+const scene=()=>sky.classList.toggle('cinematic-bg',get('bdcinema',true));scene();
+/* the big star of a task is the golden one */
+new MutationObserver(()=>{if(get('bdcinema',true))app.querySelectorAll('.big').forEach(b=>{if(b.textContent.trim()==='⭐')b.innerHTML='<img class="star3d" src="assets/scene/star.webp" alt="⭐">'})}).observe(app,{childList:true,subtree:true});
 const parentsCine=parents;parents=()=>{parentsCine();txt('h2','','✨ New look');const on=get('bdcinema',true);btn(on?'soft':'go',on?'Cinematic look is ON · tap to switch off':'Switch the cinematic look on',()=>{put('bdcinema',!on);apply();scene();parents()})};
 })();
