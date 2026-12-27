@@ -1,0 +1,20 @@
+name: Sarvam voice samples
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/sarvam_sample.py, .github/workflows/voice-sarvam.yml]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sarvam_sample.py
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      - run: |
+          git config user.name "gopuassociate-askp"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add voice-samples
+          git diff --cached --quiet || (git commit -m "Sarvam voice samples" && git pull --rebase && git push)
