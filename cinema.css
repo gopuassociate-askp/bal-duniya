@@ -13,6 +13,7 @@ body.cinema .big,body.cinema .skystar{animation:starPulse 2.4s ease-in-out infin
 #sky .cine{display:none}body.cinema #sky .cine{display:inline}
 #sky .rays{transform-box:view-box;transform-origin:330px 92px;animation:rays 9s ease-in-out infinite alternate}@keyframes rays{from{transform:rotate(-6deg);opacity:.55}to{transform:rotate(6deg);opacity:1}}
 #sky .spark{animation:spark 4.2s ease-in-out infinite}@keyframes spark{0%,100%{opacity:.1;transform:translateY(0)}50%{opacity:1;transform:translateY(-22px)}}
-#sky.cinematic-bg{background:url('assets/bg_cinematic_hills.webp') center/cover no-repeat}#sky.cinematic-bg svg{display:none}
+#sky.cinematic-bg{background:url('assets/bg_cinematic_hills.webp') center/cover no-repeat}#sky.cinematic-bg .drawn{display:none}
+body.night #sky.cinematic-bg{filter:brightness(.55) saturate(.85) hue-rotate(10deg)}
 body.calm #sky *,body.calm .big,body.calm .skystar{animation:none!important}
 @media(prefers-reduced-motion:reduce){body.cinema .big,body.cinema .skystar,#sky *{animation:none!important}}
