@@ -250,3 +250,18 @@ body[data-emo=listening] .toon .brow.left{transform:translateY(-3px) rotate(-8de
 body[data-emo=confused] .toon .brow.left{transform:translateY(3px) rotate(12deg)}body[data-emo=confused] .toon .brow.right{transform:translateY(-6px) rotate(10deg)}body[data-emo=confused] .toon .tilt{animation:none;transform:rotate(-9deg)}
 body[data-emo=sleepy] .toon .eye,.toon.sleep .eye{transform:scaleY(.18)}body[data-emo=sleepy] .toon .brow,.toon.sleep .brow{transform:translateY(5px)}
 body.calm .toon .breathe,body.calm .toon .tilt{animation:none}
+
+/* colouring book */
+.cb-open{font-size:1.3rem}
+.cb-list .tile svg{width:100%;height:170px}
+.cb-sheet{position:relative;background:#fff;border-radius:22px;padding:6px;box-shadow:0 6px 0 #0002;width:100%;box-sizing:border-box}
+.cb-main svg{display:block;width:100%;height:39vh;touch-action:manipulation}
+.cb-main .part{cursor:pointer}
+.cb-sample{position:absolute;top:6px;left:6px;width:21%;pointer-events:none;border:2px dashed #0002;border-radius:12px;background:#fff}
+.cb-sample svg{display:block;width:100%;height:auto}
+.cb-tools{margin:8px 0;gap:8px;flex-wrap:nowrap}.cb-tools button{font-size:1.3rem;min-width:62px;margin:0;padding:8px 14px}
+.cb-pal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,44px);grid-auto-columns:44px;gap:8px;width:100%;box-sizing:border-box;overflow-x:auto;padding:9px;background:#fffc;border-radius:22px;flex:none}
+.cb-pal button,.cb-own{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 5px #0004;padding:0;margin:0;min-width:0;min-height:0;background-size:36px 36px}
+.cb-pal button.on,.cb-own.on{border-color:#2b2140;transform:scale(1.14)}
+.cb-own{display:grid;place-items:center;background:#fff;font-size:1.4rem;position:relative;box-sizing:border-box}.cb-own input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.cb-list .tile small{color:#2b2140;text-shadow:none}
