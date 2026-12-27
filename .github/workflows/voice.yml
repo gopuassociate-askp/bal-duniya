@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install sherpa-onnx soundfile && (which ffmpeg || sudo apt-get install -y ffmpeg)
+      - run: pip install sherpa-onnx soundfile && sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
       - run: |
           cd "$RUNNER_TEMP"
           curl -fsSL -o m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2
