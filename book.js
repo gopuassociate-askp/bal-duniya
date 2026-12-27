@@ -41,7 +41,7 @@ function puzzle(){screen(true);let k;do k=rnd(PUZZLES.length);while(k===lastKind
  txt('div','warn',`🧩 ${puz} · ${10-puz%10} ${L2('और, फिर आतिशबाज़ी','more, then fireworks')}`)}
 
 /* short stories read aloud by her friend */
-function tales(){screen(true);const h=L2('कहानी सुनो','Story time');txt('h2','','📚 '+h);say(h);btn('go','🎲 '+L2('जादुई कहानी बनाओ','Make your own story'),()=>go(storyMix));const g=el('div','grid','');TALES.map((s,i)=>[s,i]).sort((a,b)=>(used('s:'+a[0].t[1])-used('s:'+b[0].t[1]))||(read[a[1]]||0)-(read[b[1]]||0)).forEach(([s,i],n)=>btn('tile c'+n%6,`<span>${s.e}</span><small>${L2(...s.t)}</small>${used('s:'+s.t[1])?'<em>✔</em>':''}`,()=>go(()=>tell(i,0)),g))}
+function tales(){screen(true);const h=L2('कहानी सुनो','Story time');txt('h2','','📚 '+h);say(h);btn('go','🎲 '+L2('जादुई कहानी बनाओ','Make your own story'),()=>go(storyMix));const g=el('div','grid','');TALES.map((s,i)=>[s,i]).sort((a,b)=>(used('s:'+a[0].t[1])-used('s:'+b[0].t[1]))||(read[a[1]]||0)-(read[b[1]]||0)||b[1]-a[1]).forEach(([s,i],n)=>btn('tile c'+n%6,`<span>${s.e}</span><small>${L2(...s.t)}</small>${used('s:'+s.t[1])?'<em>✔</em>':''}`,()=>go(()=>tell(i,0)),g))}
 function tell(i,at){screen(true);const s=TALES[i],p=s.p[at],line=L2(p[1],p[2]);txt('h2','',L2(...s.t));el('div','scene',p[0]);el('div','',robo(110));txt('div','panel',line);txt('div','warn',`${at+1} / ${s.p.length}`);
  const mark=txt('i','',''),last=at===s.p.length-1;let moved=false;
  const next=()=>{if(moved||!mark.isConnected)return;moved=true;if(last){tick('s:'+TALES[i].t[1]);read[i]=(read[i]||0)+1;put('bdread',read);swap(()=>taleEnd(i))}else swap(()=>tell(i,at+1))};
