@@ -235,3 +235,18 @@ svg.robo.cheer{animation:cheer .5s ease-in-out 3}@keyframes cheer{50%{transform:
 svg.robo.oops{animation:oops .28s ease-in-out 3}@keyframes oops{25%{transform:translateX(-9px) rotate(-6deg)}75%{transform:translateX(9px) rotate(6deg)}}
 body.calm svg.robo.cheer,body.calm svg.robo.oops{animation:none}
 canvas.robo{display:inline-block}
+
+/* expressive friends */
+.toon .breathe{transform-box:fill-box;transform-origin:center bottom;animation:breathe 2.8s ease-in-out infinite}@keyframes breathe{50%{transform:scaleY(1.035)}}
+.toon .tilt{transform-box:fill-box;transform-origin:center bottom;animation:headtilt 5.6s ease-in-out infinite}@keyframes headtilt{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.toon .eye,.toon .brow,.toon .pupil{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.toon .blush{opacity:.15;transition:opacity .3s}
+.toon .v{display:none}.toon[data-v=rest] .v-rest,.toon[data-v=small] .v-small,.toon[data-v=open] .v-open,.toon[data-v=round] .v-round,.toon[data-v=smile_talk] .v-smile_talk{display:inline}
+body.blinking .toon .eye{transform:scaleY(.1)}
+body[data-emo=happy] .toon .brow,body[data-emo=win] .toon .brow{transform:translateY(-5px)}body[data-emo=win] .toon .eye{transform:scale(1.12)}body[data-emo=win] .toon .pupil,body[data-emo=happy] .toon .pupil{transform:scale(1.2)}
+body[data-emo=happy] .toon .blush{opacity:.55}body[data-emo=win] .toon .blush{opacity:.75}
+body[data-emo=win] .toon[data-v=rest] .v-rest,body[data-emo=happy] .toon[data-v=rest] .v-rest{display:none}body[data-emo=win] .toon[data-v=rest] .v-smile_talk,body[data-emo=happy] .toon[data-v=rest] .v-smile_talk{display:inline}
+body[data-emo=listening] .toon .brow.left{transform:translateY(-3px) rotate(-8deg)}body[data-emo=listening] .toon .brow.right{transform:translateY(-3px) rotate(8deg)}body[data-emo=listening] .toon .eye{transform:scale(1.08)}body[data-emo=listening] .toon .tilt{animation:none;transform:rotate(7deg)}
+body[data-emo=confused] .toon .brow.left{transform:translateY(3px) rotate(12deg)}body[data-emo=confused] .toon .brow.right{transform:translateY(-6px) rotate(10deg)}body[data-emo=confused] .toon .tilt{animation:none;transform:rotate(-9deg)}
+body[data-emo=sleepy] .toon .eye,.toon.sleep .eye{transform:scaleY(.18)}body[data-emo=sleepy] .toon .brow,.toon.sleep .brow{transform:translateY(5px)}
+body.calm .toon .breathe,body.calm .toon .tilt{animation:none}

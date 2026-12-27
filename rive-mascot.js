@@ -1,14 +1,16 @@
 // Step 3, from rive-mascot.json: the blue robot's animation hooks and room sizes.
 // If assets/blue_robo.riv is there it is played (player kept in vendor/rive, nothing from outside); if not, the drawn robot stays.
-const RV={file:'assets/blue_robo.riv',ready:null,live:[],talking:false,thinking:false,mood:0};
-function rivePlayer(){return RV.ready||(RV.ready=fetch(RV.file,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;return new Promise((yes,no)=>{const s=document.createElement('script');s.src='vendor/rive/rive.js';s.onload=()=>{rive.RuntimeLoader.setWasmUrl('vendor/rive/rive.wasm');rive.RuntimeLoader.setWasmFallbackUrl?.('vendor/rive/rive_fallback.wasm');yes(true)};s.onerror=no;document.head.append(s)})}).catch(()=>false))}
+const RIVS={blue:['blue_robo','RoboStates'],cat:['pink_cat','CatStates'],owl:['mango_owl','OwlStates'],dino:['green_dino','DinoStates'],lion:['sunny_lion','LionStates'],elephant:['sky_elephant','ElephantStates'],frog:['mint_frog','FrogStates'],rabbit:['star_rabbit','RabbitStates'],panda:['cloud_panda','PandaStates'],monkey:['joy_monkey','MonkeyStates']};
+const RV={files:{},player:null,live:[],talking:false,thinking:false,mood:0};
+function rivePlayer(){return RV.player||(RV.player=new Promise((yes,no)=>{const s=document.createElement('script');s.src='vendor/rive/rive.js';s.onload=()=>{rive.RuntimeLoader.setWasmUrl('vendor/rive/rive.wasm');rive.RuntimeLoader.setWasmFallbackUrl?.('vendor/rive/rive_fallback.wasm');yes(true)};s.onerror=no;document.head.append(s)}).catch(()=>false))}
+function hasFile(src){return RV.files[src]||(RV.files[src]=fetch(src,{method:'HEAD'}).then(r=>r.ok).catch(()=>false))}
 function setInput(m,name,value){const i=m.inputs?.find(x=>x.name===name);if(!i)return;if(value===undefined)i.fire();else i.value=value}
 function tell(name,value){RV.live=RV.live.filter(m=>m.canvas.isConnected||(m.player.cleanup(),false));RV.live.forEach(m=>setInput(m,name,value))}
-async function bringAlive(svg){if(svg.dataset.k!=='blue'||svg.dataset.rive||svg.closest('.tile'))return;svg.dataset.rive='1';if(!await rivePlayer()||!svg.isConnected)return;
+async function bringAlive(svg){const who=RIVS[svg.dataset.k];if(!who||svg.dataset.rive||svg.closest('.tile'))return;svg.dataset.rive='1';const src=`assets/${who[0]}.riv`,states=who[1];if(!await hasFile(src)||!await rivePlayer()||!svg.isConnected)return;
  const canvas=document.createElement('canvas'),w=+svg.getAttribute('width'),h=+svg.getAttribute('height');canvas.className='robo rive';canvas.width=w*2;canvas.height=h*2;canvas.style.cssText=`width:${w}px;height:${h}px`;
  const sleepy=svg.dataset.mood==='sleep';const m={canvas};
- m.player=new rive.Rive({src:RV.file,canvas,artboard:'Main',stateMachines:'RoboStates',autoplay:true,layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.BottomCenter}),
-  onLoad:()=>{if(!svg.isConnected)return m.player.cleanup();svg.replaceWith(canvas);m.player.resizeDrawingSurfaceToCanvas();m.inputs=m.player.stateMachineInputs('RoboStates');RV.live.push(m);setInput(m,'isTalking',RV.talking&&!sleepy);setInput(m,'isThinking',RV.thinking);setInput(m,'mood',sleepy?2:RV.mood)},
+ m.player=new rive.Rive({src,canvas,artboard:'Main',stateMachines:states,autoplay:true,layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.BottomCenter}),
+  onLoad:()=>{if(!svg.isConnected)return m.player.cleanup();svg.replaceWith(canvas);m.player.resizeDrawingSurfaceToCanvas();m.inputs=m.player.stateMachineInputs(states);RV.live.push(m);setInput(m,'isTalking',RV.talking&&!sleepy);setInput(m,'isThinking',RV.thinking);setInput(m,'mood',sleepy?2:RV.mood)},
   onLoadError:()=>{}})}
 new MutationObserver(()=>app.querySelectorAll('svg.robo[data-k]').forEach(bringAlive)).observe(app,{childList:true,subtree:true});
 /* events: speaking, winning, a wrong answer, waiting */

@@ -1,0 +1,277 @@
+{
+  "version": "2.0.0",
+  "app": "Bal Duniya",
+  "upgrade": "Full 10-Character Expressive Lip-Sync, Face Movements & Shared Emotion System",
+  "privacySafe": true,
+  "noCloudUploads": true,
+  "storageKey": "bd_characters_v2",
+  "globalFacialSpec": {
+    "eyeScaleMultiplier": 1.2,
+    "specularDot": true,
+    "outlineStrokePx": 5,
+    "strokeLinejoin": "round",
+    "groundShadow": {
+      "enabled": true,
+      "color": "#1E1B4B",
+      "opacity": 0.09,
+      "offsetY": 6
+    },
+    "idleMotion": {
+      "breatheDurationMs": 2800,
+      "breatheScaleY": [
+        1.0,
+        1.035
+      ],
+      "blinkIntervalMs": [
+        2600,
+        4800
+      ],
+      "blinkDurationMs": 140,
+      "headTiltDeg": [
+        -2.5,
+        2.5
+      ]
+    }
+  },
+  "visemes": {
+    "description": "Mouth shapes mapped to Web Audio RMS amplitude and simple Hindi/English syllable timing for smooth lip-sync.",
+    "rest": {
+      "id": "rest",
+      "mouthOpen": 0.0,
+      "width": 1.0,
+      "curve": 0.2,
+      "note": "Closed soft smile"
+    },
+    "small": {
+      "id": "small",
+      "mouthOpen": 0.35,
+      "width": 0.9,
+      "curve": 0.3,
+      "note": "Soft consonants / e / i"
+    },
+    "open": {
+      "id": "open",
+      "mouthOpen": 0.8,
+      "width": 0.85,
+      "curve": 0.4,
+      "note": "a / aa / loud syllables"
+    },
+    "round": {
+      "id": "round",
+      "mouthOpen": 0.65,
+      "width": 0.55,
+      "curve": 0.0,
+      "note": "o / u / oo sounds"
+    },
+    "smile_talk": {
+      "id": "smile_talk",
+      "mouthOpen": 0.5,
+      "width": 1.15,
+      "curve": 0.7,
+      "note": "Happy/excited speaking"
+    }
+  },
+  "emotionMirroring": {
+    "enabled": true,
+    "description": "Maps app events and child emotion check-ins directly to synchronized facial expressions.",
+    "states": {
+      "idle": {
+        "eyebrowsY": 0,
+        "eyebrowsTilt": 0,
+        "eyeOpen": 1.0,
+        "pupilSize": 1.0,
+        "blushOpacity": 0.15,
+        "mouth": "rest",
+        "headBob": "gentle",
+        "bodyBounce": false
+      },
+      "happy": {
+        "eyebrowsY": -3,
+        "eyebrowsTilt": 4,
+        "eyeOpen": 1.0,
+        "pupilSize": 1.15,
+        "blushOpacity": 0.55,
+        "mouth": "smile_talk",
+        "headBob": "cheerful",
+        "bodyBounce": true
+      },
+      "listening": {
+        "eyebrowsY": -2,
+        "eyebrowsTilt": -6,
+        "eyeOpen": 1.08,
+        "pupilSize": 1.1,
+        "blushOpacity": 0.25,
+        "mouth": "rest",
+        "headBob": "tilt_curious",
+        "bodyBounce": false
+      },
+      "confused": {
+        "eyebrowsY": 2,
+        "eyebrowsTilt": -12,
+        "eyeOpen": 0.95,
+        "pupilSize": 0.95,
+        "blushOpacity": 0.1,
+        "mouth": "small",
+        "headBob": "tilt_side",
+        "bodyBounce": false
+      },
+      "sleepy": {
+        "eyebrowsY": 4,
+        "eyebrowsTilt": 6,
+        "eyeOpen": 0.35,
+        "pupilSize": 0.9,
+        "blushOpacity": 0.2,
+        "mouth": "small",
+        "headBob": "slow_sway",
+        "bodyBounce": false
+      },
+      "win": {
+        "eyebrowsY": -5,
+        "eyebrowsTilt": 8,
+        "eyeOpen": 1.15,
+        "pupilSize": 1.25,
+        "blushOpacity": 0.75,
+        "mouth": "smile_talk",
+        "headBob": "jump_celebrate",
+        "bodyBounce": true
+      }
+    }
+  },
+  "characters": [
+    {
+      "id": "blue_robo",
+      "nameHi": "ब्लू रोबो",
+      "nameEn": "Blue Robo",
+      "riveFile": "assets/blue_robo.riv",
+      "stateMachine": "RoboStates",
+      "primaryColor": "#38BDF8",
+      "accentColor": "#FFD60A",
+      "greetingHi": "नमस्ते दोस्त! आज क्या खेलें?",
+      "greetingEn": "Hello friend! What should we play today?",
+      "lipSyncScale": 1.0,
+      "personality": "curious_cheerful"
+    },
+    {
+      "id": "pink_cat",
+      "nameHi": "पिंक कैट",
+      "nameEn": "Pink Cat",
+      "riveFile": "assets/pink_cat.riv",
+      "stateMachine": "CatStates",
+      "primaryColor": "#F472B6",
+      "accentColor": "#FEF08A",
+      "greetingHi": "म्याऊँ! तुम्हें देखकर बहुत खुशी हुई!",
+      "greetingEn": "Meow! So happy to see you!",
+      "lipSyncScale": 0.9,
+      "personality": "warm_playful"
+    },
+    {
+      "id": "mango_owl",
+      "nameHi": "मैंगो उल्लू",
+      "nameEn": "Mango Owl",
+      "riveFile": "assets/mango_owl.riv",
+      "stateMachine": "OwlStates",
+      "primaryColor": "#F59E0B",
+      "accentColor": "#1E1B4B",
+      "greetingHi": "हू-हू! आज एक नया रहस्य सुलझाएं?",
+      "greetingEn": "Hoo-hoo! Ready to solve a mystery?",
+      "lipSyncScale": 0.95,
+      "personality": "wise_gentle"
+    },
+    {
+      "id": "green_dino",
+      "nameHi": "ग्रीन डिनो",
+      "nameEn": "Green Dino",
+      "riveFile": "assets/green_dino.riv",
+      "stateMachine": "DinoStates",
+      "primaryColor": "#10B981",
+      "accentColor": "#FDE047",
+      "greetingHi": "रॉर! चलो कुछ बड़ा करते हैं!",
+      "greetingEn": "Roar! Let's do something awesome!",
+      "lipSyncScale": 1.15,
+      "personality": "energetic_friendly"
+    },
+    {
+      "id": "sunny_lion",
+      "nameHi": "सनी शेर",
+      "nameEn": "Sunny Lion",
+      "riveFile": "assets/sunny_lion.riv",
+      "stateMachine": "LionStates",
+      "primaryColor": "#FB923C",
+      "accentColor": "#FEF3C7",
+      "greetingHi": "शाबाश दोस्त! आज तुम बहुत बहादुर लग रहे हो!",
+      "greetingEn": "Hey friend! You look brave today!",
+      "lipSyncScale": 1.1,
+      "personality": "encouraging_warm"
+    },
+    {
+      "id": "sky_elephant",
+      "nameHi": "स्काई हाथी",
+      "nameEn": "Sky Elephant",
+      "riveFile": "assets/sky_elephant.riv",
+      "stateMachine": "ElephantStates",
+      "primaryColor": "#60A5FA",
+      "accentColor": "#E0F2FE",
+      "greetingHi": "नमस्ते! मेरी सूंड के साथ हाथ मिलाओ!",
+      "greetingEn": "Hi! High-five with my trunk!",
+      "lipSyncScale": 1.0,
+      "personality": "calm_kind"
+    },
+    {
+      "id": "mint_frog",
+      "nameHi": "मिंट मेंढक",
+      "nameEn": "Mint Frog",
+      "riveFile": "assets/mint_frog.riv",
+      "stateMachine": "FrogStates",
+      "primaryColor": "#4ADE80",
+      "accentColor": "#F472B6",
+      "greetingHi": "टर्-टर्! कूदकर खेलें?",
+      "greetingEn": "Ribbit! Want to hop and play?",
+      "lipSyncScale": 1.1,
+      "personality": "bouncy_silly"
+    },
+    {
+      "id": "star_rabbit",
+      "nameHi": "स्टार खरगोश",
+      "nameEn": "Star Rabbit",
+      "riveFile": "assets/star_rabbit.riv",
+      "stateMachine": "RabbitStates",
+      "primaryColor": "#C084FC",
+      "accentColor": "#FFFFFF",
+      "greetingHi": "हैलो! मेरे कान तुम्हारी बात ध्यान से सुन रहे हैं!",
+      "greetingEn": "Hello! My ears are listening closely!",
+      "lipSyncScale": 0.85,
+      "personality": "shy_sweet"
+    },
+    {
+      "id": "cloud_panda",
+      "nameHi": "क्लाउड पांडा",
+      "nameEn": "Cloud Panda",
+      "riveFile": "assets/cloud_panda.riv",
+      "stateMachine": "PandaStates",
+      "primaryColor": "#E2E8F0",
+      "accentColor": "#1E293B",
+      "greetingHi": "हग चाहिए? चलो आराम से खेलते हैं!",
+      "greetingEn": "Need a hug? Let's play calmly together!",
+      "lipSyncScale": 0.9,
+      "personality": "cozy_comforting"
+    },
+    {
+      "id": "joy_monkey",
+      "nameHi": "जॉय बंदर",
+      "nameEn": "Joy Monkey",
+      "riveFile": "assets/joy_monkey.riv",
+      "stateMachine": "MonkeyStates",
+      "primaryColor": "#B45309",
+      "accentColor": "#FDE68A",
+      "greetingHi": "ही-ही! आज कौन सी शरारत करें?",
+      "greetingEn": "Hehe! What fun trick shall we try today?",
+      "lipSyncScale": 1.1,
+      "personality": "funny_mischievous"
+    }
+  ],
+  "fallbackSvg": {
+    "enabled": true,
+    "source": "art.js",
+    "note": "Applies visemes and emotionMirroring CSS variables directly to SVG mouth/eyes/brows when .riv file is not yet exported."
+  }
+}
