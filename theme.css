@@ -228,3 +228,10 @@ body.night .dock {
 .foot .c0{background:#ff5d73;border-bottom:6px solid #d93a52}.foot .c1{background:#10b981;border-bottom:6px solid #059669}.foot .c3{background:#38bdf8;border-bottom:6px solid #0284c7}.foot .c4{background:#5b3fd6;border-bottom:6px solid #4328b0}
 .tabs{flex-wrap:nowrap}.tabs .soft{flex:1;padding:10px 8px;font-size:15px}.tabs .soft.on{background:#5b3fd6;color:#fff}
 .buddy .pet .robo{width:112px;height:124px}
+
+/* step 3: the robot hops on a win and shakes on a wrong answer */
+.buddy .pet .robo{width:150px;height:167px}.buddy .bubble{flex:1;min-width:0}
+svg.robo.cheer{animation:cheer .5s ease-in-out 3}@keyframes cheer{50%{transform:translateY(-22px) rotate(4deg)}}
+svg.robo.oops{animation:oops .28s ease-in-out 3}@keyframes oops{25%{transform:translateX(-9px) rotate(-6deg)}75%{transform:translateX(9px) rotate(6deg)}}
+body.calm svg.robo.cheer,body.calm svg.robo.oops{animation:none}
+canvas.robo{display:inline-block}

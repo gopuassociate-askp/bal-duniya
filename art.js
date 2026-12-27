@@ -26,7 +26,7 @@ function mascot(size=150,mood='happy',id=friend,on=id===friend?wear:{}){
   const f=FRIENDS.find(x=>x[0]===id)||FRIENDS[0],z=mood==='sleep',w=mood==='win';
   const T=(e,x,y,s,extra='')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" ${extra}>${e}</text>`;
   const top=w||(!z&&on.hat==='crown')?T('👑',100,62,58):!z&&on.hat==='party'?T('🥳',100,58,52):'';
-  return `<svg class="robo three-d${w?' win':''}${z?' sleep':''}" viewBox="0 -6 200 222" width="${size}" height="${size*1.11}" role="img" aria-label="${f[2]}">`+
+  return `<svg data-k="${f[0]}" data-mood="${mood}" class="robo three-d${w?' win':''}${z?' sleep':''}" viewBox="0 -6 200 222" width="${size}" height="${size*1.11}" role="img" aria-label="${f[2]}">`+
    `<ellipse cx="100" cy="208" rx="62" ry="9" fill="#0003"/>`+(on.cape?T('🧣',46,196,62):'')+`<g class="chest">${T(FACE3D[f[0]],100,180,150,f[0]==='blue'?'style="filter:hue-rotate(290deg) saturate(1.5)"':'')}</g>`+
    ((f[0]==='blue'||f[0]==='pink')&&!z?`<g class="lips"><ellipse cx="100" cy="175" rx="20" ry="12" fill="#2a1540"/><ellipse cx="100" cy="180" rx="11" ry="5" fill="#ff6b8f"/></g>`:'')+(on.glasses?T('👓',100,128,62):'')+(on.bow?T('🎀',150,196,54):'')+top+(z?T('💤',166,56,52):'')+`</svg>`;
 }

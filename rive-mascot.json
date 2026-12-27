@@ -1,0 +1,176 @@
+{
+  "version": "1.0.0",
+  "app": "Bal Duniya",
+  "step": "Step 3 — Rive Mascot Integration Config",
+  "privacySafe": true,
+  "noCloudUploads": true,
+  "storageKey": "bd_rive_v1",
+  "runtime": {
+    "provider": "rive_canvas_webgl2_or_canvas",
+    "cdnUrl": "https://unpkg.com/@rive-app/canvas@latest/rive.js",
+    "fallbackIfOffline": "svg_art_js",
+    "autoplay": true,
+    "fit": "contain",
+    "alignment": "bottomCenter"
+  },
+  "primaryMascot": {
+    "id": "blue_robo",
+    "displayNameHi": "ब्लू रोबो",
+    "displayNameEn": "Blue Robo",
+    "file": "assets/blue_robo.riv",
+    "artboard": "Main",
+    "stateMachine": "RoboStates",
+    "inputs": {
+      "isTalking": {
+        "type": "boolean",
+        "default": false,
+        "syncWith": "speechSynthesis_and_sarvam_audio"
+      },
+      "isThinking": {
+        "type": "boolean",
+        "default": false,
+        "syncWith": "loading_or_puzzle_wait"
+      },
+      "triggerWin": {
+        "type": "trigger",
+        "syncWith": "win_event"
+      },
+      "triggerOops": {
+        "type": "trigger",
+        "syncWith": "wrong_answer_or_maze_bonk"
+      },
+      "mood": {
+        "type": "number",
+        "default": 0,
+        "map": {
+          "0": "idle",
+          "1": "happy",
+          "2": "sleepy",
+          "3": "confused"
+        }
+      }
+    },
+    "states": [
+      {
+        "id": "idle",
+        "descHi": "शांत सांस लेना और पलकें झपकाना",
+        "descEn": "Gentle breathing and blinking"
+      },
+      {
+        "id": "talking",
+        "descHi": "आवाज़ के साथ मुँह और हाथ हिलना",
+        "descEn": "Lip-sync and subtle hand bounce while speaking"
+      },
+      {
+        "id": "win",
+        "descHi": "उछलना और खुश होना",
+        "descEn": "Jump and cheer on a win"
+      }
+    ],
+    "sizesByRoom": {
+      "home": {
+        "widthPx": 180,
+        "heightPx": 180
+      },
+      "wins": {
+        "widthPx": 150,
+        "heightPx": 150
+      },
+      "teachTheRobot": {
+        "widthPx": 140,
+        "heightPx": 140
+      },
+      "voiceTheatre": {
+        "widthPx": 180,
+        "heightPx": 180
+      },
+      "watch": {
+        "widthPx": 96,
+        "heightPx": 96
+      },
+      "do": {
+        "widthPx": 96,
+        "heightPx": 96
+      },
+      "acousticSonar": {
+        "widthPx": 96,
+        "heightPx": 96
+      },
+      "codeMaze": {
+        "widthPx": 0,
+        "heightPx": 0
+      },
+      "timeLoopClone": {
+        "widthPx": 0,
+        "heightPx": 0
+      },
+      "parents": {
+        "widthPx": 0,
+        "heightPx": 0
+      }
+    }
+  },
+  "eventHooks": {
+    "onSpeechStart": {
+      "setBoolean": {
+        "isTalking": true
+      }
+    },
+    "onSpeechEnd": {
+      "setBoolean": {
+        "isTalking": false
+      }
+    },
+    "onWin": {
+      "fireTrigger": "triggerWin",
+      "setNumber": {
+        "mood": 1
+      }
+    },
+    "onOops": {
+      "fireTrigger": "triggerOops",
+      "setNumber": {
+        "mood": 3
+      }
+    },
+    "onSleepy": {
+      "setNumber": {
+        "mood": 2
+      },
+      "setBoolean": {
+        "isTalking": false
+      }
+    },
+    "onIdle": {
+      "setNumber": {
+        "mood": 0
+      },
+      "setBoolean": {
+        "isTalking": false,
+        "isThinking": false
+      }
+    }
+  },
+  "fallbackSvg": {
+    "enabled": true,
+    "source": "art.js",
+    "reason": "Used automatically if blue_robo.riv is missing, fails to load, or user is offline before caching."
+  },
+  "futureRolloutQueue": [
+    {
+      "id": "pink_cat",
+      "file": "assets/pink_cat.riv",
+      "status": "planned"
+    },
+    {
+      "id": "mango_owl",
+      "file": "assets/mango_owl.riv",
+      "status": "planned"
+    },
+    {
+      "id": "green_dino",
+      "file": "assets/green_dino.riv",
+      "status": "planned"
+    }
+  ]
+}
