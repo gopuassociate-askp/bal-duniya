@@ -23,7 +23,7 @@ function bugHunt(){screen(true);const G=NG.roboMemoryLeak,V=G.voiceTags,x=ngNext
  /* in a swapped pair (5 before 4) either of the two is a fair answer */
  const also={bug_count:4,bug_days:4}[x.id];
  x.sequence.forEach((v,i)=>{const b=btn('soft bug',v==='10'?'🔟':v,()=>{if(over)return;if(i!==x.bugIndex&&i!==also){beep([220]);return say(IL(V,'retry'))}over=true;ngDone('bdbug');b.classList.add('yes');stopSensor();msg.textContent='🎉 '+IL(x,'fix');say(IL(V,'found')+' '+IL(x,'fix'));party();ngButton(L2('अगला बग','Next bug'),bugHunt)},g)});
- C.after(G.timeLimitSec*1000,()=>{if(!over){const s=L2('कोई जल्दी नहीं। एक-एक कार्ड पढ़ो।','No hurry. Read one card at a time.');msg.textContent=s;say(s)}})}
+ }
 /* beat grid */
 function beatGrid(){screen(true);const B=NG.soundArchitect;txt('h2','','🥁 '+IL(B,'title'));const msg=txt('div','panel',L2('खाने दबाओ, फिर चलाओ','Tap the boxes, then play'));say(msg.textContent);const C=ngClock();
  let target=null,playing=false;const mine_=Object.fromEntries(B.tracks.map(t=>[t.id,[0,0,0,0]])),cells={},board=el('div','beats','');
@@ -37,10 +37,10 @@ function shadows(){screen(true);const S=NG.shadowAndScale,x=ngNext('bdshadow',S.
  shuffle(x.options.slice()).forEach((o,i)=>{const b=btn('tile c'+[1,3,4][i],`<span style="transform:rotate(${o.rotateDeg}deg)">${o.icon}</span>`,()=>{if(over)return;if(!o.isCorrect){beep([220]);return say(L2('ध्यान से देखो, फिर सोचो','Look carefully and think again'))}over=true;ngDone('bdshadow');b.classList.add('picked');const s=L2('शाबाश! सही परछाई!','Well done! The right shadow!');msg.textContent='🎉 '+s;say(s);party();ngButton(L2('अगली परछाई','Next shadow'),shadows)},g)})}
 /* clue game for two */
 function telephone(){screen(true);const W=NG.whisperingTelephone,card=W.cards[(get('bdclue',0)*5)%W.cards.length];txt('h2','','🤫 '+L2('बातों की पहेली','Clue game'));const msg=txt('div','panel',IL(W,'step1'));say(msg.textContent);const C=ngClock();
- const secret=el('div','secret',`<span>${card.icons.join(' ')}</span><small>${choose(card)}</small>`),bar=el('div','countdown','<i></i>');bar.firstChild.style.animationDuration=W.clueTimeSec+'s';
- const pass=()=>{stopSensor();secret.remove();bar.remove();go_.remove();msg.textContent=IL(W,'step2');say(msg.textContent);const g=el('div','grid','');let over=false;
+ const secret=el('div','secret',`<span>${card.icons.join(' ')}</span><small>${choose(card)}</small>`);
+ const pass=()=>{stopSensor();secret.remove();go_.remove();msg.textContent=IL(W,'step2');say(msg.textContent);const g=el('div','grid','');let over=false;
   shuffle([card,...shuffle(W.cards.filter(c=>c!==card)).slice(0,3)]).forEach((o,i)=>{const b=btn('tile c'+[0,1,3,4][i],`<span class="pair">${o.icons.join('')}</span>`,()=>{if(over)return;if(o!==card){beep([220]);return say(L2('कोई बात नहीं, फिर सोचो','Think once more'))}over=true;ngDone('bdclue');b.classList.add('picked');const s=L2('वाह! दोनों की जीत!','Wow! You both win!');msg.textContent='🎉 '+s+' '+choose(card);say(s);party();ngButton(L2('अगला कार्ड','Next card'),telephone)},g)})};
- const go_=btn('go','🤝 '+L2('बता दिया, अब छुपाओ','Clue given, hide it'),pass);C.after(W.clueTimeSec*1000,()=>{const s=L2('अब फ़ोन दूसरे को दो','Now pass the phone');go_.textContent='🤝 '+s})}
+ const go_=btn('go','🤝 '+L2('बता दिया, अब छुपाओ','Clue given, hide it'),pass);}
 /* tap-code vault */
 function vault(){screen(true);const V=NG.secretTapCodeVault,x=ngNext('bdvault',V.levels),T=V.voiceTags;txt('h2','','🔐 '+L2('सीक्रेट तिजोरी','Secret vault'));const door=el('div','statue','🔒'),msg=txt('div','panel',IL(V,'prompt'));say(msg.textContent);
  const signs=p=>p.map(k=>k==='dot'?'●':'▬').join('  '),line=txt('div','panel seq',signs(x.pattern)),typed=txt('div','panel seq',' ');const C=ngClock(),cut=(V.dotMaxMs+V.dashMinMs)/2;let have=[],down=0,busy=false,open=false;

@@ -20,8 +20,8 @@ const pickPlain=pickOne;pickOne=(k,set)=>{pickPlain(k,set);room();action(L2('अ
 function doTabs(on){const row=el('div','row tabs','');[[L2('🧸 आसान (3–5 साल)','🧸 Easy (3–5 yrs)'),doList],[L2('🧠 दिमागी खेल (5–7 साल)','🧠 Challenge (5–7 yrs)'),brainHome]].forEach(([label,fn],i)=>btn('soft'+(i===on?' on':''),label,()=>{if(i!==on){say(label.replace(/\(.*\)|[🧸🧠]/gu,'').trim());swap(i?brainHome:doList)}},row));app.querySelector('.bar').after(row)}
 const doPlain=doList;doList=()=>{doPlain();room();if(typeof brainHome==='function'&&BR)doTabs(0)};
 const brainPlain=brainHome;brainHome=()=>{brainPlain();room();doTabs(1)};
-/* the "done" button of a task still waits for its timer, then a grown-up gives the star */
-const taskPlain=task;task=(pack,x)=>{taskPlain(pack,x);const b=app.querySelector('button.go.wait');if(b){room();b.classList.add('main');foot(b)}};
+/* the "done" button of a task is open at once; then a grown-up gives the star */
+const taskPlain=task;task=(pack,x)=>{taskPlain(pack,x);const b=app.querySelector('button.go.done');if(b){room();b.classList.add('main');foot(b)}};
 const winsPlain=myWins;myWins=()=>{winsPlain();room();app.querySelector('.dock')?.remove();action(L2('एक और खेलो!','Play one more!'),'c0',goHome)};
 const parentsPlainer=parents;parents=()=>{parentsPlainer();room();app.querySelector('.lantern')?.remove();action(L2('सहेजें और बंद करें','Save and close'),'c4',goHome)};
 const teachPlain=teachHome;teachHome=()=>{teachPlain();room();foot();mirror=true};
