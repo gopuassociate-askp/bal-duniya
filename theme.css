@@ -1,0 +1,222 @@
+/* =========================================================
+   Bal Duniya — International 2.5D "Calm Storybook" System
+   Drop-in override for app.css (zero 3D bloat, mobile-first)
+   ========================================================= */
+
+:root {
+  /* Palette: warm, high-contrast, calm */
+  --bd-bg: #FFF9EF;              /* Soft cream canvas */
+  --bd-surface: #FFFFFF;         /* Crisp card surface */
+  --bd-ink: #1E1B4B;             /* Deep indigo text (high contrast) */
+  --bd-ink-soft: #4B5563;        /* Secondary labels */
+
+  --bd-primary: #5B3FD6;         /* Royal indigo (brand / nav) */
+  --bd-primary-dark: #4328B0;
+  --bd-go: #10B981;              /* Mint green (Done / Play / Go) */
+  --bd-go-dark: #059669;
+  --bd-gold: #FFD60A;            /* Mango yellow (Stars / Rewards) */
+  --bd-gold-dark: #D99B00;
+  --bd-coral: #FF5D73;           /* Friendly coral (Highlight / Watch) */
+  --bd-coral-dark: #D93A52;
+  --bd-sky: #38BDF8;             /* Sky blue (Audio / Calm) */
+  --bd-sky-dark: #0284C7;
+
+  /* Consistent radii & soft tactile shadows */
+  --bd-radius: 24px;
+  --bd-radius-sm: 16px;
+  --bd-radius-pill: 999px;
+  --bd-shadow-card: 0 6px 0 rgba(30, 27, 75, 0.08), 0 12px 24px rgba(30, 27, 75, 0.06);
+  --bd-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Typography */
+  --bd-font: BD3D, "Nunito", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+/* Base Canvas */
+html, body {
+  font-family: var(--bd-font);
+  color: var(--bd-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+body { background-color: var(--bd-bg); } /* body only, so the sky scenery stays visible */
+
+/* Night mode & Calm mode overrides */
+body.night {
+  --bd-bg: #17123B;
+  --bd-surface: #231C56;
+  --bd-ink: #F8FAFC;
+  --bd-ink-soft: #CBD5E1;
+}
+body.calm * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Top Bar (Back + Lantern + Lock) */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.chip {
+  background: var(--bd-surface);
+  color: var(--bd-ink);
+  border: 2px solid rgba(30, 27, 75, 0.08);
+  border-bottom: 5px solid rgba(30, 27, 75, 0.14);
+  border-radius: var(--bd-radius-pill);
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: 0 4px 10px rgba(30, 27, 75, 0.06);
+  transition: transform 0.12s var(--bd-spring), border-bottom-width 0.12s ease;
+}
+.chip:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+/* Mascot Grounded in Scene (No Floating Flat Look) */
+svg.robo {
+  filter: drop-shadow(0 12px 14px rgba(30, 27, 75, 0.16));
+  transition: transform 0.25s var(--bd-spring);
+}
+.buddy .bubble {
+  background: var(--bd-surface);
+  color: var(--bd-ink);
+  border: 2px solid rgba(30, 27, 75, 0.08);
+  border-bottom: 5px solid rgba(30, 27, 75, 0.12);
+  border-radius: 22px;
+  padding: 12px 18px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  box-shadow: var(--bd-shadow-card);
+}
+
+/* Consistent Grid & Tactile 2.5D Tiles */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 6px 14px 24px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 122px;
+  padding: 16px 12px;
+  border-radius: var(--bd-radius);
+  border: 3px solid #FFFFFF;
+  color: #FFFFFF;
+  font-family: var(--bd-font);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: var(--bd-shadow-card);
+  cursor: pointer;
+  transition: transform 0.14s var(--bd-spring), box-shadow 0.14s ease;
+}
+.tile:active {
+  transform: translateY(4px) scale(0.97);
+  box-shadow: 0 2px 0 rgba(30, 27, 75, 0.12);
+}
+
+/* Clean, Distinct Color Coding (One Color = One Action) */
+.tile.c0 { background: var(--bd-coral);   border-bottom: 6px solid var(--bd-coral-dark); }
+.tile.c1 { background: var(--bd-go);      border-bottom: 6px solid var(--bd-go-dark); }
+.tile.c2 { background: var(--bd-gold);    border-bottom: 6px solid var(--bd-gold-dark); color: #3B2800; }
+.tile.c3 { background: var(--bd-sky);     border-bottom: 6px solid var(--bd-sky-dark); }
+.tile.c4 { background: var(--bd-primary); border-bottom: 6px solid var(--bd-primary-dark); }
+.tile.c5 { background: #8B5CF6;           border-bottom: 6px solid #6D28D9; }
+
+/* Video Cards: Rounded Polaroid / TV Frame */
+.card, .hero {
+  background: var(--bd-surface);
+  border: 4px solid #FFFFFF;
+  border-bottom: 7px solid rgba(30, 27, 75, 0.12);
+  border-radius: var(--bd-radius);
+  padding: 8px;
+  box-shadow: var(--bd-shadow-card);
+  overflow: hidden;
+  transition: transform 0.14s var(--bd-spring);
+}
+.card img, .hero img {
+  width: 100%;
+  border-radius: var(--bd-radius-sm);
+  display: block;
+}
+.card:active, .hero:active {
+  transform: translateY(4px) scale(0.98);
+}
+
+/* Primary Buttons (Go / Soft / Panels) */
+.go {
+  background: var(--bd-go);
+  color: #FFFFFF;
+  border: none;
+  border-bottom: 6px solid var(--bd-go-dark);
+  border-radius: var(--bd-radius-pill);
+  padding: 14px 28px;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25);
+  transition: transform 0.12s var(--bd-spring), border-bottom-width 0.12s ease;
+}
+.go:active {
+  transform: translateY(4px);
+  border-bottom-width: 2px;
+}
+
+.soft {
+  background: var(--bd-surface);
+  color: var(--bd-ink);
+  border: 2px solid rgba(30, 27, 75, 0.1);
+  border-bottom: 5px solid rgba(30, 27, 75, 0.14);
+  border-radius: var(--bd-radius-pill);
+  padding: 12px 22px;
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform 0.12s var(--bd-spring);
+}
+.soft:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.panel {
+  background: var(--bd-surface);
+  color: var(--bd-ink);
+  border-radius: var(--bd-radius);
+  padding: 18px 20px;
+  margin: 12px 14px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  border: 2px solid rgba(30, 27, 75, 0.06);
+  box-shadow: var(--bd-shadow-card);
+}
+
+/* Bottom Navigation Dock */
+.dock {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid rgba(30, 27, 75, 0.08);
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 20px rgba(30, 27, 75, 0.06);
+}
+body.night .dock {
+  background: rgba(35, 28, 86, 0.94);
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
