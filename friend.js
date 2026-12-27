@@ -93,8 +93,8 @@ function talkTo(){screen(true);asked=null;const id=++talking_;const big=el('div'
  /* the microphone is switched on by a grown-up: hold the button for two seconds */
  function askGrownUp(){note.textContent=hi()?'पहले किसी बड़े को माइक चालू करना होगा। तब तक तस्वीर दबाओ।':'A grown-up has to switch the microphone on first. Tap a picture till then.';if(app.querySelector('.micon'))return;
   const b=el('button','soft micon',hi()?'👨‍👩‍👧 बड़े: माइक चालू करने के लिए 2 सेकंड दबाकर रखें':'👨‍👩‍👧 Grown-up: hold 2 seconds to switch the microphone on');note.after(b);
-  note.after(el('div','warn','Her speech usually goes to Google to become text. Only the subject and time are kept, on this phone.'));
-  let t=0;const off=()=>clearTimeout(t);b.onpointerdown=()=>{off();t=setTimeout(()=>{put('bdfriendmic',true);b.previousElementSibling?.remove();b.remove();note.textContent=hi()?'माइक चालू हो गया!':'The microphone is on!';listen()},2000)};b.onpointerup=b.onpointerleave=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault()}
+  b.after(el('div','warn','Her speech usually goes to Google to become text. Only the subject and time are kept, on this phone.'));
+  let t=0;const off=()=>clearTimeout(t);b.onpointerdown=()=>{off();t=setTimeout(()=>{put('bdfriendmic',true);b.nextElementSibling?.remove();b.remove();note.textContent=hi()?'माइक चालू हो गया!':'The microphone is on!';listen()},2000)};b.onpointerup=b.onpointerleave=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault()}
  const g=el('div','grid','');['happy','sad','angry','scared','nofun','nofood','fight','hurt'].forEach((k,i)=>{const t=topic(k);btn('tile c'+i%6,`<span>${t[1]}</span><small>${hi()?t[2]:k}</small>`,()=>{stopTalk();answer([k])},g)});
  txt('h2','',hi()?'👋 बाय बोलो':'👋 Say bye');const b=el('div','grid','');
  BYES.forEach(([e,h,n,w,l],i)=>btn('tile c'+(i+3),`<span>${e}</span><small>${hi()?h:n}</small>`,()=>{stopTalk();put('bdbye',{w,t:Date.now()});speak(l,'happy','wave')},b));
