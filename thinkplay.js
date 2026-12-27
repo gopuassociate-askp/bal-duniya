@@ -12,7 +12,7 @@ function won(msg,el_,id,next){const s=yes();el_.textContent='🎉 '+s;say(s);par
 /* jigsaw: the pictures are drawn here, so nothing is downloaded */
 const SCENES=[['🐘','🌳'],['🦋','🌻'],['🚂','🏡'],['🦁','🌴'],['🐢','🌊'],['🚀','🪐'],['🦚','🌺'],['🐼','🎋'],['⛵','🐬'],['🦒','🌵'],['🐸','🍄'],['🎈','🏰']];
 function scene(main,extra){const [c,x]=paper(600,600),sky=x.createLinearGradient(0,0,0,600);sky.addColorStop(0,'#5ec8f8');sky.addColorStop(1,'#e8f8ff');x.fillStyle=sky;x.fillRect(0,0,600,600);x.fillStyle='#4cbb5a';x.fillRect(0,420,600,180);x.fillStyle='#000';
- const put_=(e,X,Y,s)=>{x.font=s+'px system-ui';x.fillText(e,X,Y)};put_('☀️',85,85,100);put_('☁️',450,100,130);put_(main,285,340,300);put_(extra,505,385,150);put_('🌸',70,520,80);put_('🍎',300,545,70);put_('⭐',540,530,75);put_('🪁',110,230,95);return c}
+ const put_=(e,X,Y,s)=>{x.font=s+'px BD3D,system-ui';x.fillText(e,X,Y)};put_('☀️',85,85,100);put_('☁️',450,100,130);put_(main,285,340,300);put_(extra,505,385,150);put_('🌸',70,520,80);put_('🍎',300,545,70);put_('⭐',540,530,75);put_('🪁',110,230,95);return c}
 function jigsaw(level){screen(true);const [cols,rows]=[[2,2],[3,2],[3,3]][level],s=pickMonth('jig',SCENES,x=>x[0]),full=scene(...s),n=cols*rows;
  const piece=i=>{const [c,x]=paper(600/cols,600/rows);x.drawImage(full,-(i%cols)*600/cols,-(i/cols|0)*600/rows);return c.toDataURL('image/jpeg',.85)};
  const ref=el('img','ref','');ref.src=full.toDataURL('image/jpeg',.8);ref.alt='';const msg=txt('h2','',''),board=el('div','jig',''),tray=el('div','jig tray','');board.style.gridTemplateColumns=tray.style.gridTemplateColumns=`repeat(${cols},1fr)`;board.style.setProperty('--r',(600/cols)/(600/rows));tray.style.setProperty('--r',(600/cols)/(600/rows));

@@ -146,10 +146,10 @@ function dressUp(){const me=el('div','',robo(130)),g=el('div','dress','');DRESS.
 const L2=(hi,en)=>lang==='hi'?hi:en;
 function paper(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';return [c,x]}
 function star5(x,cx,cy,R){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.45:R;x[i?'lineTo':'moveTo'](cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath()}
-function say2(x,s,y,size,color='#2b1d63',bold=800){x.fillStyle=color;x.font=`${bold} ${size}px system-ui,"Noto Sans Devanagari",sans-serif`;x.fillText(s,500,y,860)}
+function say2(x,s,y,size,color='#2b1d63',bold=800){x.fillStyle=color;x.font=`${bold} ${size}px BD3D,system-ui,"Noto Sans Devanagari",sans-serif`;x.fillText(s,500,y,860)}
 function drawChart(){const [c,x]=paper(1000,1414);x.fillStyle='#fff';x.fillRect(0,0,1000,1414);x.strokeStyle='#5b3fd6';x.lineWidth=14;x.strokeRect(30,30,940,1354);
  say2(x,L2('बाल दुनिया','Bal Duniya'),130,52,'#d81b60');say2(x,L2('10 सितारों का क्लब','The 10 Stars Club'),225,68);say2(x,L2('नाम: ______________','Name: ______________'),340,42,'#2b1d63',600);
- x.lineWidth=7;x.strokeStyle='#2b1d63';for(let i=0;i<10;i++){const cx=290+(i%2)*420,cy=490+Math.floor(i/2)*160;star5(x,cx,cy,78);x.stroke();x.fillStyle='#2b1d63';x.font='800 30px system-ui';x.fillText(i+1,cx,cy+6)}
+ x.lineWidth=7;x.strokeStyle='#2b1d63';for(let i=0;i<10;i++){const cx=290+(i%2)*420,cy=490+Math.floor(i/2)*160;star5(x,cx,cy,78);x.stroke();x.fillStyle='#2b1d63';x.font='800 30px BD3D,system-ui';x.fillText(i+1,cx,cy+6)}
  say2(x,L2('हर पूरे काम पर एक सितारा रंगो।','Colour one star for each task you finish.'),1265,36,'#2b1d63',600);say2(x,L2('दस सितारे = घर से इनाम!','Ten stars = a reward from home!'),1325,40,'#d81b60');return c}
 function drawCert(name){const w=wins[wins.length-1],[c,x]=paper(1414,1000);x.translate(207,0);x.fillStyle='#fff8dc';x.fillRect(-207,0,1414,1000);x.strokeStyle='#c98f00';x.lineWidth=18;x.strokeRect(-167,40,1334,920);
  say2(x,'🏆',170,130);say2(x,L2('शाबाश! विजेता','Well done! Winner'),320,70,'#d81b60');say2(x,name||'______________',460,88);

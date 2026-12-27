@@ -34,7 +34,7 @@ function aim(){screen(true);txt('h2','','🎯 '+L2('निशाना लगा
     balloons_=balloons_.filter(b=>{if(Math.hypot(b[0]-ball.x,b[1]-ball.y)>36)return true;beep([880,1320]);return false});if(ball.y>460)ball=null;
     if(!balloons_.length&&!done){done=true;ball=null;const s=L2('सारे गुब्बारे फोड़ दिए!','All balloons popped!');msg.textContent='🎉 '+s;say(s);party();whenQuiet(()=>{round++;done=false;fill()},1800,()=>c.isConnected,4000)}}
   x.clearRect(0,0,340,440);x.fillStyle='#4cbb5a';x.fillRect(0,420,340,20);x.strokeStyle='#92400e';x.lineWidth=10;x.beginPath();x.moveTo(170,420);x.lineTo(170,385);x.moveTo(170,385);x.lineTo(140,345);x.moveTo(170,385);x.lineTo(200,345);x.stroke();
-  x.font='52px system-ui';x.textAlign='center';x.textBaseline='middle';balloons_.forEach(b=>{x.save();x.filter=`hue-rotate(${b[2]*70}deg)`;x.fillText('🎈',b[0],b[1]);x.restore()});
+  x.font='52px BD3D,system-ui';x.textAlign='center';x.textBaseline='middle';balloons_.forEach(b=>{x.save();x.filter=`hue-rotate(${b[2]*70}deg)`;x.fillText('🎈',b[0],b[1]);x.restore()});
   const p=ball?[ball.x,ball.y]:pull||HOME;if(!ball){x.strokeStyle='#d81b60';x.lineWidth=5;x.beginPath();x.moveTo(140,345);x.lineTo(...p);x.lineTo(200,345);x.stroke()}
   if(pull){let [X,Y]=pull,[vx,vy]=speed(pull);x.fillStyle='#fff';for(let i=1;i<40;i++){X+=vx;Y+=vy;vy+=G;if(X<12||X>328)vx*=-1;if(i%4===0){x.beginPath();x.arc(X,Y,4,0,7);x.fill()}}}
   x.fillStyle='#ffd60a';x.beginPath();x.arc(p[0],p[1],14,0,7);x.fill();x.strokeStyle='#2b1d63';x.lineWidth=3;x.stroke()})}

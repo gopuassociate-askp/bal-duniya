@@ -21,7 +21,16 @@ const FRIENDS=[ // [id, Hindi, English, body, accent]
 let friend='blue';try{friend=localStorage.getItem('bdfriend')||'blue'}catch(e){}
 let wear={};try{wear=JSON.parse(localStorage.getItem('bdwear'))||{}}catch(e){}
 
+const FACE3D={blue:'🤖',pink:'🤖',elephant:'🐘',tiger:'🐅',monkey:'🐒',peacock:'🦚',rabbit:'🐇',panda:'🐼',girl:'👧',boy:'👦'};
 function mascot(size=150,mood='happy',id=friend,on=id===friend?wear:{}){
+  const f=FRIENDS.find(x=>x[0]===id)||FRIENDS[0],z=mood==='sleep',w=mood==='win';
+  const T=(e,x,y,s,extra='')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" ${extra}>${e}</text>`;
+  const top=w||(!z&&on.hat==='crown')?T('👑',100,62,58):!z&&on.hat==='party'?T('🥳',100,58,52):'';
+  return `<svg class="robo three-d${w?' win':''}${z?' sleep':''}" viewBox="0 -6 200 222" width="${size}" height="${size*1.11}" role="img" aria-label="${f[2]}">`+
+   `<ellipse cx="100" cy="208" rx="62" ry="9" fill="#0003"/>`+(on.cape?T('🧣',46,196,62):'')+`<g class="chest">${T(FACE3D[f[0]],100,180,150,f[0]==='blue'?'style="filter:hue-rotate(290deg) saturate(1.5)"':'')}</g>`+
+   (on.glasses?T('👓',100,128,62):'')+(on.bow?T('🎀',150,196,54):'')+top+(z?T('💤',166,56,52):'')+`</svg>`;
+}
+function drawnMascot(size=150,mood='happy',id=friend,on=id===friend?wear:{}){
   const f=FRIENDS.find(x=>x[0]===id)||FRIENDS[0],[k,,,b,a]=f,z=mood==='sleep',w=mood==='win',robot=k==='blue'||k==='pink',human=k==='girl'||k==='boy';
   const eye=(x,y,c)=>z?L(`M${x-9} ${y}q9 9 18 0`,c):`<g class="blink">${O(x,y,8,w?7:10,c)}${C(x+3,y-4,3,'#fff')}</g>`;
   const lips=(x,y,rx,ry)=>z?'':O(x,y,rx,ry,robot?'#7ff6ff':'#5a1630','class="lips"')+O(x,y+ry*.45,rx*.6,ry*.4,robot?'#1673e6':'#ff6b8f','class="lips"');
@@ -101,28 +110,32 @@ const ART={
   story:P('M80 46q-28-18-62-8v52q34-10 62 8z','#fff')+P('M80 46q28-18 62-8v52q-34-10-62 8z','#fff8dc')+L('M30 52q18-4 36 4M30 66q18-4 36 4M94 56q18-8 36-4M94 70q18-8 36-4','#9aa3d0',3)+P('M62 40V18h8v8h6v-8h8v8h6v-8h8v22z','#8d6bff')+star(30,18,1)+P('M128 6a14 14 0 1 0 12 20a11 11 0 0 1-12-20z','#ffd60a'),
   know:C(58,46,30,'#1673e6')+P('M38 32q18-14 28 0t-8 16q4 16-10 18q-14-14-10-34z','#6fce6a')+O(58,46,48,12,'none','stroke="#ffd60a" stroke-width="5" transform="rotate(-20 58 46)"')+C(114,62,23,'#dff6ff','stroke="#2b1d63" stroke-width="8"')+L('M130 80l18 18','#2b1d63',11)+P('M104 68q4-20 24-18q-4 22-24 18z','#079a62')+star(134,18,1)
 };
-const art=k=>`<svg class="art" viewBox="0 0 160 104" aria-hidden="true">${ART[k]}</svg>`;
+const ART3D={watch:'📺',do:'✋',wins:'🏆',live:'📡',again:'🔁',make:'✂️',draw:'🎨',move:'💃',song:'🎵',story:'📖',know:'🔬'};
+const art=k=>`<span class="art3d" aria-hidden="true">${ART3D[k]||'⭐'}</span>`;
 
 /* a living world behind every screen */
 (function(){
   const h=new Date().getHours(),night=h>=19||h<6,eve=!night&&h>=16;
-  const sky=night?['#1b1464','#4b3aa8']:eve?['#ff9a76','#ffe0a3']:['#4cc3ff','#d9f6ff'];
+  const sky=night?['#1b1464','#4b3aa8']:eve?['#ff9a76','#ffe0a3']:['#0f9dff','#c4f4ff'];
   const g=(cls,s,style='')=>`<g class="${cls}" style="${style}">${s}</g>`,d=x=>`animation-delay:-${x}s`;
-  const cloud=(y,s,t)=>g('drift',g('',`<g transform="translate(0 ${y}) scale(${s})">${O(40,20,40,18,'#fff')}${C(30,10,18,'#fff')}${C(55,12,14,'#fff')}</g>`),`animation-duration:${t}s;${d(t*y/300)}`);
-  const bird=(x,y,s,t)=>g('fly',`<g transform="translate(0 ${y}) scale(${s})"><g class="flap">${L('M0 0q10-12 20 0q10-12 20 0','#2b1d63',4)}</g></g>`,`animation-duration:${t}s;${d(x)}`);
+  const E=(e,x,y,size,more='')=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" ${more}>${e}</text>`;
+  const cloud=(y,s,t)=>g('drift',E('☁️',40,y+40,86*s,'opacity=".95"'),`animation-duration:${t}s;${d(t*y/300)}`);
+  const bird=(x,y,s,t,e='🕊️')=>g('fly',`<g transform="translate(0 ${y})"><g class="bob" style="${d(x)}"><g transform="scale(-1 1)">${E(e,0,0,48*s)}</g></g></g>`,`animation-duration:${t}s;${d(x)}`);
   const kite=(x,y,c,e,t)=>g('kite',P(`M${x} ${y}l20 24-20 30-20-30z`,c)+L(`M${x} ${y}v54M${x-20} ${y+24}h40`,'#fff',2)+L(`M${x} ${y+54}q-18 20 0 36t-6 40`,e,3),d(t));
-  const tree=(x,y,s,t)=>`<g transform="translate(${x} ${y}) scale(${s})">${g('sway',R(-7,-50,14,56,5,'#8a5a2b')+C(0,-78,34,'#2f9e57')+C(-24,-58,24,'#3fb56a')+C(24,-58,24,'#3fb56a')+C(-8,-70,5,'#ffb52e')+C(16,-84,5,'#ffb52e')+C(20,-52,5,'#ffb52e'),d(t))}</g>`;
+  const tree=(x,y,s,t)=>g('sway',E('🌳',x,y,120*s),d(t));
 
   let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>`+R(0,0,400,800,0,'url(#sk)');
   if(night){for(let i=0;i<34;i++)s+=g('twinkle',C((i*97)%400,(i*53)%420,1.6+i%3*.6,'#fff'),d(i*.3));s+=C(330,92,34,'#fff6c2')+C(345,82,30,sky[0])}
   else s+=g('spin',Array.from({length:12},(_,i)=>`<path d="M330 32v-16" stroke="#ffd60a" stroke-width="6" stroke-linecap="round" transform="rotate(${i*30} 330 92)"/>`).join('')+C(330,92,34,'#ffd60a'),'transform-origin:330px 92px');
-  s+=cloud(60,1,38)+cloud(170,.7,55)+cloud(300,.85,47)+bird(2,120,1,14)+bird(3.2,142,.7,14)+bird(9,250,.8,19)+kite(58,170,'#ff2d6c','#ff2d6c',0)+kite(345,250,'#8d6bff','#ffd60a',2.5);
+  s+=cloud(60,1,38)+cloud(170,.7,55)+cloud(300,.85,47)+bird(2,150,1,15)+bird(5,200,.8,18,'🦜')+bird(9,300,.9,21,'🐦')+bird(12,110,.7,25)+kite(58,170,'#ff2d6c','#ff2d6c',0)+kite(345,250,'#8d6bff','#ffd60a',2.5);
   s+=P('M0 640q70-120 150-30q80-110 160-10q50-60 90-20v220H0z',night?'#2d4a7a':'#8fdc9a')+P('M0 690q100-70 210-20t190-30v160H0z',night?'#2f6b55':'#63c562')+tree(36,700,1,0)+tree(366,676,1.15,1.4)+tree(318,690,.7,.7);
   s+=P('M0 724q100-26 200 0t200 0v76H0z','#2ea9e8');
   for(let i=0;i<3;i++)s+=g('flow',L('M-200 '+(744+i*18)+'q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0','#bfeaff',3),`animation-duration:${3+i}s`);
   s+=g('drift',P('M0 752h54l-12 16H12z','#8a5a2b')+P('M27 718v32H2z','#fff')+P('M30 724v26h20z','#ff6b8f'),'animation-duration:34s;animation-delay:-12s')+g('jump',O(250,770,13,7,'#ff8a1e')+P('M262 770l10-8v16z','#ff8a1e'));
   for(let i=0;i<9;i++)s+=g('leaf',O((i*83)%400,-12,8,4.5,['#3fb56a','#ffb52e','#ff6b8f'][i%3]),`animation-duration:${9+i%4*2}s;${d(i*1.7)}`);
-  for(let i=0;i<3;i++)s+=g('flit',`<g transform="translate(${70+i*130} ${610-i%2*60})"><g class="flap">${O(-7,0,8,11,['#ff7ad1','#ffd60a','#8d6bff'][i])}${O(7,0,8,11,['#ff7ad1','#ffd60a','#8d6bff'][i])}</g>${R(-1.5,-8,3,16,1,'#2b1d63')}</g>`,d(i*2));
+  [['🌻',96,716,46],['🌷',140,726,34],['🌼',226,720,30],['🦚',262,712,62],['🐇',172,704,40],['🍄',60,728,28],['🌺',338,736,34]].forEach(([e,x,y,z],i)=>s+=g(i%2?'sway':'bob',E(e,x,y,z),d(i*.8)));
+  for(let i=0;i<3;i++)s+=g('rise',E('🎈',50+i*150,860,44),`animation-duration:${22+i*7}s;${d(i*9)}`);
+  for(let i=0;i<3;i++)s+=g('bob',E('🦋',80+i*125,590-i%2*70,30+i*4),d(i*2));
   const skyEl=document.getElementById('sky');
   if(skyEl)skyEl.innerHTML=`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">${s}</svg>`;
   if(night)document.body.classList.add('night');
