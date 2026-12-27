@@ -1,0 +1,84 @@
+{
+  "version": "3.0.0",
+  "theme": "Cinematic Photorealistic & Glassmorphic 2.5D",
+  "app": "Bal Duniya",
+  "lastUpdated": "2026-12-27",
+  "environment": {
+    "backgroundType": "pre_rendered_3d_photorealistic",
+    "assets": {
+      "skyAndHills": "assets/bg_cinematic_hills.webp",
+      "foliageForeground": "assets/fg_meadow_grass.webp",
+      "waterStream": "assets/water_stream_animated.webp",
+      "woodenBoat": "assets/toy_mushroom_boat.webp",
+      "sunflower": "assets/sunflower_talking.webp"
+    },
+    "effects": {
+      "lighting": "golden_hour_sunrays",
+      "depthOfField": "subtle_background_blur_4px",
+      "particles": {
+        "enabled": true,
+        "type": "gold_sparkle_embers",
+        "density": 16,
+        "glowRadius": "12px",
+        "anchorTarget": "center_golden_star"
+      },
+      "waterAnimation": {
+        "rippleFrequencyMs": 4200,
+        "boatBobbingDeg": [-1.8, 1.8],
+        "boatBobbingSec": 5.5
+      }
+    }
+  },
+  "glassmorphicUi": {
+    "panels": {
+      "cardBackground": "rgba(255, 253, 245, 0.82)",
+      "backdropFilter": "blur(12px) saturate(125%)",
+      "border": "3px solid rgba(255, 214, 10, 0.55)",
+      "boxShadow": "0 12px 32px rgba(30, 27, 75, 0.16), inset 0 2px 4px rgba(255, 255, 255, 0.6)",
+      "borderRadius": "28px"
+    },
+    "headerPill": {
+      "background": "rgba(255, 255, 255, 0.88)",
+      "border": "2.5px solid rgba(91, 63, 214, 0.45)",
+      "textShadow": "0 1px 2px rgba(0, 0, 0, 0.12)"
+    },
+    "bottomDock": {
+      "background": "rgba(255, 255, 255, 0.85)",
+      "backdropFilter": "blur(16px)",
+      "borderTop": "2.5px solid rgba(255, 255, 255, 0.5)",
+      "activeTabGlow": "0 0 16px rgba(16, 185, 129, 0.45)"
+    }
+  },
+  "interactiveFauna": {
+    "rabbit": {
+      "id": "photorealistic_rabbit",
+      "type": "layered_sprite_mesh_or_rive",
+      "idleState": { "breatheY": 1.025, "earTwitchIntervalMs": 3200 },
+      "actionState": { "hopHeightPx": 18, "hopDurationMs": 850 },
+      "voiceLipSync": {
+        "mouthScaleRange": [1.0, 1.35],
+        "audioDriven": true
+      }
+    },
+    "peacock": {
+      "id": "photorealistic_peacock",
+      "type": "layered_sprite_mesh_or_rive",
+      "idleState": { "tailSwayDeg": [-2.0, 2.0], "swayDurationMs": 4500 },
+      "fannedState": { "eyePatternsGlow": true, "featherRustle": true }
+    },
+    "goldenStar": {
+      "id": "cinematic_golden_star",
+      "render": "sculpted_metallic_gold_3d",
+      "specularGlint": true,
+      "pulsateScale": [0.98, 1.04],
+      "pulseDurationMs": 2400
+    }
+  },
+  "currentTaskCard": {
+    "id": "star_jump_10",
+    "headerHi": "अब ये करो",
+    "promptHi": "दस बार स्टार जंप करो",
+    "skipButtonHi": "कुछ नहीं चाहिए",
+    "audioClip": "voice_tag_star_jump_hi.mp3"
+  }
+}
