@@ -1,0 +1,322 @@
+{
+  "version": "1.0.0",
+  "app": "Bal Duniya",
+  "concept": "AI-Era Reverse-Interaction & Living-Room Play",
+  "privacySafe": true,
+  "storageKey": "bd_innovations_v1",
+  "noCloudUploads": true,
+  "teachTheRobot": {
+    "enabled": true,
+    "titleHi": "रोबो को सिखाओ!",
+    "titleEn": "Teach the Robot!",
+    "introHi": "अरे बाप रे! मैं बहुत कन्फ्यूज़ हूँ। क्या तुम मेरे टीचर बनोगे?",
+    "introEn": "Oh dear! I am very confused. Will you be my teacher?",
+    "wrongBeliefs": [
+      {
+        "id": "tr_fish_tree",
+        "robotClaimHi": "मुझे लगता है मछली पेड़ पर चढ़कर आम खाती है! क्या मैं सही हूँ?",
+        "robotClaimEn": "I think a fish climbs trees to eat mangoes! Am I right?",
+        "correctAnswer": false,
+        "options": [
+          {
+            "id": "fish_water",
+            "icon": "🌊",
+            "hi": "मछली पानी में रहती है",
+            "en": "Fish live in water",
+            "isCorrect": true
+          },
+          {
+            "id": "fish_fly",
+            "icon": "☁️",
+            "hi": "मछली बादलों में उड़ती है",
+            "en": "Fish fly in clouds",
+            "isCorrect": false
+          }
+        ],
+        "robotThanksHi": "ओह! शुक्रिया टीचर! अब याद रहेगा—मछली पानी में रहती है।",
+        "robotThanksEn": "Oh! Thank you teacher! Now I know—fish live in water."
+      },
+      {
+        "id": "tr_sun_night",
+        "robotClaimHi": "क्या सूरज रात को सोते समय बाहर निकलता है?",
+        "robotClaimEn": "Does the sun come out at night while we sleep?",
+        "correctAnswer": false,
+        "options": [
+          {
+            "id": "sun_day",
+            "icon": "☀️",
+            "hi": "सूरज दिन में निकलता है",
+            "en": "Sun shines in the day",
+            "isCorrect": true
+          },
+          {
+            "id": "sun_fridge",
+            "icon": "🧊",
+            "hi": "सूरज फ्रिज में रहता है",
+            "en": "Sun lives in the fridge",
+            "isCorrect": false
+          }
+        ],
+        "robotThanksHi": "वाह! तुम तो बहुत होशियार हो! दिन में सूरज, रात में चाँद।",
+        "robotThanksEn": "Wow, you are so smart! Sun in the day, moon at night."
+      },
+      {
+        "id": "tr_umbrella_dry",
+        "robotClaimHi": "क्या मुझे छतरी सिर्फ़ घर के अंदर खोलनी चाहिए?",
+        "robotClaimEn": "Should I open my umbrella only inside the house?",
+        "correctAnswer": false,
+        "options": [
+          {
+            "id": "umb_rain",
+            "icon": "🌧️",
+            "hi": "बारिश या तेज़ धूप में बाहर",
+            "en": "Outside in rain or hot sun",
+            "isCorrect": true
+          },
+          {
+            "id": "umb_bed",
+            "icon": "🛏️",
+            "hi": "बिस्तर के ऊपर",
+            "en": "On top of the bed",
+            "isCorrect": false
+          }
+        ],
+        "robotThanksHi": "हाहा! अब समझ आया—बाहर बारिश में छतरी काम आती है।",
+        "robotThanksEn": "Haha! Got it—umbrellas are for rain outside."
+      }
+    ],
+    "orderChallenges": [
+      {
+        "id": "ord_brush",
+        "promptHi": "दाँत साफ करने का सही क्रम रोबो को सिखाओ:",
+        "promptEn": "Teach Robo the right order to brush teeth:",
+        "correctSequence": [
+          "paste",
+          "brush",
+          "rinse"
+        ],
+        "cards": [
+          {
+            "id": "rinse",
+            "icon": "💧",
+            "hi": "कुल्ला करो",
+            "en": "Rinse mouth"
+          },
+          {
+            "id": "brush",
+            "icon": "😁",
+            "hi": "दाँत घिसो",
+            "en": "Brush teeth"
+          },
+          {
+            "id": "paste",
+            "icon": "🪥",
+            "hi": "ब्रश पर पेस्ट लगाओ",
+            "en": "Put paste on brush"
+          }
+        ],
+        "successHi": "शाबाश टीचर! मेरे दाँत चमक गए!",
+        "successEn": "Awesome teacher! My teeth are sparkling!"
+      },
+      {
+        "id": "ord_plant",
+        "promptHi": "पौधा उगाने का सही तरीका बताओ:",
+        "promptEn": "Show Robo how a plant grows:",
+        "correctSequence": [
+          "seed",
+          "water",
+          "sprout"
+        ],
+        "cards": [
+          {
+            "id": "sprout",
+            "icon": "🌱",
+            "hi": "छोटा पौधा निकला",
+            "en": "Little plant grows"
+          },
+          {
+            "id": "seed",
+            "icon": "🫘",
+            "hi": "मिट्टी में बीज डालो",
+            "en": "Put seed in soil"
+          },
+          {
+            "id": "water",
+            "icon": "🚿",
+            "hi": "पानी दो और धूप रखो",
+            "en": "Water & sunlight"
+          }
+        ],
+        "successHi": "वाह! तुमने मुझे पौधा उगाना सिखा दिया!",
+        "successEn": "Yay! You taught me how to grow a plant!"
+      }
+    ]
+  },
+  "phygitalToyScanner": {
+    "enabled": true,
+    "requiresParentToggle": true,
+    "savesPhotos": false,
+    "method": "center_pixel_dominant_rgb",
+    "sampleIntervalMs": 200,
+    "titleHi": "रंग खोजो (कैमरा गेम)",
+    "titleEn": "Color Hunt (Camera Game)",
+    "privacyNoteHi": "कैमरा कोई फोटो सेव या अपलोड नहीं करता—सिर्फ़ रंग पहचानता है।",
+    "privacyNoteEn": "The camera never saves or uploads photos—it only checks color locally.",
+    "missions": [
+      {
+        "id": "scan_blue",
+        "targetColor": "blue",
+        "icon": "🔵",
+        "promptHi": "रोबो को घर की कोई नीली चीज़ दिखाओ!",
+        "promptEn": "Show Robo something BLUE from home!",
+        "rgbRange": {
+          "rMax": 120,
+          "gMax": 165,
+          "bMin": 140
+        },
+        "foundHi": "अहा! नीला रंग मिल गया! शाबाश!",
+        "foundEn": "AHA! I found BLUE! Great job!"
+      },
+      {
+        "id": "scan_red",
+        "targetColor": "red",
+        "icon": "🔴",
+        "promptHi": "जल्दी से कोई लाल चीज़ ढूँढ कर दिखाओ!",
+        "promptEn": "Quick! Find something RED and show me!",
+        "rgbRange": {
+          "rMin": 160,
+          "gMax": 110,
+          "bMax": 110
+        },
+        "foundHi": "वाह! एकदम चमकता लाल रंग!",
+        "foundEn": "Yay! Bright red spotted!"
+      },
+      {
+        "id": "scan_green",
+        "targetColor": "green",
+        "icon": "🟢",
+        "promptHi": "कोई हरी चीज़ या पत्ता दिखाओ!",
+        "promptEn": "Show me something GREEN or a leaf!",
+        "rgbRange": {
+          "rMax": 125,
+          "gMin": 135,
+          "bMax": 125
+        },
+        "foundHi": "हरा-भरा मिल गया! बहुत बढ़िया!",
+        "foundEn": "Green found! Awesome!"
+      },
+      {
+        "id": "scan_yellow",
+        "targetColor": "yellow",
+        "icon": "🟡",
+        "promptHi": "क्या तुम्हारे पास कोई पीली चीज़ है?",
+        "promptEn": "Can you find something YELLOW?",
+        "rgbRange": {
+          "rMin": 170,
+          "gMin": 155,
+          "bMax": 110
+        },
+        "foundHi": "चमकता पीला! तुमने जीत लिया!",
+        "foundEn": "Shiny yellow! You win!"
+      }
+    ]
+  },
+  "copilotDirector": {
+    "enabled": true,
+    "titleHi": "अपना खेल खुद बनाओ",
+    "titleEn": "Make My Own Level",
+    "gridSize": 4,
+    "maxRocks": 4,
+    "speeds": [
+      {
+        "id": "slow",
+        "stepMs": 700,
+        "icon": "🐢",
+        "hi": "धीरे",
+        "en": "Slow"
+      },
+      {
+        "id": "fast",
+        "stepMs": 320,
+        "icon": "🐇",
+        "hi": "तेज़",
+        "en": "Fast"
+      }
+    ],
+    "victorySounds": [
+      {
+        "id": "fanfare",
+        "icon": "🎺",
+        "hi": "धूम-धाम",
+        "en": "Fanfare",
+        "freqs": [
+          523,
+          659,
+          784,
+          1047
+        ]
+      },
+      {
+        "id": "boing",
+        "icon": "🤪",
+        "hi": "मज़ेदार उछाल",
+        "en": "Funny Boing",
+        "freqs": [
+          240,
+          480,
+          320,
+          640
+        ]
+      }
+    ],
+    "sharePromptHi": "अब फ़ोन मम्मी-पापा या भाई-बहन को दो: क्या वे तुम्हारा लेवल जीत पाएंगे?",
+    "sharePromptEn": "Now hand the phone to a parent or friend: can they beat your level?",
+    "storageKey": "bd_custom_mazes"
+  },
+  "voiceTheatre": {
+    "enabled": true,
+    "requiresMicPermission": true,
+    "recordsAudio": false,
+    "method": "webaudio_analyser_rms_volume_only",
+    "titleHi": "आवाज़ वाली जादुई कहानी",
+    "titleEn": "Sound Adventure Theatre",
+    "privacyNoteHi": "माइक कुछ भी रिकॉर्ड नहीं करता—सिर्फ़ ताली या आवाज़ की तेज़ी सुनता है।",
+    "privacyNoteEn": "The mic never records audio—it only listens for loud vs quiet volume.",
+    "thresholds": {
+      "quietClapMin": 0.12,
+      "loudRoarMin": 0.35
+    },
+    "scenes": [
+      {
+        "id": "vt_jungle_door",
+        "storyHi": "हम जंगल में एक बड़े पेड़ के पास खड़े हैं। पीछे से आवाज़ आई! अगर तुम शेर की तरह ज़ोर से दहाड़ोगे तो हम आगे बढ़ेंगे, और अगर धीरे से ताली बजाओगे तो बंदर दोस्त जाग जाएगा।",
+        "storyEn": "We are standing by a giant jungle tree. We hear footsteps! ROAR loudly like a lion to step forward, or give a gentle CLAP to wake our monkey friend.",
+        "loudBranch": {
+          "hi": "दहाड़ सुनकर झाड़ियाँ हिलीं और एक सुनहरा रास्ता खुल गया!",
+          "en": "Your mighty roar shook the bushes and opened a golden secret path!",
+          "reward": "👑"
+        },
+        "quietBranch": {
+          "hi": "ताली सुनकर बंदर हँसता हुआ नीचे आया और उसने हमें मीठा आम दिया!",
+          "en": "Your gentle clap woke the monkey, who tossed down a sweet mango!",
+          "reward": "🥭"
+        }
+      },
+      {
+        "id": "vt_sleepy_dragon",
+        "storyHi": "सामने एक गुफ़ा में छोटा ड्रैगन सो रहा है। फुसफुसा कर धीरे से बोलो या चुटकी बजाओ ताकि वह चुपचाप रास्ता दे दे, या ज़ोर से कूदकर उसे चौंका दो!",
+        "storyEn": "A tiny baby dragon is napping in a cave ahead. Stay soft and clap quietly to sneak past, or shout loudly to wake him up for a dance!",
+        "loudBranch": {
+          "hi": "ड्रैगन हँसते हुए उठ गया और तुम्हारे साथ नाचने लगा!",
+          "en": "The dragon popped up laughing and started dancing with you!",
+          "reward": "💃"
+        },
+        "quietBranch": {
+          "hi": "तुम चुपचाप जादुई पुल पार कर गए! वाह जासूस!",
+          "en": "You tiptoed right across the magic bridge! Quiet genius!",
+          "reward": "⭐"
+        }
+      }
+    ]
+  }
+}
