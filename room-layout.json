@@ -1,0 +1,247 @@
+{
+  "version": "1.0.0",
+  "app": "Bal Duniya",
+  "step": "Step 2 — Standardized Room Layout Template",
+  "designSystem": "2.5D Calm Storybook",
+  "privacySafe": true,
+  "noCloudUploads": true,
+  "storageKey": "bd_layout_v1",
+  "globalShell": {
+    "header": {
+      "heightPx": 60,
+      "left": {
+        "id": "btn_back",
+        "icon": "⬅️",
+        "hi": "वापस",
+        "en": "Back",
+        "action": "goHome"
+      },
+      "center": {
+        "id": "lantern_bar",
+        "type": "energy_lantern",
+        "showPercent": false
+      },
+      "right": {
+        "id": "btn_lock",
+        "icon": "🔒",
+        "hi": "माता-पिता",
+        "en": "Parents",
+        "action": "openParentGate"
+      }
+    },
+    "stage": {
+      "maxWidthPx": 520,
+      "paddingPx": 14,
+      "mascotSlot": {
+        "enabled": true,
+        "heightPx": 132,
+        "position": "top_center",
+        "showSpeechBubble": true
+      }
+    },
+    "footer": {
+      "heightPx": 76,
+      "style": "single_primary_action",
+      "stickyBottom": true,
+      "safeAreaInset": true
+    }
+  },
+  "rooms": {
+    "home": {
+      "id": "home",
+      "titleHi": "बाल दुनिया",
+      "titleEn": "Bal Duniya",
+      "showBack": false,
+      "showLantern": true,
+      "showLock": true,
+      "mascotSize": "large",
+      "primaryAction": {
+        "id": "daily_mission",
+        "hi": "आज का मिशन",
+        "en": "Today's Mission",
+        "color": "c1",
+        "route": "watch"
+      },
+      "gridMaxTiles": 6
+    },
+    "watch": {
+      "id": "watch",
+      "titleHi": "देखो",
+      "titleEn": "Watch",
+      "showBack": true,
+      "showLantern": true,
+      "showLock": false,
+      "mascotSize": "small",
+      "stageType": "polaroid_video_grid",
+      "primaryAction": {
+        "id": "go_do",
+        "hi": "अब करके दिखाओ!",
+        "en": "Now Do It!",
+        "color": "c1",
+        "route": "do"
+      }
+    },
+    "do": {
+      "id": "do",
+      "titleHi": "करो",
+      "titleEn": "Do",
+      "showBack": true,
+      "showLantern": true,
+      "showLock": false,
+      "mascotSize": "small",
+      "stageType": "split_mode_tabs",
+      "modes": [
+        {
+          "id": "easy",
+          "icon": "🧸",
+          "hi": "आसान (3–5 साल)",
+          "en": "Easy (3–5 yrs)"
+        },
+        {
+          "id": "challenge",
+          "icon": "🧠",
+          "hi": "दिमागी खेल (5–7 साल)",
+          "en": "Challenge (5–7 yrs)"
+        }
+      ],
+      "primaryAction": {
+        "id": "mark_done",
+        "hi": "मैंने कर लिया!",
+        "en": "I Did It!",
+        "color": "c1",
+        "route": "wins"
+      }
+    },
+    "wins": {
+      "id": "wins",
+      "titleHi": "मेरी जीत",
+      "titleEn": "My Wins",
+      "showBack": true,
+      "showLantern": true,
+      "showLock": false,
+      "mascotSize": "medium",
+      "stageType": "growing_garden_diorama",
+      "primaryAction": {
+        "id": "play_again",
+        "hi": "एक और खेलो!",
+        "en": "Play One More!",
+        "color": "c0",
+        "route": "home"
+      }
+    },
+    "teachTheRobot": {
+      "id": "teachTheRobot",
+      "titleHi": "रोबो को सिखाओ",
+      "titleEn": "Teach the Robot",
+      "showBack": true,
+      "showLantern": true,
+      "showLock": false,
+      "mascotSize": "medium",
+      "stageType": "single_prompt_card",
+      "primaryAction": {
+        "id": "next_belief",
+        "hi": "अगला सवाल",
+        "en": "Next Question",
+        "color": "c4",
+        "route": "next"
+      }
+    },
+    "codeMaze": {
+      "id": "codeMaze",
+      "titleHi": "रोबो भूलभुलैया",
+      "titleEn": "Code the Robot",
+      "showBack": true,
+      "showLantern": true,
+      "showLock": false,
+      "mascotSize": "hidden",
+      "stageType": "grid_4x4_canvas",
+      "primaryAction": {
+        "id": "run_code",
+        "hi": "▶ चलाओ",
+        "en": "▶ Run",
+        "color": "c1",
+        "route": "run"
+      }
+    },
+    "timeLoopClone": {
+      "id": "timeLoopClone",
+      "titleHi": "टाइम-लूप क्लोन",
+      "titleEn": "Time-Loop Clone",
+      "showBack": true,
+      "showLantern": true,
+      "showLock": false,
+      "mascotSize": "hidden",
+      "stageType": "grid_5x5_canvas",
+      "primaryAction": {
+        "id": "start_run",
+        "hi": "▶ रन शुरू करो",
+        "en": "▶ Start Run",
+        "color": "c4",
+        "route": "run"
+      }
+    },
+    "acousticSonar": {
+      "id": "acousticSonar",
+      "titleHi": "आवाज़ का सोनार",
+      "titleEn": "Acoustic Sonar",
+      "showBack": true,
+      "showLantern": false,
+      "showLock": false,
+      "mascotSize": "small",
+      "stageType": "dark_audio_slider",
+      "primaryAction": {
+        "id": "catch_firefly",
+        "hi": "जुगनू पकड़ो!",
+        "en": "Catch Firefly!",
+        "color": "c2",
+        "route": "check"
+      }
+    },
+    "voiceTheatre": {
+      "id": "voiceTheatre",
+      "titleHi": "आवाज़ की कहानी",
+      "titleEn": "Sound Theatre",
+      "showBack": true,
+      "showLantern": true,
+      "showLock": false,
+      "mascotSize": "large",
+      "stageType": "mic_volume_meter",
+      "primaryAction": {
+        "id": "listen_mic",
+        "hi": "🎤 सुनो",
+        "en": "🎤 Listen",
+        "color": "c3",
+        "route": "mic"
+      }
+    },
+    "parents": {
+      "id": "parents",
+      "titleHi": "माता-पिता",
+      "titleEn": "Parents",
+      "showBack": true,
+      "showLantern": false,
+      "showLock": false,
+      "mascotSize": "hidden",
+      "stageType": "settings_list",
+      "primaryAction": {
+        "id": "save_close",
+        "hi": "सहेजें और बंद करें",
+        "en": "Save & Close",
+        "color": "c4",
+        "route": "home"
+      }
+    }
+  },
+  "riveMascotSlot": {
+    "readyForStep3": true,
+    "targetMascot": "blue_robo",
+    "file": "assets/blue_robo.riv",
+    "stateMachine": "RoboStates",
+    "states": [
+      "idle",
+      "talking",
+      "win"
+    ],
+    "fallback": "svg_art_js"
+  }
+}
