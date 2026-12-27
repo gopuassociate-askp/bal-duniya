@@ -163,3 +163,6 @@ canvas.pix{width:100%;aspect-ratio:1;touch-action:none;border-radius:14px;backgr
 .grid.three{grid-template-columns:repeat(3,1fr)}.grid.three .tile span{font-size:40px}
 .tile.picked{outline:6px solid #fff;transform:scale(.94)}
 .record{width:100%;border-collapse:collapse;background:#fff;color:#2b1d63;border-radius:12px;font-size:14px}.record td,.record th{padding:6px;border-bottom:1px solid #0001;text-align:center}.record td:first-child{text-align:left}
+.field{display:block;width:100%;max-width:340px;margin:8px auto;background:#e8f8ff;border-radius:18px;touch-action:none}
+.blocks{display:grid;gap:3px;width:100%;max-width:320px;margin:8px auto}.blocks button,.blocks i{aspect-ratio:1;border:0;padding:0;min-width:0;border-radius:6px;background:#ffffffcc}.blocks.small{max-width:110px;gap:2px}
+.palette{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px}.palette button{width:42px;height:42px;border-radius:50%;border:3px solid #fff}.palette button.on{outline:5px solid #2b1d63}

@@ -19,7 +19,7 @@ const taleEnd0=taleEnd;taleEnd=i=>{taleEnd0(i);btn('soft','✏️ '+L2('कह�
 if(typeof thinkTiles==='function'){const before=thinkTiles;thinkTiles=()=>[...before(),['🔍',L2('क्या गायब है?','What is missing?'),missing],['👀',L2('देखो, याद रखो','Look and remember'),remember]]}
 /* the record: which tiles were opened, finished, and on how many days */
 let plays=get('bdplay',{}),current=null;
-const skillOf={'🧩':'Thinking','🕵️':'Thinking','🔷':'Thinking','🤔':'Thinking','🤖':'Thinking','🐰':'Thinking','🚀':'Making','🃏':'Memory','🎴':'Memory','🔍':'Memory','👀':'Memory','🙂':'Feelings','🎨':'Making','🟦':'Making','🎲':'Language','📚':'Language','🔬':'Science','🦜':'Listening'};
+const skillOf={'🏗️':'Attention','🎯':'Attention','🧱':'Making','🧩':'Thinking','🕵️':'Thinking','🔷':'Thinking','🤔':'Thinking','🤖':'Thinking','🐰':'Thinking','🚀':'Making','🃏':'Memory','🎴':'Memory','🔍':'Memory','👀':'Memory','🙂':'Feelings','🎨':'Making','🟦':'Making','🎲':'Language','📚':'Language','🔬':'Science','🦜':'Listening'};
 app.addEventListener('click',e=>{const b=e.target.closest('.menu .tile,.menu button');if(!b)return;const icon=b.querySelector('span')?.textContent||'',c=b.cloneNode(true);c.querySelectorAll('span,svg,em').forEach(x=>x.remove());const name=(c.textContent.trim()||icon).slice(0,40);
  current=name;const p=plays[name]||={o:0,f:0,days:[]};p.o++;p.icon=icon;if(!p.days.includes(today))p.days=[...p.days,today].slice(-30);put('bdplay',plays)},true);
 const home0=home;home=()=>{current=null;home0()};
