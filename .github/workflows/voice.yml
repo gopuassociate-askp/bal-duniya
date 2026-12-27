@@ -1,0 +1,25 @@
+name: Voice samples
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/voice_sample.py, .github/workflows/voice.yml]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install sherpa-onnx soundfile && (which ffmpeg || sudo apt-get install -y ffmpeg)
+      - run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2
+          tar xjf m.tar.bz2
+      - run: python3 scripts/voice_sample.py
+        env:
+          MODEL_DIR: ${{ runner.temp }}/kokoro-multi-lang-v1_0
+      - run: |
+          git config user.name "gopuassociate-askp"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add voice-samples
+          git diff --cached --quiet || (git commit -m "Voice samples" && git pull --rebase && git push)
