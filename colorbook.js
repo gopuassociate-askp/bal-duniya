@@ -119,6 +119,7 @@ function page(i){screen(true);const [hi,en]=BOOK[i],all=kept(),state=all[i]||{f:
  Object.keys(MAGIC).reverse().forEach(k=>pal.prepend(chip(k,`url('data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36">${MAGIC[k]}</svg>`)}')`,magic)));
  const own_=el('label','cb-own','🌈<input type="color" value="#ff6600">');pal.prepend(own_);own_.lastChild.oninput=e=>{brush=e.target.value;own_.style.background=brush;pal.querySelectorAll('.on').forEach(n=>n.classList.remove('on'));own_.classList.add('on')};}
 
+window.bookList=bookList;
 const homeBook=home;home=()=>{homeBook();if(app.querySelector('.cb-open'))return;const b=btn('soft cb-open','📒 '+L2('रंग किताब','Colouring book'),()=>go(bookList));const at=app.querySelector('.grid');if(at)at.before(b)};
 const padBook=drawPad;drawPad=()=>{padBook();const h=app.querySelector('h2');const b=btn('go','📒 '+L2('रंग किताब','Colouring book'),()=>go(bookList));h&&h.after(b)};
 if(!trail.length)home();
