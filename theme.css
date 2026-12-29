@@ -335,3 +335,11 @@ button.bl.c1{background:#36a3eb}button.bl.c2{background:#8e6cf0}button.bl.c3{bac
 button.jg-tile{aspect-ratio:1;border:0;border-radius:6px;background-color:#fff;background-repeat:no-repeat;padding:0;min-width:0;box-shadow:none}button.jg-tile.pick{outline:5px solid #ffd23f;outline-offset:-5px}
 .so-item{text-align:center}
 .sl-board,.bl-box{width:100%;max-width:420px;box-sizing:border-box;align-self:center}
+/* clock, shop, colours and shapes */
+.ck-face{display:block;width:min(80vw,320px);margin:6px auto}.ck-face text{font:800 9px system-ui;fill:#222}.ck-time{font-size:1.8rem!important;font-weight:800}
+.sh-price{font-size:2.6rem;font-weight:800;color:#fff;background:#e8132b;border-radius:18px;padding:2px 22px;align-self:center;margin:4px auto;width:max-content}
+.sh-coins{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+button.coin{width:74px;height:74px;border-radius:50%;font-size:1.5rem;font-weight:800;border:5px double #8a6500;background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a800);color:#3d2c00}
+button.coin.v1,button.coin.v2{background:radial-gradient(circle at 35% 30%,#fff,#aeb6c2);border-color:#5d6675;color:#222}
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:400px;align-self:center}
+button.cs{aspect-ratio:1;background:#fff;border-radius:18px;padding:8px;border:3px solid #fff;min-width:0}button.cs svg{width:100%;height:100%;stroke:#222;stroke-width:3}button.cs.yes{border-color:#19a94b;background:#c8ffd0}button.cs.no{animation:dtno .35s 2}

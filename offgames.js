@@ -77,12 +77,44 @@ function sorting(){const set=SORTS[rnd(SORTS.length)];start(sorting,L2('सह�
  const show=()=>{item.textContent=queue[k][0];left.textContent=`${k} / ${queue.length}`};
  set.forEach(([e,hi,en],i)=>{const b=btn('tile c'+i,`<span>${e}</span><small>${L2(hi,en)}</small>`,()=>{if(k>=queue.length)return;if(queue[k][1]!==i){miss(b);return}beep([660,990]);if(++k<queue.length)return show();item.textContent='🎉';left.textContent='';cheer(L2('शाबाश! सब सही जगह पहुँच गए!','Well done! Everything is in its place!'))},g)});show()}
 
+/* 7. read the clock: whole hours first, half hours after five right answers */
+const faceOf=(h,m)=>{const hand=(deg,len,w,col)=>`<line x1="50" y1="50" x2="${50+len*Math.sin(deg*Math.PI/180)}" y2="${50-len*Math.cos(deg*Math.PI/180)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 100 100" class="ck-face"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#4b2fbf" stroke-width="4"/>${[...Array(12)].map((_,i)=>`<text x="${50+38*Math.sin((i+1)*Math.PI/6)}" y="${53.5-38*Math.cos((i+1)*Math.PI/6)}" text-anchor="middle">${i+1}</text>`).join('')}${hand(h*30+m/2,22,4.5,'#e8132b')}${hand(m*6,32,2.8,'#1b6fd1')}<circle cx="50" cy="50" r="3.5" fill="#222"/></svg>`};
+function clock(){const solved=get('bdclock',0),half=solved>=5;start(clock,L2('घड़ी में कितने बजे हैं?','What time is it?'));
+ const one=()=>(1+rnd(12))+':'+(half&&rnd(2)?'30':'00');const right=one(),set=new Set([right]);while(set.size<3)set.add(one());
+ const [h,m]=right.split(':').map(Number);el('div','',faceOf(h,m));const g=el('div','grid three','');let won=false;
+ shuffle([...set]).forEach((v,i)=>{const b=btn('tile c'+i,`<span class="ck-time">${v}</span>`,()=>{if(won)return;if(v!==right){miss(b);return}won=true;put('bdclock',solved+1);beep([660,990]);cheer(L2('शाबाश! सही समय बताया!','Well done! That is the right time!'))},g)});
+ txt('div','warn',L2('लाल छोटी सुई घंटा बताती है','The short red hand shows the hour'))}
+
+/* 8. the little shop: put coins down to make the price */
+const GOODS='🍎 🍌 🍭 🎈 ✏️ 🍪 🧃 🪁 ⚽ 🍦 📒 🖍️'.split(' ');
+function shop(){const solved=get('bdshop',0),top=solved<4?5:solved<10?10:20,price=2+rnd(top-1),item=fresh('c:'+price,GOODS,x=>x);start(shop,L2('सही सिक्के देकर ख़रीदो','Pay with the right coins'));
+ el('div','big so-item',item);txt('div','sh-price','₹'+price);const tray=txt('div','panel','₹0');let sum=0,won=false;const g=el('div','sh-coins','');
+ const show=()=>tray.textContent='₹'+sum;
+ [1,2,5,10].filter(v=>v<=Math.max(5,top)).forEach(v=>btn('coin v'+v,'₹'+v,()=>{if(won)return;sum+=v;beep([880]);show();
+   if(sum===price){won=true;put('bdshop',solved+1);cheer(L2('वाह! पूरे पैसे दिए!','Wow! Exactly the right money!'))}
+   else if(sum>price){const w=L2('ज़्यादा हो गए! फिर से गिनो।','Too much! Count again.');tray.textContent=w;say(w);beep([300,220]);sum=0;setTimeout(()=>{if(tray.isConnected&&!sum)show()},1600)}},g));
+ btn('soft','↩️ '+L2('सिक्के वापस','Take coins back'),()=>{if(!won){sum=0;show()}})}
+
+/* 9. find the thing with the named colour and shape */
+const HUES=[['लाल','red','#e8132b'],['नीला','blue','#1b6fd1'],['हरा','green','#19a94b'],['पीला','yellow','#ffc400'],['गुलाबी','pink','#ff5fa2'],['बैंगनी','purple','#7b3fd1']];
+const FORMS=[['गोला','circle','<circle cx="50" cy="50" r="42"/>'],['चौकोर','square','<rect x="12" y="12" width="76" height="76" rx="6"/>'],['तिकोन','triangle','<polygon points="50,8 92,88 8,88"/>'],['तारा','star','<polygon points="50,5 61,38 96,38 68,59 79,93 50,72 21,93 32,59 4,38 39,38"/>'],['दिल','heart','<path d="M50 90C10 62 6 40 14 26c9-15 28-13 36 2 8-15 27-17 36-2 8 14 4 36-36 64z"/>']];
+function colours(){start(colours,L2('रंग और आकार पहचानो','Know your colours and shapes'));const solved=get('bdmatch',0),many=solved<3?4:solved<8?6:9;let round=0;
+ const ask=txt('h2','',''),g=el('div','cs-grid','');
+ const next=()=>{const all=shuffle(HUES.flatMap((c,i)=>FORMS.map((f,j)=>[i,j]))),[ci,fi]=all[0];
+  // the others share the colour or the shape, so she has to look at both
+  const near=all.slice(1).filter(([a,b])=>a===ci||b===fi),far=all.slice(1).filter(([a,b])=>a!==ci&&b!==fi),set=shuffle([all[0],...near.slice(0,Math.ceil(many/2)),...far].slice(0,many));
+  const q=L2(HUES[ci][0]+' '+FORMS[fi][0]+' ढूँढो!','Find the '+HUES[ci][1]+' '+FORMS[fi][1]+'!');ask.textContent=q;say(q);g.innerHTML='';let got=false;
+  set.forEach(([a,b])=>{const t=btn('cs',`<svg viewBox="0 0 100 100" fill="${HUES[a][2]}">${FORMS[b][2]}</svg>`,()=>{if(got)return;if(a!==ci||b!==fi){miss(t);return}got=true;t.classList.add('yes');beep([660,990]);
+     if(++round<5)return setTimeout(()=>{if(g.isConnected)next()},800);put('bdmatch',solved+1);cheer(L2('शाबाश! पाँचों पहचान लिए!','Well done! You found all five!'))},g)})};
+ next()}
+
 /* everything that works with no internet, on one screen */
 function room(){screen(true);const h=L2('बिना नेट के खेल','Games without internet');txt('h2','','📴 '+h);say(h);const g=el('div','grid','');
- const list=[['🐍','साँप-सीढ़ी','Snakes and ladders',ladders],['✍️','लिखना सीखो','Write letters',trace],['⭐','बिंदु जोड़ो','Join the dots',dots],['🎈','गुब्बारे फोड़ो','Pop balloons',balloons],['🧩','टुकड़े जोड़ो','Jigsaw',jigsaw],['🧺','टोकरी में रखो','Sorting',sorting]];
+ const list=[['🐍','साँप-सीढ़ी','Snakes and ladders',ladders],['✍️','लिखना सीखो','Write letters',trace],['⭐','बिंदु जोड़ो','Join the dots',dots],['🎈','गुब्बारे फोड़ो','Pop balloons',balloons],['🧩','टुकड़े जोड़ो','Jigsaw',jigsaw],['🧺','टोकरी में रखो','Sorting',sorting],['🕒','घड़ी पढ़ो','Read the clock',clock],['🪙','दुकान','Coin shop',shop],['🔷','रंग और आकार','Colours and shapes',colours]];
  if(typeof maze==='function')list.push(['🌀','भूल-भुलैया','Maze',maze]);if(typeof memory==='function')list.push(['🃏','याद रखो','Memory',memory]);list.push(['❓','पहेली','Puzzles',puzzle],['📚','कहानी','Stories',tales],['📒','रंग किताब','Colouring',bookList]);
  list.forEach(([e,hi,en,f],i)=>btn('tile c'+i%6,`<span>${e}</span><small>${L2(hi,en)}</small>`,()=>go(f),g))}
-window.bdOffline={room,ladders,trace,dots,balloons,jigsaw,sorting};
+window.bdOffline={room,ladders,trace,dots,balloons,jigsaw,sorting,clock,shop,colours};
 const homeGames=home;home=()=>{homeGames();if(app.querySelector('.og-open'))return;const at=app.querySelector('.sp-open')||app.querySelector('.grid');if(!at)return;const b=el('button','soft og-open','📴 '+L2('बिना नेट के खेल','Games without internet'));b.onclick=()=>go(room);at.before(b)};
 if(!trail.length)home();
 })();
