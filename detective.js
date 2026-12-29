@@ -26,14 +26,31 @@ const CASES=[
  ['stars','🌟','🔭','रात को तारे कौन देखता है?','Who watches the stars?','दूरबीन इनके पास है!','Here is the telescope!',[]],
  ['plant','🪴','🌱','यह पौधा किसने लगाया?','Who planted this?','नन्हे पौधे इनके पास हैं!','Here are the seedlings!',['cow']],
  ['gift','🎁','🎀','यह तोहफ़ा किसने सजाया?','Who wrapped the gift?','रिबन इनके पास है!','Here is the ribbon!',[]],
- ['lock','🔒','🗝️','ताला कौन खोलेगा?','Who can open the lock?','पुरानी चाबी इनके पास है!','Here is the old key!',['car']]];
+ ['lock','🔒','🗝️','ताला कौन खोलेगा?','Who can open the lock?','पुरानी चाबी इनके पास है!','Here is the old key!',['car']],
+ ['cricket','🏏','🧢','क्रिकेट कौन खेलने आया है?','Who has come to play cricket?','खिलाड़ी वाली टोपी इनके पास है!','Here is the player cap!',[]],
+ ['cook','🍲','🥄','खाना किसने बनाया?','Who cooked the food?','बड़ा चम्मच इनके पास है!','Here is the spoon!',[]],
+ ['music','🎵','🎸','गाना कौन बजा रहा था?','Who was playing music?','गिटार इनके पास है!','Here is the guitar!',[]],
+ ['drum','🎶','🥁','ढोल किसने बजाया?','Who played the drum?','ढोल इनके पास है!','Here is the drum!',['music']],
+ ['train','🚂','🎫','रेलगाड़ी से कौन जाएगा?','Who will take the train?','टिकट इनके पास है!','Here is the ticket!',[]],
+ ['rain','🌧️','☂️','बारिश में कौन बाहर जाएगा?','Who will go out in the rain?','छाता इनके पास है!','Here is the umbrella!',[]],
+ ['cold','❄️','🧣','ठंड में घूमने कौन जाएगा?','Who is going out in the cold?','मफ़लर इनके पास है!','Here is the muffler!',[]],
+ ['teeth','🦷','🪥','दाँत साफ़ करने कौन जा रहा है?','Who is going to brush teeth?','टूथब्रश इनके पास है!','Here is the toothbrush!',[]],
+ ['bath','🛁','🧼','नहाने कौन जा रहा है?','Who is going for a bath?','साबुन इनके पास है!','Here is the soap!',[]],
+ ['night','🌙','🔦','अँधेरे में रास्ता कौन देखेगा?','Who can see in the dark?','टॉर्च इनके पास है!','Here is the torch!',[]],
+ ['cut','📄','✂️','काग़ज़ किसने काटा?','Who cut the paper?','कैंची इनके पास है!','Here are the scissors!',[]],
+ ['sick','🤒','🩺','डॉक्टर कौन है?','Who is the doctor?','डॉक्टर वाला आला इनके पास है!','Here is the stethoscope!',[]],
+ ['post','📮','📦','डाकघर कौन जा रहा है?','Who is going to the post office?','पार्सल इनके पास है!','Here is the parcel!',[]],
+ ['shop','🏪','🛒','बाज़ार से सामान कौन लाएगा?','Who will do the shopping?','सामान की गाड़ी इनके पास है!','Here is the shopping cart!',[]],
+ ['flower','🌸','💐','फूल कौन देने आया है?','Who has brought flowers?','गुलदस्ता इनके पास है!','Here is the bouquet!',[]],
+ ['game','🎲','♟️','शतरंज कौन खेलेगा?','Who will play chess?','शतरंज की गोटी इनके पास है!','Here is the chess piece!',[]]];
 const PEOPLE=['👩','👨','👧','👦','👵','👴'],PLAIN=['☕','🍎','🧃','🍪','📰','⌚','🍕','🍦','🎈','🧢'];
 const PLACES=[['🌳','🌷','#bdf0a8'],['☕','🪴','#ffe1b8'],['🏖️','🌴','#bfe9ff'],['🏠','🛋️','#ffd6e6'],['🏫','🔔','#fff2a8'],['🎪','🎡','#e3d4ff']];
 let last='';
 const count=()=>get('bdcases',{});
 function game(){screen(true);app.querySelector('.dock')?.remove();const seen=count(),solved=Object.values(seen).reduce((a,b)=>a+b,0),level=solved<5?0:solved<15?1:2;
  const c=shuffle(CASES.filter(x=>x[0]!==last)).sort((a,b)=>(seen[a[0]]||0)-(seen[b[0]]||0))[0];last=c[0];
- const [id,thing,clue,qh,qe,wh,we,clash]=c,place=rnd(PLACES.length),P=PLACES[place],people=shuffle(PEOPLE.slice()).slice(0,3),right=rnd(3);
+ const [id,thing,clue,qh,qe,wh,we,clash]=c,right=rnd(3);let place,people,key,tries=0;
+ do{place=rnd(PLACES.length);people=shuffle(PEOPLE.slice()).slice(0,3);key='d:'+id+':'+place+':'+people[right]}while(window.bdPlayed?.has(key)&&++tries<60);window.bdPlayed?.add(key);const P=PLACES[place];
  // from the second level the other tables hold clues that belong to other mysteries
  const tricky=shuffle(CASES.filter(x=>x[0]!==id&&x[2]!==clue&&!clash.includes(x[0])&&!x[7].includes(id)&&x[1]!==thing).map(x=>x[2])),plain=shuffle(PLAIN.slice());
  const items=people.map((_,i)=>{const own=i===right?clue:level?tricky.pop():plain.pop();const set=[own];if(level>1)set.push(plain.pop());return shuffle(set)});
