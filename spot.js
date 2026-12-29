@@ -44,6 +44,7 @@ function game(){screen(true);app.querySelector('.dock')?.remove();const solved=g
   put('bdspot',solved+1);const w=L2('वाह! तीनों अंतर मिल गए!','Wow! You found all three!');txt('h2','',w);say(w);party();if((solved+1)%5===0)fireworks();
   const n=btn('go',L2('अगली तस्वीर ▶','Next picture ▶'),()=>swap(game));n.scrollIntoView({behavior:'smooth',block:'end'})}
  txt('div','warn',`🔍 ${solved} · ${L2(hi,en)} · ${L2('स्तर','Level')} ${level+1}`)}
+window.bdSpot=game;
 const add=()=>{if(app.querySelector('.sp-open'))return;const at=app.querySelector('.dt-open')||app.querySelector('.board')||app.querySelector('.grid');if(!at)return;const b=el('button','soft sp-open','🔍 '+L2('तीन अंतर ढूँढो','Spot the difference'));b.onclick=()=>go(game);at.before(b)};
 const homeSp=home;home=()=>{homeSp();add()};
 const puzzleSp=puzzle;puzzle=()=>{puzzleSp();add()};

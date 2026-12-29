@@ -28,6 +28,19 @@ const TOPICS=[
  ['sleepy','😴','थकान',/(नीद|नींद|थक)/,'sleepy','',['थक गए हो? थोड़ा पानी पियो और आराम करो।','Are you tired? Drink some water and rest.'],null],
  ['happy','😊','खुश',/(खुश|मजा आया|अच्छा लगा|बहुत अच्छा|स्टार मिला|जीत|happy)/,'happy','clap',['यह सुनकर मैं भी खुश हूँ! चलो, साथ में ताली!','That makes me happy too! Let us clap!'],['पिछली बार तुम बहुत खुश थे। आज क्या अच्छा हुआ?','You were so happy last time. What good thing happened today?']]];
 const CHAT=[
+ /* "open this game": named games first */
+ [/(अंतर|अन्तर|डिफरेंस|डिफ़रेंस|फर्क|difference)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdSpot()],
+ [/(जासूस|किसका|किसकी|मालिक|detective)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdDetective()],
+ [/(साप|साँप|सीढ|लूडो|snake|ladder)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.ladders()],
+ [/(लिखन|लिखेंगे|writing)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.trace()],
+ [/(बिंदु|डॉट|dots)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.dots()],
+ [/(गुब्बार|बैलून|balloon)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.balloons()],
+ [/(टुकड|जिगसॉ|jigsaw)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.jigsaw()],
+ [/(टोकरी|basket)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.sorting()],
+ [/(घड़ी|घड़ि|clock)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.clock()],
+ [/(दुकान|सिक्के|shop)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.shop()],
+ [/(आकार|shapes)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.colours()],
+ [/(गेम|खेल खेलेंगे|खेल खिला|खेल खोलो|बिना नेट|game)/,['ठीक है! चलो खेलते हैं!','All right, let us play!'],'happy','clap',()=>window.bdOffline.room()],
  [/(कहानी|story)/,['चलो, एक मज़ेदार कहानी सुनते हैं!','Let us hear a fun story!'],'happy','clap',()=>tales()],
  [/(रंग भर|कलर|ड्राइंग|पेंटिंग|चित्र)/,['वाह! चलो रंग भरते हैं!','Wow! Let us colour!'],'happy','clap',()=>bookList()],
  [/(पहेली|puzzle)/,['ठीक है, पहेली खेलते हैं!','All right, let us solve a puzzle!'],'happy','clap',()=>puzzle()],

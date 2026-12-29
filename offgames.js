@@ -116,5 +116,8 @@ function room(){screen(true);const h=L2('बिना नेट के खेल
  list.forEach(([e,hi,en,f],i)=>btn('tile c'+i%6,`<span>${e}</span><small>${L2(hi,en)}</small>`,()=>go(f),g))}
 window.bdOffline={room,ladders,trace,dots,balloons,jigsaw,sorting,clock,shop,colours};
 const homeGames=home;home=()=>{homeGames();if(app.querySelector('.og-open'))return;const at=app.querySelector('.sp-open')||app.querySelector('.grid');if(!at)return;const b=el('button','soft og-open','📴 '+L2('बिना नेट के खेल','Games without internet'));b.onclick=()=>go(room);at.before(b)};
+/* big picture tiles under the robot, so a child who cannot read finds these games */
+const homeTiles=home;home=()=>{homeTiles();if(app.querySelector('.og-tiles'))return;const at=app.querySelector('.buddy');if(!at)return;app.querySelectorAll('.sp-open,.dt-open,.og-open').forEach(x=>x.remove());
+ const g=el('div','grid three og-tiles','');[['🔍','तीन अंतर','3 differences',()=>window.bdSpot],['🕵️','जासूस','Detective',()=>window.bdDetective],['🎲','खेल','Games',()=>room]].forEach(([e,h,n,f],i)=>btn('tile c'+[1,2,4][i],`<span>${e}</span><small>${L2(h,n)}</small>`,()=>go(f()),g));at.after(g)};
 if(!trail.length)home();
 })();

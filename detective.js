@@ -64,6 +64,7 @@ function game(){screen(true);app.querySelector('.dock')?.remove();const seen=cou
  el('div','dt-pet',thing,stage);
  const next=btn('go',L2('अगली पहेली ▶','Next mystery ▶'),()=>swap(game));next.hidden=true;
  txt('div','warn',`🕵️ ${solved} · ${L2('स्तर','Level')} ${level+1}`)}
+window.bdDetective=game;
 const add=before=>{if(app.querySelector('.dt-open'))return;const at=app.querySelector(before)||app.querySelector('.grid');if(!at)return;const b=el('button','soft dt-open','🕵️ '+L2('जासूस पहेली','Detective puzzles'));b.onclick=()=>go(game);at.before(b)};
 const homeDt=home;home=()=>{homeDt();add('.en-open')};
 const puzzleDt=puzzle;puzzle=()=>{puzzleDt();add('.board')};
